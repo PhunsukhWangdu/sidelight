@@ -1,4 +1,0 @@
-interface:
-  display_name: "First Run Review"
-  short_description: "Check where a new user gets stuck in a quickstart"
-  default_prompt: "Use $first-run-review to walk through this README from a clean start and flag the first obstacle."

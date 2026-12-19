@@ -1,4 +1,0 @@
-interface:
-  display_name: "Paired Cases"
-  short_description: "Turn a rule into two examples that differ by one fact"
-  default_prompt: "Use $paired-cases to find two nearly identical inputs that should lead to different outcomes under this rule."

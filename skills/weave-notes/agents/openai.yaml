@@ -1,4 +1,0 @@
-interface:
-  display_name: "Weave"
-  short_description: "Turn scattered notes into a traceable article"
-  default_prompt: "Use $weave-notes to turn my notes into a beginner-friendly article and flag anything still uncertain."
