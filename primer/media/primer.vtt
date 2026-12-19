@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+What does the second f actually do?
+
+00:00:03.000 --> 00:00:05.000
+Same unread message. Watch the blue dot.
+
+00:00:05.000 --> 00:00:07.000
+Mark it as read again. The dot stays gone.
+
+00:00:07.000 --> 00:00:09.000
+Rewind. This time, flip the current state.
+
+00:00:09.000 --> 00:00:10.700
+The second tap brings the dot back.
+
+00:00:10.700 --> 00:00:12.600
+Only “Mark as read” is idempotent for this flag.
+
+00:00:12.600 --> 00:00:15.700
+Volume starts at 20. Which button is idempotent?
+
+00:00:15.700 --> 00:00:18.900
+Predict both numbers for each button.
+
+00:00:18.900 --> 00:00:21.700
+Set to 30 always gives 30. Add 5 gives 25, then 30.
+
+00:00:21.700 --> 00:00:24.000
+Compare taps one and two on the same button.

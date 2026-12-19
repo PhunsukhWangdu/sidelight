@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sidelight · Skill Radar, Weave &amp; Sketch for Codex</title>
-  <meta name="description" content="Find the right skill, turn notes into an article or see which decision changes when you correct one step.">
+  <title>Sidelight · Skill Radar, Weave, Sketch &amp; Primer for Codex</title>
+  <meta name="description" content="Find the right skill, trace an article to its notes, explore a decision or explain a hard idea to a newcomer.">
   <style>
     * { box-sizing: border-box }
     :root { --night:#0b1b2c; --paper:#f7f3e8; --ink:#123e32; --sun:#ffcb78; --serif:Georgia,"Songti SC",serif }
@@ -24,6 +24,9 @@
     .weave { color:var(--ink); background:#e8ecdd url(weave/grain.svg); --accent:#286049; --secondary:#265140 }
     .sketch { background:#1645ed; color:#fafaf5; --accent:#e2ff54; --secondary:#f3f6ff }
     .sketch .go { color:#101c3f; background:var(--accent) }
+    .primer { background:#eee5f5; color:#321c4b; --accent:#4c3367; --secondary:#433454 }
+    .primer .go { background:#321c4b; color:#fffdf6 }
+    .primer .go span { color:#98e6c3 }
     .art { display:block; width:100%; aspect-ratio:560/176; margin:0 auto clamp(30px,3.4vw,51px) }
     .label { color:var(--accent); font:600 12px/1.4 Menlo,Consolas,monospace; text-transform:uppercase; letter-spacing:.13em }
     h2 { font:clamp(48px,5.3vw,76px)/1.14 var(--serif); letter-spacing:-.055em; margin:.2em 0 .25em }
@@ -146,6 +149,16 @@
       <nav aria-label="Sketch">
         <a class="go" href="sketch/index.html">Try Sketch <span aria-hidden="true">→</span></a>
         <a lang="zh-CN" href="sketch/index.html#zh-CN/radar">中文演示</a>
+      </nav>
+    </article>
+    <article class="primer" id="primer">
+      <img class="art" src="primer/plate.svg" alt="" width="560" height="176" style="height:auto">
+      <span class="label">Codex · Writing for newcomers</span>
+      <h2>Primer</h2>
+      <p>Your inbox freezes. Could a second tap undo the first? See a dense definition turn into a story, then try a new case on your own.</p>
+      <nav aria-label="Primer">
+        <a class="go" href="primer/index.html">Try Primer <span aria-hidden="true">→</span></a>
+        <a lang="zh-CN" href="primer/zh-CN.html">中文演示</a>
       </nav>
     </article>
   </main>
