@@ -1,52 +1,99 @@
-# Weave · 从笔记到文章
+# Weave · 把零散笔记写成一篇文章
 
-[读中文成稿](../../examples/weave/article.md) · [打开交互案例](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html) · [安装](#安装) · [English](README.md)
+**Weave 是 Codex 里的写作助手。** 你可以今天贴一段聊天记录，明天补一条亲身经历。等你想写了，告诉它文章要给谁看，它就把同一主题下的材料整理成文。
 
-**打开提醒，多了约 207 tokens。每轮都要多付这笔钱吗？** 记录里只比较了新对话的输入长度。实际计费还取决于缓存和客户端。
+在同一台电脑上新开对话，说出主题名就能接着写。后来发现哪一句说错了，也可以只改那一段，保留你手写的开头。
 
-这句话背后有三段笔记。D 给出数字，G 说明测量范围，E 补足计费条件。打开本地的 `docs/weave/zh-CN.html`，点文章里的 **207 tokens**，再去「试试查漏」删掉计费限定句，检查并找回它。页面可以直接双击打开，无需启动服务器。
+[看笔记和成稿对照](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html#start) · [安装](#安装) · [English](README.md)
 
-[初稿](../../examples/weave/history/001/article.md) · [修订稿](../../examples/weave/article.md) · [来源索引](../../examples/weave/sources.md) · [知识点核对表](../../examples/weave/coverage.md) · [待确认](../../examples/weave/questions.md) · [修改说明](../../examples/weave/changes.md)
+## 三条笔记，怎么写成一份游园攻略？
+
+假设你想给第一次带孩子去湖边的家长写几句建议。这周你陆续记了三件事。
+
+- **周一**　朋友说，南门离地铁站最近。
+- **周三**　我推着婴儿车走了一趟，从南门去湖边要下三段台阶。
+- **周五**　试了东门，去湖边一路都是平路，比走南门多花了五分钟。
+
+你对 Weave 说：“帮我写给推婴儿车的家长看。”它可以这样写。
+
+> **推婴儿车去湖边，走哪个门？**
+>
+> 建议走东门。南门虽然离地铁站最近，但去湖边要下三段台阶。走东门多花五分钟，好在一路都是平路。
+
+第二天，你补了一句：“我一个人走只多花五分钟，推车要多花十分钟。帮我改一下，前面不用动。”
+
+Weave 只需要改最后一句。
+
+> 推车走东门要多花十分钟，好在一路都是平路。
 
 ## 安装
 
-[下载 Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip) 并解压，或使用本地仓库。在包含 `bin` 和 `skills` 的根目录，用 Node.js 18 或更高版本运行以下命令。
+需要 Codex 和 Node.js 18 或更高版本。[下载 Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip)，解压后在终端进入 `sidelight-main` 文件夹，运行下面的命令。已有仓库副本时，在仓库根目录运行即可。
 
 ```sh
 node bin/install-weave.cjs
 ```
 
-[安装器](../../bin/install-weave.cjs)只把 [Weave](../../skills/weave-notes/SKILL.md) 放进 `$CODEX_HOME/skills/weave-notes`，默认使用 `~/.codex`。同名技能已存在时会停止，不改提醒规则，不需要安装 Radar。想移除时，先核对安装时打印的路径，再把该技能目录移到技能搜索路径以外。主题文件会保留。
-
-**新开一个 Codex 对话**，复制下面一句。
+**新开一个 Codex 对话**，复制这句话就能试。
 
 ```text
-$weave-notes 新建主题「提醒的开销」，收下这条问题，先别写文章。关掉提醒，技能列表还在吗？
+$weave-notes 请根据下面三条笔记，给第一次带娃去湖边的家长写一段出行建议。南门离地铁站最近。南门到湖边要下三段台阶。走东门多花五分钟，一路都是平路。
 ```
 
-在另一个对话里可以继续尝试以下请求。
+## 分几天写，怎么接着上次的进度？
 
-- **追加**　`$weave-notes 继续「提醒的开销」。补一条本机观察，固定 113 个技能时，开关前后清单逐字相同。先只收下。`
-- **写作**　`$weave-notes 把「提醒的开销」写给第一次用 Codex 的同事。先讲清单是什么，再说这次观察能说明什么，列出缺少的证据。`
-- **修订**　`$weave-notes 继续「提醒的开销」。补充限定，这次没比较实际账单。只改相关段落，保留我改过的开头，列出新增、纠正和仍待确认的点。`
+每次都用同一个主题名。比如你可以分三次说。
 
-## 文件和边界
+**先存下来**
 
-Codex 负责提炼、写作和语义核对。无第三方依赖的 [Node 脚本](../../skills/weave-notes/scripts/weave.cjs) 管理编号、重复导入、版本和逐字核对。只交给它你愿意让当前 Codex 环境处理的内容。脚本无需联网，模型处理仍遵循你的 Codex 数据设置。技能不会遍历其他聊天、常驻监听或自动上传。
+```text
+$weave-notes 新建主题「湖边游园攻略」。朋友说南门离地铁站最近。先记下来，别写文章。
+```
 
-主题默认在 `~/.weave-notes/<主题代号>/`。需要指定目录时，给运行脚本的环境设置绝对路径 `WEAVE_HOME`，选项目和技能目录外的私人位置。公开样例单独放在 `examples/weave/`。不要把个人主题放进仓库或发布包。
+**改天补材料**
+
+```text
+$weave-notes 继续「湖边游园攻略」。我去过了，南门到湖边要下三段台阶。东门绕一点，多走五分钟，但一路都是平路。
+```
+
+**准备写了**
+
+```text
+$weave-notes 把「湖边游园攻略」写给第一次带娃去的家长。先说推婴儿车走哪个门，再解释为什么。没确认的事单独列给我。
+```
+
+## 写完后，怎么知道有没有漏掉什么？
+
+Weave 会把原始笔记和文章分开保存，另外列一张表，方便你查每个说法来自哪条笔记、写进了哪一段。材料里互相矛盾、暂时说不准的地方，会列出来等你核实。
+
+[看一个完整例子](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html#example)。这次要把七段关于 Codex 技能提醒的笔记写成一篇新手指南。点网页里标黄的句子，可以看它参考了哪些笔记。你也可以试着删掉一句话，再看检查时会发现什么。网页用的是固定示例，日常使用时拿到的是可以自己编辑的 Markdown 文件。
+
+[看初稿](../../examples/weave/history/001/article.md) · [读修订稿](../../examples/weave/article.md) · [看原始笔记](../../examples/weave/sources.md) · [逐条核对](../../examples/weave/coverage.md) · [还有哪些疑问](../../examples/weave/questions.md) · [改了什么](../../examples/weave/changes.md)
+
+## 笔记存在哪儿？
+
+你的笔记和文章默认保存在这台电脑的 `~/.weave-notes/`，每个主题一个文件夹。Weave 只处理你明确交给它的材料，不会去翻其他聊天。它的本地脚本不联网，交给 Codex 的内容仍按你的 Codex 数据设置处理。
+
+<details>
+<summary>查看文件清单、安装位置和移除方法</summary>
+
+[安装器](../../bin/install-weave.cjs)只添加 [Weave](../../skills/weave-notes/SKILL.md)，不会改动已有的技能和全局规则。发现同名目录时会停止。默认安装位置是 `~/.codex/skills/weave-notes`，设置过 `CODEX_HOME` 时会使用该目录下的 `skills/weave-notes`。移除时，把安装器显示的技能文件夹移出技能目录即可，笔记会保留。
+
+可用 `WEAVE_HOME` 指定一个私人目录的绝对路径。把它放在代码仓库和技能目录之外。
 
 | 文件 | 用途 |
 | --- | --- |
-| `topic.md`、`sources.md` | 续接时先看读者、进度、来源编号和开头，再按需读原文。 |
-| `sources.jsonl` | 按导入顺序只追加。来源、类型和原文都相同时复用编号。S004 对应第 4 行。 |
-| `article.md`、`draft/`、`history/` | 正文可手改。修订在草稿中进行，保留旧版。发现手改会生成差异稿，过期草稿无法直接覆盖。 |
-| `points.jsonl`、`coverage.md` | 每条知识点记录原文片段和去向。换了说法也可能触发提醒，先核实语义再更新摘句。 |
-| `questions.md`、`changes.md` | 缺什么证据、怎么补、改了什么。无法读取的材料可直接补贴原文。 |
+| `topic.md`、`sources.md` | 记录文章写给谁、写到哪儿了，以及有哪些笔记。 |
+| `sources.jsonl` | 原始材料按导入顺序追加。同一来源、同一类型、完全相同的内容只记一次。 |
+| `article.md`、`draft/`、`history/` | 正文、修改中的草稿和历史版本。手改内容有冲突时，先保留两种写法供你比较。 |
+| `points.jsonl`、`coverage.md` | 对照原始笔记和文章，检查有没有遗漏。 |
+| `questions.md`、`changes.md` | 待确认的问题和本次修改说明。 |
+
+</details>
 
 ## 本地验证
 
-以下命令只读随附样例，或在临时目录中测试。测试无需调用模型。
+脚本能检查已经记下的要点有没有从文中消失。如果一开始就没提取出某个要点，还得对照原文才能发现。下面的命令用随附示例和临时目录测试，无需调用模型。
 
 ```sh
 node skills/weave-notes/scripts/weave.cjs verify examples/weave

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Weave · Seven notes. One article.</title>
-  <meta name="description" content="Weave is a Codex skill that turns scattered notes into a clear article. Trace claims back to the source and catch missing caveats.">
+  <title>Weave · Turn scattered notes into an article</title>
+  <meta name="description" content="Save notes over several chats in Codex. Tell Weave who you’re writing for, turn the notes into an article, then update only the passages that need a correction.">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="weave.css">
   <script src="weave.js" defer></script>
@@ -20,8 +20,9 @@
   <header class="wrap">
     <a class="brand" href="#top"><img src="mark.svg" width="43" height="32" alt=""> Weave</a>
     <nav aria-label="Main">
-      <a href="#example">Example</a>
-      <a href="#check">Check a draft</a>
+      <a href="#start">Before and after</a>
+      <a href="#example">Full example</a>
+      <a href="#check">Draft check</a>
       <a href="zh-CN.html" hreflang="zh-CN" lang="zh-CN">中文</a>
       <a class="install" href="#install">Install <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
     </nav>
@@ -30,32 +31,58 @@
     <section class="hero wrap">
       <div class="pitch">
         <span class="label">A Codex skill by Sidelight</span>
-        <h1>Seven notes.<br><em>One article.</em></h1>
-        <p>Weave turns scattered notes into a clear article. Follow a claim back to its source and catch the caveats that slipped out in editing.</p>
+        <h1>Turn your notes<br><em>into an article.</em></h1>
+        <p>Weave is a writing assistant for Codex. Paste a chat today and add your own observations tomorrow. Mention the topic in a new chat to keep adding notes. When you’re ready to write, tell Weave who it’s for.</p>
         <div class="actions">
-          <a class="primary" href="#example">Read the example <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-          <button class="watch" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Watch the demo</button>
+          <a class="primary" href="#start">See before and after <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="try" href="#install">Try it in Codex <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         </div>
       </div>
-      <button class="desk" data-notes="DG" aria-label="Trace the 207 tokens to the two notes behind the claim">
+      <a class="desk" href="#start" aria-label="See three notes become a short guide for parents">
         <span class="backnote" aria-hidden="true">A<br> <i></i><i></i><i></i></span>
         <span class="book" aria-hidden="true"></span>
         <span class="plate" aria-hidden="true">
-          <span class="plate-bar"><span>Field notes</span> <span>№ 01</span></span>
-          <span class="plate-title">Does Codex read<br>all 80+ skills?</span>
+          <span class="plate-bar"><span>Family outings · Example</span> <span>№ 01</span></span>
+          <span class="plate-title">Taking a stroller to<br>the lake?</span>
           <img src="river.svg" alt="">
-          <span class="quote">Turning reminders on added about <mark>207 tokens</mark> to the new chat's input, including the markers around the rule.</span>
+          <span class="quote">Take the <mark>east gate</mark>. It’s a slightly longer walk, but the path is flat all the way to the lake.</span>
         </span>
         <img class="pencil" src="pencil.svg" alt="">
-        <span class="annotation" aria-hidden="true">Why 207?</span>
-      </button>
+        <span class="annotation" aria-hidden="true">From 3 notes</span>
+      </a>
+    </section>
+    <section id="start" class="wrap" aria-labelledby="start-title">
+      <span class="label">Example 01 · Fictional notes</span>
+      <h2 id="start-title">Three notes become a guide for parents visiting the lake.</h2>
+      <div class="comparison">
+        <div class="journal">
+          <h3>Notes from the week</h3>
+          <ol>
+            <li><b>Mon</b><span>A friend says the south gate is closest to the subway.</span></li>
+            <li><b>Wed</b><span>Took the stroller today. There are three flights of steps down to the lake from the south gate.</span></li>
+            <li><b>Fri</b><span>Tried the east gate. Flat all the way to the lake. Took five minutes longer than the south gate.</span></li>
+          </ol>
+        </div>
+        <div class="written">
+          <h3>What Weave wrote for parents</h3>
+          <blockquote aria-live="polite">Taking a stroller to the lake? Use the east gate. A friend says the south gate is closest to the subway, but there are three flights of steps on the way down. <span id="route" data-revised="With a stroller, the east route takes ten extra minutes, but it’s flat the whole way.">The east route takes five extra minutes, but it’s flat the whole way.</span></blockquote>
+          <div class="correction">
+            <button id="revise" class="primary" aria-controls="correction-note route" aria-expanded="false">Add a correction</button>
+            <small id="revision-status" role="status">See which sentence changes.</small>
+          </div>
+          <p id="correction-note" hidden><b>Later note</b>The walk took five extra minutes on my own and ten with the stroller.</p>
+        </div>
+      </div>
     </section>
     <section id="example" class="wrap">
       <div class="section-top">
-        <span class="label">Worked example</span>
+        <span class="label">Example 02 · Full article</span>
         <a href="../../examples/weave/article.en.md" download>Download Markdown <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
       </div>
-      <p class="touch-tip">Tap a <mark>highlight</mark> to open the source note.</p>
+      <div class="example-intro">
+        <p>Weave turned seven notes on Codex skill reminders into an article for beginners. Select a <mark>highlight</mark> to check the claim against the original notes.</p>
+        <button class="watch" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Skill reminders demo · 24s</button>
+      </div>
       <div class="reader">
         <article>
           <h2>Does Codex read all 80+ skills?</h2>
@@ -135,7 +162,7 @@
         <div>
           <h3>2. Start a new Codex chat</h3>
           <div class="snippet">
-            <code>$weave-notes Start a topic called “Reminder overhead.” Save this question for later without drafting yet. Does the skill list disappear when reminders are off?</code>
+            <code>$weave-notes Turn these three notes into a short guide for parents taking their kids to the lake for the first time. The south gate is closest to the subway. The path from there goes down three flights of steps. The east route takes five extra minutes and is flat all the way.</code>
             <button class="copy" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>
           </div>
         </div>
@@ -202,7 +229,7 @@
   </dialog>
   <dialog id="film" aria-labelledby="film-title">
     <div class="bar">
-      <h2 id="film-title">Weave in action</h2>
+      <h2 id="film-title">Weave · Skill reminders</h2>
       <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
     </div>
     <video controls playsinline preload="none" width="1920" height="1080" src="../../assets/weave/weave.mp4"></video>

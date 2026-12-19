@@ -1,6 +1,6 @@
 ![Sidelight · Skill Radar, Weave, Sketch and Primer](assets/header.svg)
 
-[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Sketch](#sketch)　·　[Primer](#primer)　·　[Explore the seven-note example](https://phunsukhwangdu.github.io/sidelight/weave/)　·　[Install Weave locally](docs/weave/README.md#install)
+[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Sketch](#sketch)　·　[Primer](#primer)　·　[See how Weave turns notes into an article](https://phunsukhwangdu.github.io/sidelight/weave/)　·　[Install Weave locally](docs/weave/README.md#install)
 
 ## Skill Radar
 
@@ -73,19 +73,25 @@ The integration test checks the actual instructions and skill list in two tempor
 
 ## Weave
 
-**Turn scattered notes into an article you can check.** Seven notes about Skill Radar include an early guess, two measurements and a correction. One number is easy to misread. What did those 207 tokens actually measure?
+**Turn a week of scattered notes into an article.** Paste a message into Codex today and add what you tried tomorrow. When you’re ready, tell Weave who you’re writing for. You can return to the same topic in another chat and ask it to update just one paragraph.
 
-[Read the article](examples/weave/article.en.md)　·　[Trace the evidence](examples/weave/coverage.en.md)　·　[Interactive demo](https://phunsukhwangdu.github.io/sidelight/weave/)　·　[Setup](docs/weave/README.md#install)　·　[中文](docs/weave/README.zh-CN.md)
+[See three notes become a guide for parents](https://phunsukhwangdu.github.io/sidelight/weave/#start)　·　[Install Weave](docs/weave/README.md#install)　·　[中文](docs/weave/README.zh-CN.md)
 
-![Weave traces a claim to two notes and restores a missing caveat about caching and billing. Simulated interaction.](assets/weave/weave.gif)
-
-[Download the ZIP](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip) and unzip it, or use a local clone. From the repository root, run `node bin/install-weave.cjs` with Node.js 18+. Start a new Codex chat and try this.
+Try this in a new Codex chat after installing Weave.
 
 ```text
-$weave-notes Start a topic called “Reminder overhead.” Save this question for later without drafting yet. Does the skill list disappear when reminders are off?
+$weave-notes Turn these notes into a short guide for parents visiting the lake for the first time. The south gate is closest to the station. There are three flights of stairs on that route. The east gate takes five minutes longer but the path is flat.
 ```
 
-Weave keeps topic files under `~/.weave-notes/` by default. The installer leaves existing skills and reminder rules alone.
+Weave keeps notes under `~/.weave-notes/` by default. The installer leaves existing skills and reminder rules alone.
+
+<details>
+<summary>Longer example · Writing a beginner’s guide to Codex skill reminders</summary>
+
+Seven notes include an early guess, two measurements and a correction. [Read the article](examples/weave/article.en.md) or [check its sources](https://phunsukhwangdu.github.io/sidelight/weave/#example).
+
+![A simulated edit traces a claim back to the original notes and restores a missing sentence.](assets/weave/weave.gif)
+</details>
 
 ## Sketch
 

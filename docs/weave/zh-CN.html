@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Weave · 七段碎片，一篇文章。</title>
-  <meta name="description" content="Weave 是一款 Codex 技能，帮你把零散笔记写成文章，点开结论就能回到原文，还能找回漏写的限定条件。">
+  <title>Weave · 把零散笔记写成一篇文章</title>
+  <meta name="description" content="用 Weave 在 Codex 里分次收集聊天片段、摘录和亲测结果，指定读者后写成文章。换个对话也能续写，有更正时只改相关段落。">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="weave.css">
   <script src="weave.js" defer></script>
@@ -20,7 +20,8 @@
   <header class="wrap">
     <a class="brand" href="#top"><img src="mark.svg" width="43" height="32" alt=""> Weave</a>
     <nav aria-label="主导航">
-      <a href="#example">读案例</a>
+      <a href="#start">看整理前后</a>
+      <a href="#example">读完整案例</a>
       <a href="#check">试试查漏</a>
       <a href="index.html" hreflang="en" lang="en">English</a>
       <a class="install" href="#install">安装 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
@@ -30,32 +31,58 @@
     <section class="hero wrap">
       <div class="pitch">
         <span class="label">Sidelight 出品 · Codex 技能</span>
-        <h1>七段碎片，<br><em>一篇文章。</em></h1>
-        <p>Weave 把陆续记下的问题、实验和纠正写成一篇文章。点开结论就能回看原文，还能找回改稿时漏掉的那一句。</p>
+        <h1>把零散笔记<br><em>写成一篇文章。</em></h1>
+        <p>Weave 是 Codex 里的写作助手。今天贴一段聊天，明天补一条亲身经历。换个对话，报上主题名就能接着记。想写文章时，告诉它写给谁看。</p>
         <div class="actions">
-          <a class="primary" href="#example">阅读样例文章 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-          <button class="watch" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> 看演示视频</button>
+          <a class="primary" href="#start">看整理前后 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="try" href="#install">在 Codex 里试试 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         </div>
       </div>
-      <button class="desk" data-notes="DG" aria-label="查看 207 tokens 的两条依据">
+      <a class="desk" href="#start" aria-label="看三条笔记如何写成一篇带娃出行指南">
         <span class="backnote" aria-hidden="true">A<br> <i></i><i></i><i></i></span>
         <span class="book" aria-hidden="true"></span>
         <span class="plate" aria-hidden="true">
-          <span class="plate-bar"><span>观察笔记</span> <span>№ 01</span></span>
-          <span class="plate-title">装了 80 多个技能，<br>Codex 每次都要读完吗？</span>
+          <span class="plate-bar"><span>带娃出行 · 示例</span> <span>№ 01</span></span>
+          <span class="plate-title">推婴儿车去湖边，<br>走哪个门？</span>
           <img src="river.svg" alt="">
-          <span class="quote">打开提醒后，新对话的输入多了约 <mark>207 tokens</mark>，其中包括包在规则外面的标记。</span>
+          <span class="quote">建议走<mark>东门</mark>。虽然要多走一会儿，但一路都是平路，不用搬着婴儿车下台阶。</span>
         </span>
         <img class="pencil" src="pencil.svg" alt="">
-        <span class="annotation" aria-hidden="true">207 哪来的？</span>
-      </button>
+        <span class="annotation" aria-hidden="true">来自三条笔记</span>
+      </a>
+    </section>
+    <section id="start" class="wrap" aria-labelledby="start-title">
+      <span class="label">示例 01 · 模拟笔记</span>
+      <h2 id="start-title">用三条笔记，给第一次带娃去湖边的家长写份指南</h2>
+      <div class="comparison">
+        <div class="journal">
+          <h3>这周陆续记下的事</h3>
+          <ol>
+            <li><b>周一</b><span>朋友说，南门离地铁站最近。</span></li>
+            <li><b>周三</b><span>我推着婴儿车走了一趟，从南门去湖边要下三段台阶。</span></li>
+            <li><b>周五</b><span>试了东门，去湖边一路都是平路，比走南门多花了五分钟。</span></li>
+          </ol>
+        </div>
+        <div class="written">
+          <h3>Weave 整理后的短文</h3>
+          <blockquote aria-live="polite">推婴儿车去湖边，建议走东门。朋友说南门离地铁站最近，但从那里去湖边要下三段台阶。<span id="route" data-revised="推车走东门要多花十分钟，好在一路都是平路。">走东门多花五分钟，好在一路都是平路。</span></blockquote>
+          <div class="correction">
+            <button id="revise" class="primary" aria-controls="correction-note route" aria-expanded="false">补一条更正</button>
+            <small id="revision-status" role="status">看看哪一句会变。</small>
+          </div>
+          <p id="correction-note" hidden><b>后来补充</b>我一个人走只多花五分钟，推车要多花十分钟。</p>
+        </div>
+      </div>
     </section>
     <section id="example" class="wrap">
       <div class="section-top">
-        <span class="label">样例成稿</span>
+        <span class="label">示例 02 · 完整文章</span>
         <a href="../../examples/weave/article.md" download>下载 Markdown <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
       </div>
-      <p class="touch-tip">点正文里的<mark>高亮文字</mark>，回看原始笔记。</p>
+      <div class="example-intro">
+        <p>这次要把关于 Codex 技能提醒的七段笔记，写成一篇给新手看的文章。点正文里的<mark>高亮文字</mark>，就能回看原始笔记，核对每个说法的依据。</p>
+        <button class="watch" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> 看技能提醒案例 · 24 秒</button>
+      </div>
       <div class="reader">
         <article>
           <h2>装了 80 多个技能，Codex 每次都要读完吗？</h2>
@@ -135,7 +162,7 @@
         <div>
           <h3>2. 新开一个 Codex 对话</h3>
           <div class="snippet">
-            <code>$weave-notes 新建主题「提醒的开销」，收下这条问题，先别写文章。关掉提醒，技能列表还在吗？</code>
+            <code>$weave-notes 请根据下面三条笔记，给第一次带娃去湖边的家长写一段出行建议。南门离地铁站最近。南门到湖边要下三段台阶。走东门多花五分钟，一路都是平路。</code>
             <button class="copy" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>复制</span></button>
           </div>
         </div>
@@ -195,7 +222,7 @@
   </dialog>
   <dialog id="film" aria-labelledby="film-title">
     <div class="bar">
-      <h2 id="film-title">Weave 演示</h2>
+      <h2 id="film-title">Weave · 技能提醒案例</h2>
       <button class="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
     </div>
     <video controls playsinline preload="none" width="1920" height="1080" src="../../assets/weave/weave.zh-CN.mp4"></video>
