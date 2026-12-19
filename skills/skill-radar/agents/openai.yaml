@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Radar"
+  short_description: "Suggest one installed skill when the next step changes"
+  default_prompt: "Use $skill-radar to suggest the one installed skill most useful at this point and explain why."
