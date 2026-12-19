@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self'; img-src 'self' data:">
+<title>同一个按钮，为什么点两次结果会不一样？</title><style>:root{--accent:#006e63}
+* { box-sizing:border-box }
+:root { color-scheme:light; --ink:#172f2b; --paper:#fffef9; --rule:#d4dfda; --muted:#536761; --serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif; --sans:"Avenir Next","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif }
+body { margin:0; background:var(--paper); color:var(--ink); font:normal 18px/1.83 var(--serif); overflow-wrap:anywhere; line-break:strict; text-autospace:normal }
+main { width:min(100% - 36px,37em); margin:0 auto; padding:clamp(32px,7vw,98px) 0 12vh }
+article { min-width:0 }
+:lang(en) p { hyphens:auto }
+p { margin:0 0 1.26em; text-wrap:pretty; orphans:3; widows:3 }
+h1,h2,h3,h4,h5,h6 { line-height:1.35; text-wrap:balance; break-after:avoid; scroll-margin:1em }
+h1 { margin:0 0 .6em; font-size:clamp(1.78em,4vw,2.7em); letter-spacing:-.025em; font-weight:600 }
+h2 { margin:1.8em 0 .75em; font-size:1.4em }
+h3,h4,h5,h6 { margin:1.5em 0 .6em; font-size:1.12em }
+a { color:var(--accent); text-underline-offset:.2em; overflow-wrap:anywhere }
+a:focus-visible,button:focus-visible,.scroll:focus-visible { outline:2px solid currentColor; outline-offset:4px }
+li { margin-bottom:.4em }
+ul,ol { padding-inline-start:1.6em }
+::marker { color:var(--accent); font-weight:600 }
+blockquote { margin:1.5em 0; padding:0 0 0 1.1em; border-left:3px solid var(--accent); color:#37534d }
+figure { margin:1.75em auto; max-width:27em; break-inside:avoid; page-break-inside:avoid }
+img { display:block; max-width:100%; height:auto; margin:auto; break-after:avoid }
+figure img { width:100% }
+figcaption,.footnotes,nav { font:normal .86em/1.65 var(--sans); color:var(--muted) }
+figcaption { margin-top:.8em; break-before:avoid }
+figcaption b { font-weight:600; color:var(--accent); margin-right:.6em }
+nav { padding:1em 0; margin:1.8em 0 2.5em; border-block:1px solid var(--rule) }
+nav a { display:block; margin-top:.35em }
+hr { border:0; border-top:1px solid var(--rule); margin-block:2em }
+code { font:.89em/1.65 ui-monospace,Menlo,Consolas,monospace; background:#edf3f0; padding:.1em .22em }
+pre { padding:1em; background:#16312d; color:#fbf7e9; border-radius:4px; tab-size:4; line-height:1.55 }
+pre code { font-size:.84em; color:inherit; background:none; padding:0 }
+pre,.scroll { overflow-x:auto; max-width:100%; margin:1.4em 0; overscroll-behavior-x:contain }
+table { border-collapse:collapse; width:100%; font:normal .9em/1.55 var(--sans); font-variant-numeric:tabular-nums; text-align:left; overflow-wrap:normal }
+td,th { padding:.6em 1em; min-width:7em; border-bottom:1px solid var(--rule) }
+th { background:#edf3f0 }
+.essay h1 { border-top:4px solid var(--accent); padding-top:.62em }
+.essay .lead { font-size:1.1em; color:#38554e }
+.tutorial { font:17px/1.75 var(--sans); background:white }
+.tutorial main { max-width:45em; width:min(100% - 36px,45em) }
+.tutorial h2 { display:flex; gap:.6em; align-items:baseline; border-top:1px solid var(--rule); padding-top:.8em }
+.tutorial article { counter-reset:step }
+.tutorial h2::before { counter-increment:step; content:counter(step,decimal-leading-zero); color:var(--accent); font:600 .69em/1 ui-monospace,monospace }
+.story { background:#faf5ed; line-height:2 }
+.story main { max-width:32em }
+.story h1 { margin:1em 0 1.45em; text-align:center; font-weight:500 }
+.story h2 { text-align:center; margin-block:2.5em 1.2em }
+.story figure { max-width:none; margin-block:2em }
+.story blockquote { padding:0 1em; border:none; font-style:italic; color:var(--accent); margin-block:2em }
+@media(max-width:480px) { body { font-size:17px } .tutorial { font-size:16px } }
+@page { size:A4; margin:20mm }
+@media print {
+  body,.story,.tutorial { background:white; font-size:11pt; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  main,.story main,.tutorial main { padding:0; margin:auto; width:100%; max-width:44em }
+  h1 { font-size:22pt }
+  [data-block]:has(> :is(h1,h2,h3,h4,h5,h6)) { break-after:avoid }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere }
+  pre,.scroll { overflow:visible }
+  td,th { min-width:0; overflow-wrap:anywhere; padding:4pt }
+  img,figure img { width:auto; max-height:66vh; object-fit:contain }
+  h1,h2,h3,h4,h5,h6,tr,blockquote,pre { break-inside:avoid }
+  nav { break-inside:avoid }
+}
+</style>
+<style>/* Local article styles */
+</style></head>
+<body class="essay"><main><article><div id="p-7a7b259f0c01" data-block="p-7a7b259f0c01"><h1 id="同一个按钮为什么点两次结果会不一样">同一个按钮，为什么点两次结果会不一样？</h1>
+</div>
+<div id="p-60c74394532b" data-block="p-60c74394532b"><p class="lead">收件箱里有一封未读邮件。你点了一下，没见动静，又点了一下。</p>
+</div>
+<div id="p-e3db5aa7d1c3" data-block="p-e3db5aa7d1c3"><h2 id="第二次点击改变了什么">第二次点击，改变了什么？</h2>
+</div>
+<div id="p-11aad20333bd" data-block="p-11aad20333bd"><p>如果按钮写的是“设为已读”，第一次把邮件设为已读，第二次它仍是已读。如果写的是“切换已读”，第一次变成已读，第二次却又变回未读。</p>
+</div>
+<figure id="fig-mail"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NzIiIGhlaWdodD0iNTAyIiB2aWV3Qm94PSIwIDAgMzM2IDI1MSIgeG1sOmxhbmc9InpoLUNOIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuWQjOS4gOWwgemCruS7tui1t+WIneacquivu+OAguS4pOenjeaTjeS9nOesrOS4gOasoeeCueWHu+WQjuWdh+W3suivu+OAguesrOS6jOasoeeCueWHu+WQju+8jOiuvuS4uuW3suivu+S7jeaYr+W3suivu++8jOWIh+aNouW3suivu+WbnuWIsOacquivu+OAgiI+Cjx0aXRsZT7lkIzkuIDlsIHpgq7ku7botbfliJ3mnKror7vjgILkuKTnp43mk43kvZznrKzkuIDmrKHngrnlh7vlkI7lnYflt7Lor7vjgILnrKzkuozmrKHngrnlh7vlkI7vvIzorr7kuLrlt7Lor7vku43mmK/lt7Lor7vvvIzliIfmjaLlt7Lor7vlm57liLDmnKror7vjgII8L3RpdGxlPjxkZXNjPuayv+S4pOWIl+WQkeS4i+eci++8jOW3ruW8guWHuueOsOWcqOesrOS6jOasoeeCueWHu+OAgjwvZGVzYz4KPHJlY3Qgd2lkdGg9IjMzNiIgaGVpZ2h0PSIyNTEiIHJ4PSIxMCIgZmlsbD0iI2ZmZmRmNyIvPgo8ZyBmb250LWZhbWlseT0iQXJpYWwsIFBpbmdGYW5nIFNDLCBNaWNyb3NvZnQgWWFIZWksIE5vdG8gU2FucyBDSksgU0MsIHNhbnMtc2VyaWYiPgo8cmVjdCB4PSI4IiB5PSIxMiIgd2lkdGg9IjEzMCIgaGVpZ2h0PSIzOSIgcng9IjYiIGZpbGw9IiMwMDZlNjMiIHN0cm9rZT0ibm9uZSIvPgo8dGV4dCB4PSI3MyIgeT0iMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZkZjciPuiuvuS4uuW3suivuzwvdGV4dD4KPHJlY3QgeD0iMTk4IiB5PSIxMiIgd2lkdGg9IjEzMCIgaGVpZ2h0PSIzOSIgcng9IjYiIGZpbGw9IiNhMzQxMWUiIHN0cm9rZT0ibm9uZSIvPgo8dGV4dCB4PSIyNjMiIHk9IjM3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZGY3Ij7liIfmjaLlt7Lor7s8L3RleHQ+Cjx0ZXh0IHg9IjE2OCIgeT0iOTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0ZjYyNWUiPuWIneWnizwvdGV4dD4KPHJlY3QgeD0iMjEiIHk9IjY2IiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjM5IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2FkNGNjIi8+CjxyZWN0IHg9IjQyIiB5PSI3OC41IiB3aWR0aD0iMTgiIGhlaWdodD0iMTQiIHJ4PSIyIiBmaWxsPSIjMTcyZTJjIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTQ0IDgxLjVsNyA1IDcgLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmRmNyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iODYiIHk9IjkxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTcyZTJjIj7mnKror7s8L3RleHQ+CjxyZWN0IHg9IjIxMSIgeT0iNjYiIHdpZHRoPSIxMDQiIGhlaWdodD0iMzkiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjYWQ0Y2MiLz4KPHJlY3QgeD0iMjMyIiB5PSI3OC41IiB3aWR0aD0iMTgiIGhlaWdodD0iMTQiIHJ4PSIyIiBmaWxsPSIjMTcyZTJjIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTIzNCA4MS41bDcgNSA3IC01IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZkZjciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjI3NiIgeT0iOTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNzJlMmMiPuacquivuzwvdGV4dD4KPHRleHQgeD0iMTY4IiB5PSIxNTciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0ZjYyNWUiPuesrOS4gOasoTwvdGV4dD4KPHBhdGggZD0iTTczIDEwOVYxMjdtLTUgLTUgNSA1IDUgLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNmU2MyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHJlY3QgeD0iMjEiIHk9IjEzMyIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIzOSIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NhZDRjYyIvPgo8cGF0aCBkPSJNNDIgMTUwLjVsOSAtNiA5IDZ2MTBoLTE4ek00MiAxNTAuNWw5IDUgOSAtNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTcyZTJjIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI4NiIgeT0iMTU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTcyZTJjIj7lt7Lor7s8L3RleHQ+CjxwYXRoIGQ9Ik0yNjMgMTA5VjEyN20tNSAtNSA1IDUgNSAtNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTM0MTFlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cmVjdCB4PSIyMTEiIHk9IjEzMyIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIzOSIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NhZDRjYyIvPgo8cGF0aCBkPSJNMjMyIDE1MC41bDkgLTYgOSA2djEwaC0xOHpNMjMyIDE1MC41bDkgNSA5IC01IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNzJlMmMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjI3NiIgeT0iMTU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTcyZTJjIj7lt7Lor7s8L3RleHQ+Cjx0ZXh0IHg9IjE2OCIgeT0iMjI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNGY2MjVlIj7nrKzkuozmrKE8L3RleHQ+CjxwYXRoIGQ9Ik03MyAxNzZWMTk0bS01IC01IDUgNSA1IC01IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDZlNjMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxyZWN0IHg9IjIxIiB5PSIyMDAiIHdpZHRoPSIxMDQiIGhlaWdodD0iMzkiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjYWQ0Y2MiLz4KPHBhdGggZD0iTTQyIDIxNy41bDkgLTYgOSA2djEwaC0xOHpNNDIgMjE3LjVsOSA1IDkgLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MmUyYyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iODYiIHk9IjIyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE3MmUyYyI+5bey6K+7PC90ZXh0Pgo8cGF0aCBkPSJNMjYzIDE3NlYxOTRtLTUgLTUgNSA1IDUgLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2EzNDExZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHJlY3QgeD0iMjExIiB5PSIyMDAiIHdpZHRoPSIxMDQiIGhlaWdodD0iMzkiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjYWQ0Y2MiLz4KPHJlY3QgeD0iMjMyIiB5PSIyMTIuNSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iIzE3MmUyYyIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik0yMzQgMjE1LjVsNyA1IDcgLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmRmNyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMjc2IiB5PSIyMjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNzJlMmMiPuacquivuzwvdGV4dD4KPC9nPjwvc3ZnPgo=" alt="同一封邮件起初未读。两种操作第一次点击后均已读。第二次点击后，设为已读仍是已读，切换已读回到未读。"><figcaption><b>图 1</b> 沿两列向下看，差异出现在第二次点击。</figcaption></figure>
+<div id="p-7e1f9c7d589d" data-block="p-7e1f9c7d589d"><p>区别就在第二次。一个按钮只管把状态设成“已读”，另一个每次都把当前状态翻过来。</p>
+</div>
+<div id="p-0715c3471d53" data-block="p-0715c3471d53"><h2 id="再看一眼通知">再看一眼通知</h2>
+</div>
+<div id="p-adafaa09e28c" data-block="p-adafaa09e28c"><p>假设每点一次，系统还会发一条通知。连点两次“设为已读”，邮件仍是已读，收件人却收到了两条通知。</p>
+</div>
+<div id="p-f50b2f096aa2" data-block="p-f50b2f096aa2"><p>所以，想知道多点一次有没有影响，除了看邮件的状态，还得看这次点击顺手做了什么。</p>
+</div>
+</article></main></body></html>

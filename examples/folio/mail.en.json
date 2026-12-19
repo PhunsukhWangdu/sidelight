@@ -1,0 +1,10 @@
+{
+  "figures": [{
+    "id": "mail", "type": "compare", "after": "the second makes it unread again",
+    "purpose": "When do the two paths diverge?",
+    "alt": "Both start unread. Both are read after one tap. On the second, Mark as read leaves the message read while Toggle read makes it unread.",
+    "caption": "Read down each column. The paths diverge on the second tap.",
+    "columns": ["Mark as read", "Toggle read"], "symbol": "mail", "arrows": true,
+    "rows": [["Start","Unread","Unread"],["Tap 1","Read","Read"],["Tap 2","Read","Unread"]]
+  }]
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Put the picture where the question starts. · Folio</title>
+  <meta name="description" content="Folio lays out your draft for mobile, keeps your words intact and draws the figures that help readers follow along.">
+  <link rel="icon" href="mark.svg">
+  <link rel="alternate" href="zh-CN.html" hreflang="zh-CN">
+  <link rel="stylesheet" href="folio.css">
+  <script defer src="folio.js"></script>
+  <noscript><style>
+    .controls [role=group], .copy, #reset, .total, .directions b { display:none }
+    .track button { pointer-events:none }
+  </style></noscript>
+</head>
+<body class="showcase">
+  <header class="wrap">
+    <a class="logo" href="index.html"><img src="mark.svg" alt="" width="33" height="33">Folio<i>.</i></a>
+    <a class="parent" href="../index.html">Sidelight</a>
+    <nav>
+      <a class="wide" href="https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/layout-article">GitHub ↗</a>
+      <a lang="zh-CN" hreflang="zh-CN" href="zh-CN.html">简体中文</a>
+      <a class="install" href="#install">Install ↓</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="spread">
+      <section class="pitch">
+        <p class="stamp">A Codex skill for writers</p>
+        <h1>Put the <em>picture</em><br>where the<br>question starts.</h1>
+        <p class="intro">Folio lays out your draft for mobile, keeps your words intact and draws the figures that help readers follow along.</p>
+        <div class="links">
+          <a class="primary" href="read.html">Read the article →</a>
+          <a href="#demo"><span aria-hidden="true">▷</span> Watch the demo</a>
+        </div>
+      </section>
+      <section id="compare" aria-label="Compare three editions">
+        <div class="controls">
+          <div role="group" aria-label="View">
+            <button type="button" data-mode="draft" aria-pressed="false">Draft</button>
+            <button type="button" data-mode="layout" aria-pressed="false">Typeset</button>
+            <button type="button" data-mode="illustrated" aria-pressed="true">Illustrated</button>
+          </div>
+          <span class="stamp">Synthetic example</span>
+        </div>
+        <div class="sheet">
+          <pre id="draft" hidden># Why can two clicks on the same button give different results?
+
+There’s one unread email in your inbox. You click once. Nothing seems to happen, so you click again.
+
+## What changes on the second click?
+
+With “Mark as read”, the first click marks the email as read. The second leaves it read. With “Toggle read”, the first click marks it as read, but the second makes it unread again.
+
+The difference shows up on the second click. One button always sets the state to “read”. The other flips the current state every time.
+
+## Now check the notifications
+
+Suppose each click also sends a notification. Click “Mark as read” twice and the email still shows as read, but the recipient gets two notifications.
+
+To tell whether an extra click matters, check the email’s state and what else the click did along the way.
+</pre>
+          <article id="article">
+  <h1>Why can two clicks on the same button give different results?</h1>
+  <p>There’s one unread email in your inbox. You click once. Nothing seems to happen, so you click again.</p>
+  <h2>What changes on the second click?</h2>
+  <p>With “Mark as read”, the first click marks the email as read. The second leaves it read. With “Toggle read”, the first click marks it as read, but the second makes it unread again.</p>
+  <figure id="paths" aria-labelledby="caption">
+    <div class="directions">
+      <span>Fig. 1</span>
+      <b>Click each button twice</b>
+      <button type="button" id="reset"><span aria-hidden="true">↺</span> Reset</button>
+    </div>
+    <div class="tracks">
+      <div class="track set" data-count="0" role="group" aria-label="Mark as read">
+      <button type="button" data-action="set">Mark as read</button>
+      <span class="state" data-step="0" role="img" aria-label="Start · Unread"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><rect x="3" y="6" width="28" height="19" rx="2" fill="currentColor"/><path stroke="white" d="m4 7 13 10L30 7"/><circle cx="30" cy="6" r="4.6" fill="currentColor" stroke="white"/></svg>Unread</span>
+      <span class="state" data-step="1" role="img" aria-label="1st click · Read"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><path d="M4 12 17 2l13 10v13H4Z" fill="currentColor" fill-opacity=".15"/><path d="M8 14V7h18v7" fill="white"/><path d="m4 12 9 6m17-6-9 6M4 25l13-10 13 10M13 11h8"/></svg>Read</span>
+      <span class="state" data-step="2" role="img" aria-label="2nd click · Read"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><path d="M4 12 17 2l13 10v13H4Z" fill="currentColor" fill-opacity=".15"/><path d="M8 14V7h18v7" fill="white"/><path d="m4 12 9 6m17-6-9 6M4 25l13-10 13 10M13 11h8"/></svg>Read</span>
+      <strong class="total" role="img" aria-label="0 notifications">0</strong>
+    </div>
+      <div class="axis" aria-hidden="true">
+        <span>Start</span>
+        <span>1st click</span>
+        <span>2nd click</span>
+        <span class="total">Alerts</span>
+      </div>
+      <div class="track toggle" data-count="0" role="group" aria-label="Toggle read">
+      <button type="button" data-action="toggle">Toggle read</button>
+      <span class="state" data-step="0" role="img" aria-label="Start · Unread"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><rect x="3" y="6" width="28" height="19" rx="2" fill="currentColor"/><path stroke="white" d="m4 7 13 10L30 7"/><circle cx="30" cy="6" r="4.6" fill="currentColor" stroke="white"/></svg>Unread</span>
+      <span class="state" data-step="1" role="img" aria-label="1st click · Read"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><path d="M4 12 17 2l13 10v13H4Z" fill="currentColor" fill-opacity=".15"/><path d="M8 14V7h18v7" fill="white"/><path d="m4 12 9 6m17-6-9 6M4 25l13-10 13 10M13 11h8"/></svg>Read</span>
+      <span class="state" data-step="2" role="img" aria-label="2nd click · Unread"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><rect x="3" y="6" width="28" height="19" rx="2" fill="currentColor"/><path stroke="white" d="m4 7 13 10L30 7"/><circle cx="30" cy="6" r="4.6" fill="currentColor" stroke="white"/></svg>Unread</span>
+      <strong class="total" role="img" aria-label="0 notifications">0</strong>
+    </div>
+    </div>
+    <span class="sr-only" role="status"></span>
+    <figcaption id="caption">Read down each column. The counters assume one notification per click.</figcaption>
+  </figure>
+  <p>The difference shows up on the second click. One button always sets the state to “read”. The other flips the current state every time.</p>
+  <h2>Now check the notifications</h2>
+  <p>Suppose each click also sends a notification. Click “Mark as read” twice and the email still shows as read, but the recipient gets two notifications.</p>
+  <p>To tell whether an extra click matters, check the email’s state and what else the click did along the way.</p>
+</article>
+        </div>
+        <div class="notes">
+          <span>Same words in all three editions.</span>
+          <a href="samples/mail.en.zip" download>Download sample ZIP <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+    </div>
+    <section id="demo">
+      <div>
+        <span class="stamp">Synthetic example</span>
+        <h2>Watch the second click.</h2>
+        <p>Two clicks. Two nearly identical labels. Follow the two paths from a block of text to a figure you can try on your phone.</p>
+        <a href="media/folio.mp4" download>Download MP4 · 22 s ↓</a>
+      </div>
+      <div class="player">
+        <video controls playsinline preload="none" src="media/folio.mp4" poster="media/cover.png" width="1920" height="1080" aria-label="Folio demo"></video>
+        <button type="button" hidden><span>▶ Play</span></button>
+      </div>
+    </section>
+    <section id="install">
+      <div>
+        <span class="stamp">Git · Node.js 18+ · npm</span>
+        <h2>Try it on a draft.</h2>
+        <p>Run the command in a terminal to install Folio from GitHub and its dependencies from npm. Open a new Codex chat, paste the prompt and add your article as text or Markdown.</p>
+        <a href="https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/layout-article">Inspect the skill on GitHub ↗</a>
+      </div>
+      <div>
+        <div class="snippet">
+    <h3>1. Install Folio</h3><button class="copy" type="button" aria-label="Copy · 1. Install Folio">Copy</button>
+    <code>git clone --depth 1 https://github.com/PhunsukhWangdu/sidelight.git &amp;&amp; node sidelight/bin/install-folio.cjs</code>
+  </div>
+        <div class="snippet">
+    <h3>2. Ask Codex</h3><button class="copy" type="button" aria-label="Copy · 2. Ask Codex">Copy</button>
+    <code>$layout-article Lay out the article below for mobile. Keep my wording and order. Where a reader might get stuck, make a visual and put it right there. Give me the finished article and editable files.</code>
+  </div>
+        <span class="sr-only" role="status"></span>
+      </div>
+    </section>
+    <footer>
+      <div>
+        <h2>Which picture helped?</h2>
+        <p>What would you cut? How many edits did you make? Would you use Folio again? Please leave out private text.</p>
+      </div>
+      <a href="https://github.com/PhunsukhWangdu/sidelight/issues/new?title=Folio%20%E2%80%94%20">Share feedback ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

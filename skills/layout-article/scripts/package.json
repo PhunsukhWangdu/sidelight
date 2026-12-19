@@ -1,0 +1,14 @@
+{
+  "name": "sidelight-folio-render",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "fflate": "0.8.4",
+    "markdown-it": "14.3.4",
+    "markdown-it-footnote": "4.1.0"
+  }
+}

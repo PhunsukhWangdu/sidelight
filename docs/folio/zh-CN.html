@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>读到哪儿容易卡住，图就画在哪儿。 · Folio</title>
+  <meta name="description" content="Folio 保留你的原话，把文章排成适合手机阅读的版式。遇到容易混淆的地方，它会画张图帮读者看明白。">
+  <link rel="icon" href="mark.svg">
+  <link rel="alternate" href="index.html" hreflang="en">
+  <link rel="stylesheet" href="folio.css">
+  <script defer src="folio.js"></script>
+  <noscript><style>
+    .controls [role=group], .copy, #reset, .total, .directions b { display:none }
+    .track button { pointer-events:none }
+  </style></noscript>
+</head>
+<body class="showcase">
+  <header class="wrap">
+    <a class="logo" href="zh-CN.html"><img src="mark.svg" alt="" width="33" height="33">Folio<i>.</i></a>
+    <a class="parent" href="../index.html">Sidelight</a>
+    <nav>
+      <a class="wide" href="https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/layout-article">GitHub ↗</a>
+      <a lang="en" hreflang="en" href="index.html">English</a>
+      <a class="install" href="#install">安装 ↓</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="spread">
+      <section class="pitch">
+        <p class="stamp">给写作者的 Codex 技能</p>
+        <h1>读到哪儿<br>容易卡住，<br><em>图</em>就画在哪儿。</h1>
+        <p class="intro">Folio 保留你的原话，把文章排成适合手机阅读的版式。遇到容易混淆的地方，它会画张图帮读者看明白。</p>
+        <div class="links">
+          <a class="primary" href="read.zh-CN.html">打开图文成稿 →</a>
+          <a href="#demo"><span aria-hidden="true">▷</span> 观看演示</a>
+        </div>
+      </section>
+      <section id="compare" aria-label="对照三种版本">
+        <div class="controls">
+          <div role="group" aria-label="查看版本">
+            <button type="button" data-mode="draft" aria-pressed="false">原稿</button>
+            <button type="button" data-mode="layout" aria-pressed="false">排版后</button>
+            <button type="button" data-mode="illustrated" aria-pressed="true">图文成稿</button>
+          </div>
+          <span class="stamp">合成案例</span>
+        </div>
+        <div class="sheet">
+          <pre id="draft" hidden># 同一个按钮，为什么点两次结果会不一样？
+
+收件箱里有一封未读邮件。你点了一下，没见动静，又点了一下。
+
+## 第二次点击，改变了什么？
+
+如果按钮写的是“设为已读”，第一次把邮件设为已读，第二次它仍是已读。如果写的是“切换已读”，第一次变成已读，第二次却又变回未读。
+
+区别就在第二次。一个按钮只管把状态设成“已读”，另一个每次都把当前状态翻过来。
+
+## 再看一眼通知
+
+假设每点一次，系统还会发一条通知。连点两次“设为已读”，邮件仍是已读，收件人却收到了两条通知。
+
+所以，想知道多点一次有没有影响，除了看邮件的状态，还得看这次点击顺手做了什么。
+</pre>
+          <article id="article">
+  <h1>同一个按钮，为什么点两次结果会不一样？</h1>
+  <p>收件箱里有一封未读邮件。你点了一下，没见动静，又点了一下。</p>
+  <h2>第二次点击，改变了什么？</h2>
+  <p>如果按钮写的是“设为已读”，第一次把邮件设为已读，第二次它仍是已读。如果写的是“切换已读”，第一次变成已读，第二次却又变回未读。</p>
+  <figure id="paths" aria-labelledby="caption">
+    <div class="directions">
+      <span>图 1</span>
+      <b>两个按钮各点两次</b>
+      <button type="button" id="reset"><span aria-hidden="true">↺</span> 重置</button>
+    </div>
+    <div class="tracks">
+      <div class="track set" data-count="0" role="group" aria-label="设为已读">
+      <button type="button" data-action="set">设为已读</button>
+      <span class="state" data-step="0" role="img" aria-label="初始 · 未读"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><rect x="3" y="6" width="28" height="19" rx="2" fill="currentColor"/><path stroke="white" d="m4 7 13 10L30 7"/><circle cx="30" cy="6" r="4.6" fill="currentColor" stroke="white"/></svg>未读</span>
+      <span class="state" data-step="1" role="img" aria-label="第一次 · 已读"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><path d="M4 12 17 2l13 10v13H4Z" fill="currentColor" fill-opacity=".15"/><path d="M8 14V7h18v7" fill="white"/><path d="m4 12 9 6m17-6-9 6M4 25l13-10 13 10M13 11h8"/></svg>已读</span>
+      <span class="state" data-step="2" role="img" aria-label="第二次 · 已读"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><path d="M4 12 17 2l13 10v13H4Z" fill="currentColor" fill-opacity=".15"/><path d="M8 14V7h18v7" fill="white"/><path d="m4 12 9 6m17-6-9 6M4 25l13-10 13 10M13 11h8"/></svg>已读</span>
+      <strong class="total" role="img" aria-label="0 条通知">0</strong>
+    </div>
+      <div class="axis" aria-hidden="true">
+        <span>初始</span>
+        <span>第一次</span>
+        <span>第二次</span>
+        <span class="total">通知数</span>
+      </div>
+      <div class="track toggle" data-count="0" role="group" aria-label="切换已读">
+      <button type="button" data-action="toggle">切换已读</button>
+      <span class="state" data-step="0" role="img" aria-label="初始 · 未读"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><rect x="3" y="6" width="28" height="19" rx="2" fill="currentColor"/><path stroke="white" d="m4 7 13 10L30 7"/><circle cx="30" cy="6" r="4.6" fill="currentColor" stroke="white"/></svg>未读</span>
+      <span class="state" data-step="1" role="img" aria-label="第一次 · 已读"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><path d="M4 12 17 2l13 10v13H4Z" fill="currentColor" fill-opacity=".15"/><path d="M8 14V7h18v7" fill="white"/><path d="m4 12 9 6m17-6-9 6M4 25l13-10 13 10M13 11h8"/></svg>已读</span>
+      <span class="state" data-step="2" role="img" aria-label="第二次 · 未读"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><rect x="3" y="6" width="28" height="19" rx="2" fill="currentColor"/><path stroke="white" d="m4 7 13 10L30 7"/><circle cx="30" cy="6" r="4.6" fill="currentColor" stroke="white"/></svg>未读</span>
+      <strong class="total" role="img" aria-label="0 条通知">0</strong>
+    </div>
+    </div>
+    <span class="sr-only" role="status"></span>
+    <figcaption id="caption">从上往下看两列。下方计数假设每点一次就发一条通知。</figcaption>
+  </figure>
+  <p>区别就在第二次。一个按钮只管把状态设成“已读”，另一个每次都把当前状态翻过来。</p>
+  <h2>再看一眼通知</h2>
+  <p>假设每点一次，系统还会发一条通知。连点两次“设为已读”，邮件仍是已读，收件人却收到了两条通知。</p>
+  <p>所以，想知道多点一次有没有影响，除了看邮件的状态，还得看这次点击顺手做了什么。</p>
+</article>
+        </div>
+        <div class="notes">
+          <span>三种版本，正文逐字相同。</span>
+          <a href="samples/mail.zip" download>下载样例 ZIP <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+    </div>
+    <section id="demo">
+      <div>
+        <span class="stamp">合成案例</span>
+        <h2>看清第二次点击。</h2>
+        <p>两个按钮看似差不多，直到点了第二次。看看 Folio 怎么把一段文字排成一张能在手机上亲手试的对照图。</p>
+        <a href="media/folio.zh-CN.mp4" download>下载 MP4 · 22 秒 ↓</a>
+      </div>
+      <div class="player">
+        <video controls playsinline preload="none" src="media/folio.zh-CN.mp4" poster="media/cover.zh-CN.png" width="1920" height="1080" aria-label="Folio 演示"></video>
+        <button type="button" hidden><span>▶ 播放</span></button>
+      </div>
+    </section>
+    <section id="install">
+      <div>
+        <span class="stamp">Git · Node.js 18+ · npm</span>
+        <h2>用自己的稿子试试。</h2>
+        <p>在终端执行命令，从 GitHub 安装 Folio 并从 npm 获取依赖。打开新的 Codex 对话，粘贴下方用法，再附上纯文本或 Markdown 原稿。</p>
+        <a href="https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/layout-article">在 GitHub 查看技能 ↗</a>
+      </div>
+      <div>
+        <div class="snippet">
+    <h3>1. 安装 Folio</h3><button class="copy" type="button" aria-label="复制 · 1. 安装 Folio">复制</button>
+    <code>git clone --depth 1 https://github.com/PhunsukhWangdu/sidelight.git &amp;&amp; node sidelight/bin/install-folio.cjs</code>
+  </div>
+        <div class="snippet">
+    <h3>2. 在 Codex 中使用</h3><button class="copy" type="button" aria-label="复制 · 2. 在 Codex 中使用">复制</button>
+    <code>$layout-article 帮我排好这篇文章。保留原文和顺序。读到哪里需要一张图才好懂，你自己判断、把图做出来，放到对应位置。给我一版能在手机上直接看的成稿和可编辑文件。</code>
+  </div>
+        <span class="sr-only" role="status"></span>
+      </div>
+    </section>
+    <footer>
+      <div>
+        <h2>哪张图帮到了你？</h2>
+        <p>哪儿多余？排好之后还改了几处？还会再用吗？请勿附上私人原稿。</p>
+      </div>
+      <a href="https://github.com/PhunsukhWangdu/sidelight/issues/new?title=Folio%20%E2%80%94%20">反馈使用体验 ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

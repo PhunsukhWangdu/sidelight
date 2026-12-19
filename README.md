@@ -1,6 +1,6 @@
 ![Sidelight · Skill Radar, Weave, Sketch and Primer](assets/header.svg)
 
-[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Sketch](#sketch)　·　[Primer](#primer)　·　[See how Weave turns notes into an article](https://phunsukhwangdu.github.io/sidelight/weave/)　·　[Install Weave locally](docs/weave/README.md#install)
+[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Sketch](#sketch)　·　[Primer](#primer)　·　[Folio](#folio)　·　[See how Weave turns notes into an article](https://phunsukhwangdu.github.io/sidelight/weave/)　·　[Install Weave locally](docs/weave/README.md#install)
 
 ## Skill Radar
 
@@ -108,6 +108,12 @@ Seven notes include an early guess, two measurements and a correction. [Read the
 [Try both buttons](https://phunsukhwangdu.github.io/sidelight/primer/)　·　[Read the rewrite](examples/primer/articles/read.md)　·　[Compare the synthetic draft](examples/primer/articles/before.md)　·　[Install Primer](examples/primer/README.md#install)　·　[中文](examples/primer/README.zh-CN.md)
 
 [![A synthetic definition becomes two taps on an unread message, then a new question about volume.](docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/)
+
+## Folio
+
+**Put the picture where the question starts.** Give `$layout-article` a finished draft. Switch between three editions of one short article. The wording stays the same. A single diagram shows where two clicks lead.
+
+[Read the article](https://phunsukhwangdu.github.io/sidelight/folio/read.html)　·　[Compare editions](https://phunsukhwangdu.github.io/sidelight/folio/#compare)　·　[Install Folio](docs/folio/README.md#install)　·　[22-second demo](https://phunsukhwangdu.github.io/sidelight/folio/media/folio.mp4)
 
 ## More from Sidelight
 

@@ -1,0 +1,10 @@
+{
+  "style": "story", "accent": "#a73d14",
+  "figures": [{
+    "id": "harbor", "type": "image", "after": "水面上多了一扇窗",
+    "file": "boat.png", "source": "Folio · AI 生成的原创故事插画，虚构场景",
+    "purpose": "纸船为什么能靠近三楼的窗？",
+    "alt": "路沿下的水洼里，橘红纸船正漂到一扇亮着灯的窗子的倒影旁。",
+    "caption": "窗的倒影，就在船边。"
+  }]
+}

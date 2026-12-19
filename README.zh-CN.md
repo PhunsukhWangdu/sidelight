@@ -1,6 +1,6 @@
 ![Sidelight · 侧光](assets/header.svg)
 
-[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Sketch](#sketch)　·　[Primer](#primer)　·　[看 Weave 怎么把笔记写成文章](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)　·　[本地安装 Weave](docs/weave/README.zh-CN.md#安装)
+[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Sketch](#sketch)　·　[Primer](#primer)　·　[Folio](#folio)　·　[看 Weave 怎么把笔记写成文章](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)　·　[本地安装 Weave](docs/weave/README.zh-CN.md#安装)
 
 ## Skill Radar
 
@@ -108,6 +108,12 @@ $weave-notes 请根据下面三条笔记，给第一次带娃去湖边的家长�
 [试试两个按钮](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)　·　[读成稿](examples/primer/articles/read.zh-CN.md)　·　[改写前后](examples/primer/articles/notes.zh-CN.md)　·　[安装 Primer](examples/primer/README.zh-CN.md#安装)
 
 [![从合成定义到两次点击，再换一道音量题。](docs/primer/media/primer.zh-CN.gif)](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)
+
+## Folio
+
+**读到哪儿容易卡住，图就画在哪儿。** 把写好的稿子交给 `$layout-article`。切换同一篇文章的三个版本，原话都在。多一张图，就看清了第二次点击的区别。
+
+[读成稿](https://phunsukhwangdu.github.io/sidelight/folio/read.zh-CN.html)　·　[前后对比](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html#compare)　·　[安装 Folio](docs/folio/README.zh-CN.md#安装)　·　[22 秒中文演示](https://phunsukhwangdu.github.io/sidelight/folio/media/folio.zh-CN.mp4)
 
 ## Sidelight 的其他技能
 

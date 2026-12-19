@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self'; img-src 'self' data:">
+<title>多了一倍，究竟是多了多少？</title><style>:root{--accent:#006e63}
+* { box-sizing:border-box }
+:root { color-scheme:light; --ink:#172f2b; --paper:#fffef9; --rule:#d4dfda; --muted:#536761; --serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif; --sans:"Avenir Next","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif }
+body { margin:0; background:var(--paper); color:var(--ink); font:normal 18px/1.83 var(--serif); overflow-wrap:anywhere; line-break:strict; text-autospace:normal }
+main { width:min(100% - 36px,37em); margin:0 auto; padding:clamp(32px,7vw,98px) 0 12vh }
+article { min-width:0 }
+:lang(en) p { hyphens:auto }
+p { margin:0 0 1.26em; text-wrap:pretty; orphans:3; widows:3 }
+h1,h2,h3,h4,h5,h6 { line-height:1.35; text-wrap:balance; break-after:avoid; scroll-margin:1em }
+h1 { margin:0 0 .6em; font-size:clamp(1.78em,4vw,2.7em); letter-spacing:-.025em; font-weight:600 }
+h2 { margin:1.8em 0 .75em; font-size:1.4em }
+h3,h4,h5,h6 { margin:1.5em 0 .6em; font-size:1.12em }
+a { color:var(--accent); text-underline-offset:.2em; overflow-wrap:anywhere }
+a:focus-visible,button:focus-visible,.scroll:focus-visible { outline:2px solid currentColor; outline-offset:4px }
+li { margin-bottom:.4em }
+ul,ol { padding-inline-start:1.6em }
+::marker { color:var(--accent); font-weight:600 }
+blockquote { margin:1.5em 0; padding:0 0 0 1.1em; border-left:3px solid var(--accent); color:#37534d }
+figure { margin:1.75em auto; max-width:27em; break-inside:avoid; page-break-inside:avoid }
+img { display:block; max-width:100%; height:auto; margin:auto; break-after:avoid }
+figure img { width:100% }
+figcaption,.footnotes,nav { font:normal .86em/1.65 var(--sans); color:var(--muted) }
+figcaption { margin-top:.8em; break-before:avoid }
+figcaption b { font-weight:600; color:var(--accent); margin-right:.6em }
+nav { padding:1em 0; margin:1.8em 0 2.5em; border-block:1px solid var(--rule) }
+nav a { display:block; margin-top:.35em }
+hr { border:0; border-top:1px solid var(--rule); margin-block:2em }
+code { font:.89em/1.65 ui-monospace,Menlo,Consolas,monospace; background:#edf3f0; padding:.1em .22em }
+pre { padding:1em; background:#16312d; color:#fbf7e9; border-radius:4px; tab-size:4; line-height:1.55 }
+pre code { font-size:.84em; color:inherit; background:none; padding:0 }
+pre,.scroll { overflow-x:auto; max-width:100%; margin:1.4em 0; overscroll-behavior-x:contain }
+table { border-collapse:collapse; width:100%; font:normal .9em/1.55 var(--sans); font-variant-numeric:tabular-nums; text-align:left; overflow-wrap:normal }
+td,th { padding:.6em 1em; min-width:7em; border-bottom:1px solid var(--rule) }
+th { background:#edf3f0 }
+.essay h1 { border-top:4px solid var(--accent); padding-top:.62em }
+.essay .lead { font-size:1.1em; color:#38554e }
+.tutorial { font:17px/1.75 var(--sans); background:white }
+.tutorial main { max-width:45em; width:min(100% - 36px,45em) }
+.tutorial h2 { display:flex; gap:.6em; align-items:baseline; border-top:1px solid var(--rule); padding-top:.8em }
+.tutorial article { counter-reset:step }
+.tutorial h2::before { counter-increment:step; content:counter(step,decimal-leading-zero); color:var(--accent); font:600 .69em/1 ui-monospace,monospace }
+.story { background:#faf5ed; line-height:2 }
+.story main { max-width:32em }
+.story h1 { margin:1em 0 1.45em; text-align:center; font-weight:500 }
+.story h2 { text-align:center; margin-block:2.5em 1.2em }
+.story figure { max-width:none; margin-block:2em }
+.story blockquote { padding:0 1em; border:none; font-style:italic; color:var(--accent); margin-block:2em }
+@media(max-width:480px) { body { font-size:17px } .tutorial { font-size:16px } }
+@page { size:A4; margin:20mm }
+@media print {
+  body,.story,.tutorial { background:white; font-size:11pt; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  main,.story main,.tutorial main { padding:0; margin:auto; width:100%; max-width:44em }
+  h1 { font-size:22pt }
+  [data-block]:has(> :is(h1,h2,h3,h4,h5,h6)) { break-after:avoid }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere }
+  pre,.scroll { overflow:visible }
+  td,th { min-width:0; overflow-wrap:anywhere; padding:4pt }
+  img,figure img { width:auto; max-height:66vh; object-fit:contain }
+  h1,h2,h3,h4,h5,h6,tr,blockquote,pre { break-inside:avoid }
+  nav { break-inside:avoid }
+}
+</style>
+<style>/* Local article styles */
+</style></head>
+<body class="essay"><main><article><div id="p-47d5f4f27490" data-block="p-47d5f4f27490"><h1 id="多了一倍究竟是多了多少">多了一倍，究竟是多了多少？</h1>
+</div>
+<div id="p-dfad69d2759e" data-block="p-dfad69d2759e"><p class="lead">有人说，改了封面以后，借阅量翻了一倍。</p>
+</div>
+<div id="p-6e3ce1ec7b7a" data-block="p-6e3ce1ec7b7a"><p>这句话没有附借阅记录。原来借出了多少本？前后各统计了几天？算不算续借？</p>
+</div>
+<div id="p-9e9bf0c21073" data-block="p-9e9bf0c21073"><p>在拿到记录之前，这个变化还不能确认。</p>
+</div>
+</article></main></body></html>

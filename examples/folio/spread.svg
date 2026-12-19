@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 360 160">
+  <title>两页之间的折痕</title>
+  <rect width="360" height="160" rx="4" fill="#e8eee6"/>
+  <path fill="#006e63" d="M16 22Q96 12 180 32Q264 12 344 22V144Q246 131 180 150Q90 131 16 144Z"/>
+  <path fill="#fffef9" d="M22 13Q96 2 180 25Q264 2 338 13V136Q246 120 180 143Q90 120 22 136Z"/>
+  <path fill="none" stroke="#98aaa5" stroke-width="3" d="M180 25V143M43 41h111M43 54h99M43 67h111M43 80h82M43 93h108M43 106h91M208 89h110M208 102h94"/>
+  <path fill="#d15a24" d="M208 32h110v43H208Z"/>
+  <path fill="#f8d69d" d="m208 75 44-33 24 21 16-9 26 21Z"/>
+</svg>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Folio"
+  short_description: "Lay out a finished draft and illustrate the hard parts"
+  default_prompt: "Use $layout-article to lay out my draft for mobile, preserve my words and make any pictures needed to follow it."

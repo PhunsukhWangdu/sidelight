@@ -1,0 +1,19 @@
+{
+  "figures": [
+    {
+      "id": "card", "type": "flow", "after": "Otherwise, check",
+      "steps": ["Is the card suspended?"],
+      "branches": [{"when":"Yes","steps":["Return hold"]},{"when":"No","steps":["Check count"]}],
+      "purpose": "When does the book count matter?",
+      "alt": "Suspended cards return hold. Only active cards reach the count check.",
+      "caption": "The first check can stop the request before any counting."
+    },
+    {
+      "id": "capacity", "type": "compare", "after": "Two books leave one slot",
+      "columns": ["Two out", "Three out"], "rows": [["Free slots","1","0"],["Result","lend","limit"]],
+      "purpose": "Where does the last available slot disappear?",
+      "alt": "An active card with two loans has one slot. Three loans leave none.",
+      "caption": "On an active card, one more book changes the result."
+    }
+  ]
+}
