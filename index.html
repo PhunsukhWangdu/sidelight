@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sidelight · Skill Radar, Weave, Sketch &amp; Primer for Codex</title>
+  <title>Sidelight · Skill Radar, Weave, Sketch, Primer &amp; Folio for Codex</title>
   <meta name="description" content="Find the right skill, turn notes into an article, explore a decision or explain a hard idea to a newcomer.">
   <style>
     * { box-sizing: border-box }
@@ -27,6 +27,12 @@
     .primer { background:#eee5f5; color:#321c4b; --accent:#4c3367; --secondary:#433454 }
     .primer .go { background:#321c4b; color:#fffdf6 }
     .primer .go span { color:#98e6c3 }
+    .folio { background:#fffef9; color:#123b37; --accent:#006e63; --secondary:#304c49 }
+    .folio .go { background:var(--accent); color:#fffef9 }
+    @media(min-width:811px) {
+      .folio:last-child:nth-child(odd) { grid-column:1/-1; display:grid; grid-template-columns:40% 1fr; column-gap:8% }
+      .folio:last-child:nth-child(odd) .art { grid-row:1/5; align-self:center; margin:0 }
+    }
     .art { display:block; width:100%; aspect-ratio:560/176; margin:0 auto clamp(30px,3.4vw,51px) }
     .label { color:var(--accent); font:600 12px/1.4 Menlo,Consolas,monospace; text-transform:uppercase; letter-spacing:.13em }
     h2 { font:clamp(48px,5.3vw,76px)/1.14 var(--serif); letter-spacing:-.055em; margin:.2em 0 .25em }
@@ -159,6 +165,16 @@
       <nav aria-label="Primer">
         <a class="go" href="primer/index.html">Try Primer <span aria-hidden="true">→</span></a>
         <a lang="zh-CN" href="primer/zh-CN.html">中文演示</a>
+      </nav>
+    </article>
+    <article class="folio" id="folio">
+      <img class="art" src="folio/spread.svg" alt="" width="560" height="176">
+      <span class="label">Codex · Article layout</span>
+      <h2>Folio</h2>
+      <p>One draft, three editions. See where a single picture helps readers follow the second click.</p>
+      <nav aria-label="Folio">
+        <a class="go" href="folio/index.html">Try Folio <span aria-hidden="true">→</span></a>
+        <a lang="zh-CN" href="folio/zh-CN.html">中文演示</a>
       </nav>
     </article>
   </main>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同一个按钮，为什么点两次结果会不一样？ · Folio</title>
+  <meta name="description" content="收件箱里有一封未读邮件。你点了一下，没见动静，又点了一下。">
+  <link rel="icon" href="mark.svg">
+  <link rel="alternate" href="read.html" hreflang="en">
+  <link rel="stylesheet" href="folio.css">
+  <script defer src="folio.js"></script>
+  <noscript><style>
+    .controls [role=group], .copy, #reset, .total, .directions b { display:none }
+    .track button { pointer-events:none }
+  </style></noscript>
+</head>
+<body class="reader">
+  <header class="wrap">
+    <a class="logo" href="zh-CN.html"><img src="mark.svg" alt="" width="33" height="33">Folio<i>.</i></a>
+    <span class="stamp">合成案例</span>
+    <nav>
+      <a lang="en" hreflang="en" href="read.html">English</a>
+    </nav>
+  </header>
+  <main>
+    <article id="article">
+  <h1>同一个按钮，为什么点两次结果会不一样？</h1>
+  <p>收件箱里有一封未读邮件。你点了一下，没见动静，又点了一下。</p>
+  <h2>第二次点击，改变了什么？</h2>
+  <p>如果按钮写的是“设为已读”，第一次把邮件设为已读，第二次它仍是已读。如果写的是“切换已读”，第一次变成已读，第二次却又变回未读。</p>
+  <figure id="paths" aria-labelledby="caption">
+    <div class="directions">
+      <span>图 1</span>
+      <b>两个按钮各点两次</b>
+      <button type="button" id="reset"><span aria-hidden="true">↺</span> 重置</button>
+    </div>
+    <div class="tracks">
+      <div class="track set" data-count="0" role="group" aria-label="设为已读">
+      <button type="button" data-action="set">设为已读</button>
+      <span class="state" data-step="0" role="img" aria-label="初始 · 未读"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><rect x="3" y="6" width="28" height="19" rx="2" fill="currentColor"/><path stroke="white" d="m4 7 13 10L30 7"/><circle cx="30" cy="6" r="4.6" fill="currentColor" stroke="white"/></svg>未读</span>
+      <span class="state" data-step="1" role="img" aria-label="第一次 · 已读"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><path d="M4 12 17 2l13 10v13H4Z" fill="currentColor" fill-opacity=".15"/><path d="M8 14V7h18v7" fill="white"/><path d="m4 12 9 6m17-6-9 6M4 25l13-10 13 10M13 11h8"/></svg>已读</span>
+      <span class="state" data-step="2" role="img" aria-label="第二次 · 已读"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><path d="M4 12 17 2l13 10v13H4Z" fill="currentColor" fill-opacity=".15"/><path d="M8 14V7h18v7" fill="white"/><path d="m4 12 9 6m17-6-9 6M4 25l13-10 13 10M13 11h8"/></svg>已读</span>
+      <strong class="total" role="img" aria-label="0 条通知">0</strong>
+    </div>
+      <div class="axis" aria-hidden="true">
+        <span>初始</span>
+        <span>第一次</span>
+        <span>第二次</span>
+        <span class="total">通知数</span>
+      </div>
+      <div class="track toggle" data-count="0" role="group" aria-label="切换已读">
+      <button type="button" data-action="toggle">切换已读</button>
+      <span class="state" data-step="0" role="img" aria-label="初始 · 未读"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><rect x="3" y="6" width="28" height="19" rx="2" fill="currentColor"/><path stroke="white" d="m4 7 13 10L30 7"/><circle cx="30" cy="6" r="4.6" fill="currentColor" stroke="white"/></svg>未读</span>
+      <span class="state" data-step="1" role="img" aria-label="第一次 · 已读"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><path d="M4 12 17 2l13 10v13H4Z" fill="currentColor" fill-opacity=".15"/><path d="M8 14V7h18v7" fill="white"/><path d="m4 12 9 6m17-6-9 6M4 25l13-10 13 10M13 11h8"/></svg>已读</span>
+      <span class="state" data-step="2" role="img" aria-label="第二次 · 未读"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><rect x="3" y="6" width="28" height="19" rx="2" fill="currentColor"/><path stroke="white" d="m4 7 13 10L30 7"/><circle cx="30" cy="6" r="4.6" fill="currentColor" stroke="white"/></svg>未读</span>
+      <strong class="total" role="img" aria-label="0 条通知">0</strong>
+    </div>
+    </div>
+    <span class="sr-only" role="status"></span>
+    <figcaption id="caption">从上往下看两列。下方计数假设每点一次就发一条通知。</figcaption>
+  </figure>
+  <p>区别就在第二次。一个按钮只管把状态设成“已读”，另一个每次都把当前状态翻过来。</p>
+  <h2>再看一眼通知</h2>
+  <p>假设每点一次，系统还会发一条通知。连点两次“设为已读”，邮件仍是已读，收件人却收到了两条通知。</p>
+  <p>所以，想知道多点一次有没有影响，除了看邮件的状态，还得看这次点击顺手做了什么。</p>
+</article>
+    <footer><a href="zh-CN.html#compare">← 查看前后对比</a><a href="samples/mail.zip" download>下载样例 ZIP <span aria-hidden="true">↓</span></a></footer>
+  </main>
+</body>
+</html>

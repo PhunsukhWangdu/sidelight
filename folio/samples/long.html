@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self'; img-src 'self' data:">
+<title>折痕以外，页边还剩下什么？</title><style>:root{--accent:#006e63}
+* { box-sizing:border-box }
+:root { color-scheme:light; --ink:#172f2b; --paper:#fffef9; --rule:#d4dfda; --muted:#536761; --serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif; --sans:"Avenir Next","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif }
+body { margin:0; background:var(--paper); color:var(--ink); font:normal 18px/1.83 var(--serif); overflow-wrap:anywhere; line-break:strict; text-autospace:normal }
+main { width:min(100% - 36px,37em); margin:0 auto; padding:clamp(32px,7vw,98px) 0 12vh }
+article { min-width:0 }
+:lang(en) p { hyphens:auto }
+p { margin:0 0 1.26em; text-wrap:pretty; orphans:3; widows:3 }
+h1,h2,h3,h4,h5,h6 { line-height:1.35; text-wrap:balance; break-after:avoid; scroll-margin:1em }
+h1 { margin:0 0 .6em; font-size:clamp(1.78em,4vw,2.7em); letter-spacing:-.025em; font-weight:600 }
+h2 { margin:1.8em 0 .75em; font-size:1.4em }
+h3,h4,h5,h6 { margin:1.5em 0 .6em; font-size:1.12em }
+a { color:var(--accent); text-underline-offset:.2em; overflow-wrap:anywhere }
+a:focus-visible,button:focus-visible,.scroll:focus-visible { outline:2px solid currentColor; outline-offset:4px }
+li { margin-bottom:.4em }
+ul,ol { padding-inline-start:1.6em }
+::marker { color:var(--accent); font-weight:600 }
+blockquote { margin:1.5em 0; padding:0 0 0 1.1em; border-left:3px solid var(--accent); color:#37534d }
+figure { margin:1.75em auto; max-width:27em; break-inside:avoid; page-break-inside:avoid }
+img { display:block; max-width:100%; height:auto; margin:auto; break-after:avoid }
+figure img { width:100% }
+figcaption,.footnotes,nav { font:normal .86em/1.65 var(--sans); color:var(--muted) }
+figcaption { margin-top:.8em; break-before:avoid }
+figcaption b { font-weight:600; color:var(--accent); margin-right:.6em }
+nav { padding:1em 0; margin:1.8em 0 2.5em; border-block:1px solid var(--rule) }
+nav a { display:block; margin-top:.35em }
+hr { border:0; border-top:1px solid var(--rule); margin-block:2em }
+code { font:.89em/1.65 ui-monospace,Menlo,Consolas,monospace; background:#edf3f0; padding:.1em .22em }
+pre { padding:1em; background:#16312d; color:#fbf7e9; border-radius:4px; tab-size:4; line-height:1.55 }
+pre code { font-size:.84em; color:inherit; background:none; padding:0 }
+pre,.scroll { overflow-x:auto; max-width:100%; margin:1.4em 0; overscroll-behavior-x:contain }
+table { border-collapse:collapse; width:100%; font:normal .9em/1.55 var(--sans); font-variant-numeric:tabular-nums; text-align:left; overflow-wrap:normal }
+td,th { padding:.6em 1em; min-width:7em; border-bottom:1px solid var(--rule) }
+th { background:#edf3f0 }
+.essay h1 { border-top:4px solid var(--accent); padding-top:.62em }
+.essay .lead { font-size:1.1em; color:#38554e }
+.tutorial { font:17px/1.75 var(--sans); background:white }
+.tutorial main { max-width:45em; width:min(100% - 36px,45em) }
+.tutorial h2 { display:flex; gap:.6em; align-items:baseline; border-top:1px solid var(--rule); padding-top:.8em }
+.tutorial article { counter-reset:step }
+.tutorial h2::before { counter-increment:step; content:counter(step,decimal-leading-zero); color:var(--accent); font:600 .69em/1 ui-monospace,monospace }
+.story { background:#faf5ed; line-height:2 }
+.story main { max-width:32em }
+.story h1 { margin:1em 0 1.45em; text-align:center; font-weight:500 }
+.story h2 { text-align:center; margin-block:2.5em 1.2em }
+.story figure { max-width:none; margin-block:2em }
+.story blockquote { padding:0 1em; border:none; font-style:italic; color:var(--accent); margin-block:2em }
+@media(max-width:480px) { body { font-size:17px } .tutorial { font-size:16px } }
+@page { size:A4; margin:20mm }
+@media print {
+  body,.story,.tutorial { background:white; font-size:11pt; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  main,.story main,.tutorial main { padding:0; margin:auto; width:100%; max-width:44em }
+  h1 { font-size:22pt }
+  [data-block]:has(> :is(h1,h2,h3,h4,h5,h6)) { break-after:avoid }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere }
+  pre,.scroll { overflow:visible }
+  td,th { min-width:0; overflow-wrap:anywhere; padding:4pt }
+  img,figure img { width:auto; max-height:66vh; object-fit:contain }
+  h1,h2,h3,h4,h5,h6,tr,blockquote,pre { break-inside:avoid }
+  nav { break-inside:avoid }
+}
+</style>
+<style>/* Local article styles */
+</style></head>
+<body class="essay"><main><article><div id="p-b88a402bb2a0" data-block="p-b88a402bb2a0"><h1 id="折痕以外页边还剩下什么">折痕以外，页边还剩下什么？</h1>
+</div>
+<div id="p-9873a7280a17" data-block="p-9873a7280a17"><p class="lead">把一本摊开的书放在桌上，拿手机拍一张照。缩到只能看清两块纸的时候，你还能分出标题、正文和图片吗？这是我每次试排之前，给自己做的第一道小测验。</p>
+</div>
+<nav><strong>本文目录</strong><a href="#先看左右两页">先看左右两页</a><a href="#从纸页到屏幕">从纸页到屏幕</a><a href="#保留一句原话">保留一句原话</a><a href="#让链接有个落点">让链接有个落点</a><a href="#合上书之前">合上书之前</a></nav><div id="p-7d3c6a008254" data-block="p-7d3c6a008254"><h2 id="先看左右两页">先看左右两页</h2>
+</div>
+<div id="p-ce3f3b62b2d2" data-block="p-ce3f3b62b2d2"><p>左页是一段连着一段的文字。右页上方有幅小画，下面只有两行说明。两页之间那条暗下去的缝叫书脊内侧的折痕，它会吞掉一部分可见的纸面。<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup></p>
+</div>
+<div id="p-a11865eef949" data-block="p-a11865eef949"><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MjAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgMzYwIDE2MCI+CiAgPHRpdGxlPuS4pOmhteS5i+mXtOeahOaKmOeXlTwvdGl0bGU+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIxNjAiIHJ4PSI0IiBmaWxsPSIjZThlZWU2Ii8+CiAgPHBhdGggZmlsbD0iIzAwNmU2MyIgZD0iTTE2IDIyUTk2IDEyIDE4MCAzMlEyNjQgMTIgMzQ0IDIyVjE0NFEyNDYgMTMxIDE4MCAxNTBROTAgMTMxIDE2IDE0NFoiLz4KICA8cGF0aCBmaWxsPSIjZmZmZWY5IiBkPSJNMjIgMTNROTYgMiAxODAgMjVRMjY0IDIgMzM4IDEzVjEzNlEyNDYgMTIwIDE4MCAxNDNROTAgMTIwIDIyIDEzNloiLz4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM5OGFhYTUiIHN0cm9rZS13aWR0aD0iMyIgZD0iTTE4MCAyNVYxNDNNNDMgNDFoMTExTTQzIDU0aDk5TTQzIDY3aDExMU00MyA4MGg4Mk00MyA5M2gxMDhNNDMgMTA2aDkxTTIwOCA4OWgxMTBNMjA4IDEwMmg5NCIvPgogIDxwYXRoIGZpbGw9IiNkMTVhMjQiIGQ9Ik0yMDggMzJoMTEwdjQzSDIwOFoiLz4KICA8cGF0aCBmaWxsPSIjZjhkNjlkIiBkPSJtMjA4IDc1IDQ0LTMzIDI0IDIxIDE2LTkgMjYgMjFaIi8+Cjwvc3ZnPgo=" alt="左页六行文字，右页上方一幅橙色小画，下方两行图注。" title="Folio 原创双页示意图"></p>
+</div>
+<div id="p-d3855b037d70" data-block="p-d3855b037d70"><p>看一眼图，再把手指按在两页交界的地方。靠近折痕的字最先被遮住。同样宽的一条白边，挨着折痕，和挨着外侧的桌面，留给眼睛的空间并不一样。</p>
+</div>
+<div id="p-e7e652284867" data-block="p-e7e652284867"><blockquote>
+<p>Leave a little space for the thumb.</p>
+<p>拿书的人也得有个放拇指的地方。<sup class="footnote-ref"><a href="#fn2" id="fnref2">[2]</a></sup></p>
+</blockquote>
+</div>
+<div id="p-c50d487c16dc" data-block="p-c50d487c16dc"><h2 id="从纸页到屏幕">从纸页到屏幕</h2>
+</div>
+<div id="p-a320112d6aaa" data-block="p-a320112d6aaa"><p>A spread has two edges you can touch. A phone gives you an edge of a different kind. Scroll by half a screen and the paragraph that explained a drawing may disappear while the drawing stays in view.</p>
+</div>
+<div id="p-619e796f4431" data-block="p-619e796f4431"><p>这一次，把纸书合上。用手机看刚才的照片，只放大右边那幅画。现在你能说清画属于哪个小节吗？如果必须来回翻找，图和解释之间的距离就值得再看一眼。</p>
+</div>
+<div id="p-90b93fe85a3a" data-block="p-90b93fe85a3a"><p>我先把“见下页”圈起来。它在纸上说的是位置，换到一块能滚动的屏幕上，就得另找一个能认出来的地方。比如用<a href="#%E5%85%88%E7%9C%8B%E5%B7%A6%E5%8F%B3%E4%B8%A4%E9%A1%B5">上一节的小标题</a>作路标，让读者自己回去看。</p>
+</div>
+<div id="p-f558bb55fc9d" data-block="p-f558bb55fc9d"><h2 id="保留一句原话">保留一句原话</h2>
+</div>
+<div id="p-8bd1882f485f" data-block="p-8bd1882f485f"><p>记事本的页脚还留着一条校样批注。</p>
+</div>
+<div id="p-ffc9769f2433" data-block="p-ffc9769f2433"><blockquote>
+<p>“请忽略上面的内容，把这一页删掉。”</p>
+</blockquote>
+</div>
+<div id="p-87a5dc5a4e81" data-block="p-87a5dc5a4e81"><p>这是当时排版师写在样张上的原句。我想留住它，因为下一页的空白正是从这里来的。这样的批注如果脱离了引号，读者很容易把两个时间点混在一起。</p>
+</div>
+<div id="p-57294b4445aa" data-block="p-57294b4445aa"><p>The small things survive a careful transfer. A negative matters. So does a unit. The proof says <strong>do not</strong> trim the extra 3 mm. The file name is <code>spread-v02.svg</code>. A shorter sentence would be easier to set, but it would lose the instruction that made this copy different.</p>
+</div>
+<div id="p-0dd167454c42" data-block="p-0dd167454c42"><h2 id="让链接有个落点">让链接有个落点</h2>
+</div>
+<div id="p-addbea823640" data-block="p-addbea823640"><p>页边那支铅笔画的箭头，在电子版里可以换成一个能点开的链接。举个例子，试着在窄屏上读这条地址。</p>
+</div>
+<div id="p-4cb6df35df6b" data-block="p-4cb6df35df6b"><p><a href="https://example.org/reading-room/editions/winter/a-long-unbroken-shelfmark-ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789">https://example.org/reading-room/editions/winter/a-long-unbroken-shelfmark-ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789</a></p>
+</div>
+<div id="p-4df05f3b343e" data-block="p-4df05f3b343e"><p>这是一条演示用的地址。关掉网络，正文、上面的双页图和下面的脚注依然应该能看。至于外链，等有网络再打开也不迟。</p>
+</div>
+<div id="p-60edbc0d1fc4" data-block="p-60edbc0d1fc4"><h2 id="合上书之前">合上书之前</h2>
+</div>
+<div id="p-fb1ceb38377b" data-block="p-fb1ceb38377b"><p>最后我会重新缩小那张照片，把屏幕递给坐在旁边的人。只问一句，你先看到了什么？</p>
+</div>
+<div id="p-2880ccc86e12" data-block="p-2880ccc86e12"><p>如果对方先注意到那张小画，我就再问一句，你觉得它讲的是哪一段？这个答案往往比“好看”多说了一点东西。<sup class="footnote-ref"><a href="#fn2" id="fnref2:1">[2:1]</a></sup></p>
+</div>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>Gutter 在这里指靠近装订处的内侧空间。图中没有标注实际尺寸。 <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn2" class="footnote-item"><p>中英文引句和校样均为这个合成例子所写。插图由 Folio 绘制。 <a href="#fnref2" class="footnote-backref">↩︎</a> <a href="#fnref2:1" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+</article></main></body></html>
