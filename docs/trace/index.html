@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace · See how a technical idea works, one change at a time. | Sidelight</title><meta name="description" content="See how a technical idea works, one change at a time.">
+<meta property="og:image" content="https://phunsukhwangdu.github.io/sidelight/trace/media/poster.png">
+<link rel="stylesheet" href="trace.css"><script defer src="lab.js"></script><script defer src="copy.js"></script></head>
+<body>
+<header><a href="../index.html" class="back">← Sidelight</a><nav><a href="#watch">Watch</a><a id="lang" href="zh-CN.html" lang="zh-CN">中文</a><a href="#install" class="pill">Install</a></nav></header>
+<main><section id="demo">
+<div class="intro"><div class="brand"><svg viewBox="0 0 68 40" width="56" fill="none" aria-hidden="true"><path d="M4 20C31 20 29 5 59 5" stroke="#a7f9d0" stroke-width="5"/><path d="M4 20C31 20 29 35 59 35" stroke="#ff99b8" stroke-width="5"/><circle cx="5" cy="20" r="5" fill="white"/><circle cx="60" cy="5" r="5" fill="#a7f9d0"/><circle cx="60" cy="35" r="5" fill="#ff99b8"/></svg>Trace</div>
+<h1>More memory.<br><em>More misses?</em></h1>
+<p>Trace turns a technical question into a diagram, a video or a step-by-step experiment in Codex.</p>
+<p>Try it here. Each slot holds one page. A missing page costs one load, called a <b>miss</b>. Both rows read the same pages.</p>
+<a class="ink" href="#install">Explain your own concept ↗</a>
+</div>
+<div id="lab">
+<div class="bar"><div class="group"><button data-rule="FIFO">FIFO</button><button data-rule="LRU">LRU</button></div><span id="step"></span></div>
+<p id="rule"></p>
+<div id="sequence" role="group" aria-label="Jump to a read"></div>
+<div class="legend"><span>Capacity</span><span>First out ← Pages</span><span>Misses</span></div>
+<div class="row" id="row0"><b>3 <small>slots</small></b><div class="slots"></div><span class="result"></span><strong></strong></div><div class="row" id="row1"><b>4 <small>slots</small></b><div class="slots"></div><span class="result"></span><strong></strong></div>
+<div class="hint"><b id="headline" tabindex="-1"></b><div id="explain"></div></div>
+<div id="quiz"><button data-answer="3">3 slots</button><button data-answer="4">4 slots</button><button data-answer="both">Both</button><button data-answer="neither">Neither</button></div>
+<div class="controls"><button id="prev">Back</button><button id="play"></button><button id="next"></button></div>
+<details><summary>Change the reading order</summary><form id="edit"><label for="input">Enter 12 pages, each from 1 to 5. Try changing the final 5 to 1.</label><input id="input" autocomplete="off" maxlength="64"><button>Apply</button> <button id="reset" type="button">Reset</button><span id="error" role="alert"></span></form></details>
+<div id="state" class="sr" aria-live="polite"></div></div></section>
+<section id="watch"><div class="over">01 &nbsp;/&nbsp; The original sequence</div><h2>Follow page five.</h2>
+<p>Pause on read 11. Find page 5 before you press Reveal. Switch from FIFO to LRU to see what changes when a recently used page gets to stay.</p>
+<div class="videos"><figure><video controls playsinline preload="none" poster="media/poster.png" src="media/lesson-en.mp4" aria-label="Full walkthrough"><track kind="captions" srclang="en" src="media/lesson-en.vtt" label="English"></video><figcaption>Full walkthrough &nbsp; <a href="media/lesson-en.mp4" download>MP4 ↓</a></figcaption></figure><figure><video controls playsinline preload="none" poster="media/teaser-en.png" src="media/teaser-en.mp4" aria-label="Quick preview"><track kind="captions" srclang="en" src="media/teaser-en.vtt" label="English"></video><figcaption>Quick preview &nbsp; <a href="media/teaser-en.mp4" download>MP4 ↓</a></figcaption></figure></div>
+<p class="source">Custom films with locally synthesized speech. A simulation of Belady’s anomaly. The counters measure misses, not elapsed time. The queues show replacement order. <a href="https://nob.cs.ucdavis.edu/classes/ecs150-2008-02/handouts/memory/mm-belady.html">Worked example</a> · <a href="https://research.ibm.com/publications/an-anomaly-in-space-time-characteristics-of-certain-programs-running-in-a-paging-machine">Research</a> · <a href="media/lesson-en.vtt">Captions</a></p>
+</section>
+<section id="output"><div class="over">02 &nbsp;/&nbsp; Made with the included renderer</div>
+<h2>Two likes. Only one counted?</h2>
+<p>Try a different topic. The same five steps became this offline walkthrough, an editable diagram and a captioned silent film. Both people read 10. Stop before the second save.</p>
+<div class="videos"><a href="likes-en.html"><img style="width:100%;height:auto;border-radius:14px" width="1280" height="720" loading="lazy" src="likes-en.png" alt="Two clients each write 11. Open the replay."></a>
+<div><a class="ink" href="likes-en.html">Try the walkthrough →</a>
+<p><a href="likes-en.mp4">Watch the 25s clip</a> · <a href="likes-en.vtt">Captions</a></p>
+<p><a href="likes-en.svg" download>SVG ↓</a> · <a href="likes-en.png" download>PNG ↓</a> · <a href="likes-en.json" download>JSON ↓</a></p>
+<a href="likes-en.html" download>Save for offline use ↓</a></div></div><p>Two more examples made with the local speech tool</p>
+<p><a href="vector.html">Coordinates · Chinese</a> · <a href="vector.mp4">Mandarin video</a> · <a href="vector.vtt">Captions</a><br>
+<a href="cache.html">When a saved price expires</a> · <a href="cache.mp4">English video</a> · <a href="cache.vtt">Captions</a></p></section>
+<section id="install"><div class="over">03 &nbsp;/&nbsp; CODEX</div><h2>Try a question of your own.</h2>
+<p>With Git and Node.js 18+, use a directory without a sidelight folder. If you already have a current clone, run <code>node bin/skill.cjs install trace-concept</code> inside it.</p>
+<div class="code"><code>git clone --depth 1 https://github.com/PhunsukhWangdu/sidelight.git
+node sidelight/bin/skill.cjs install trace-concept</code><button class="copy">Copy</button></div>
+<p>Start a new Codex chat. For the first run, ask for a diagram or offline HTML. Video needs local rendering tools. <a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/docs/trace/README.md">Set up video and PNG →</a></p>
+<div class="code"><code>$trace-concept Show why two simultaneous updates can lose one like. Use a diagram and a short video. Pause before the second write and let me predict the count.</code><button class="copy">Copy</button></div>
+<p>You should see two readers get the same old count. One write overwrites the other. Change one line of the explanation or replay a step.</p>
+<a class="ink" href="https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/trace-concept">Get the skill on GitHub ↗</a> &nbsp; <a href="https://github.com/PhunsukhWangdu/sidelight/issues/new/choose">What was unclear?</a>
+</section></main>
+<footer><a href="../index.html">← Sidelight</a><a href="https://github.com/PhunsukhWangdu/sidelight">GitHub ↗</a></footer></body></html>

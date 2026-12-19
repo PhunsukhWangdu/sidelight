@@ -1,0 +1,4 @@
+interface:
+  display_name: "Trace"
+  short_description: "Show why a mechanism changes, one step at a time"
+  default_prompt: "Use $trace-concept to show how a cache can save a database read. Give me an interactive comparison and a diagram."

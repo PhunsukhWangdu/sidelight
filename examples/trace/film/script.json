@@ -1,0 +1,30 @@
+{
+  "pages": [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5],
+  "lesson": [
+    ["open", "Can more memory cause more page faults?", "多一格内存，缺页反而更多？", "Could more memory mean more page faults?", "多给电脑一格内存，|怎么反而要多加载一次？"],
+    ["setup", "Same requests. One extra slot.", "读的页相同，下面多一格", "Each slot holds one page of data.| Both rows read the same numbered pages.", "一格能放一页数据，数字是页码。|两排的读取顺序完全一样。"],
+    ["fill", "Missing page? Count one fault.", "需要的页不在，记一次缺页", "Both rows start empty.| Each time a page needs loading,| count one page fault.", "两排最初都是空的。|每次要读的页不在内存里，|就要加载，记一次缺页。"],
+    ["queue", "First in, first out", "先来先出", "When a row fills up,| the first page in is the first one out.| Look on the left.", "格子满了，就换走最早进来的那一页，|也就是最左边的页。|这叫先来先出。"],
+    ["four", "Page 4 needs a home.", "第 4 页来了", "Here comes page four.| The top row loses page one.| The bottom row has room.", "读第四页，上面要换走第一页，|下面还有空位。"],
+    ["lead", "The larger row saves two loads.", "多一格，省了两次加载", "Read one and two again.| Only the bottom row still has both pages.", "再读第一页和第二页，|只有下面这排都还留着，不用加载。"],
+    ["rule", "Reading a page keeps it in place.", "读过，排队顺序也不变", "Using an old page doesn't move it.| Page one is still first to go.", "但读过一页，不会改变它的排队顺序。|下面最早进来的，还是第一页。"],
+    ["five", "Follow page 5.", "盯住第 5 页", "To load five, the top row drops four.| The bottom row drops one.", "要放进第五页，上面换走了第四页，|下面却换走了第一页。"],
+    ["tie", "The lead disappears.", "两次优势，刚好用完", "Now we need one and two again.| The bigger row has to reload both.", "接着又要读第一页和第二页。|下面这排只好把它们再加载一遍。"],
+    ["watch", "Which page goes next?", "下一步要换走谁？", "Read three. Now find page five.| In which row will it leave next?", "读完第三页，找找第五页。|哪一排马上要把它换走？"],
+    ["drop", "Page 4 pushes out page 5 below.", "下排换走了第 5 页", "Here comes four. The top row loses two.| The bottom row loses five.", "第四页来了。上面换走了第二页，|下面刚好换走了第五页。"],
+    ["ask", "Who has to reload page 5?", "最后读 5，哪一排需要再加载？", "Nine faults each. One last request.| Who has to reload page five?", "现在两排都缺了九次。|最后再读第五页，哪一排需要再加载？"],
+    ["reveal", "Only the bigger row reloads it.", "多一格，反而多加载一次", "Only the bigger row.| Ten faults below, nine above.", "只有下面这排。|四格缺了十次，三格只缺了九次。"],
+    ["limit", "Belady’s anomaly", "贝拉迪异常", "This can really happen.| We counted page faults here.| Speed is a separate question.", "这就是贝拉迪异常。|这里比较的是缺页次数，|不能直接推断电脑快慢。"],
+    ["lru", "Change just the rule.", "只换规则，原样重播", "Same pages. Now remove the one| that went unused the longest.", "读取顺序不变。|这一次，换走最久没用的那一页。"],
+    ["lruhit", "A hit now moves the page to the right.", "读到已有的页，就把它排到右边", "Using one and two moves them to the right.| Now the bigger row loses three| instead of one.", "刚读过的第一页和第二页，排到了右边。|下面这排就会换走第三页，保住第一页。"],
+    ["lrulast", "Same pages. A different outcome.", "相同的页，不同的结果", "Play it through.| Now the bigger row wins by two faults.", "继续读完。|这次，四格比三格少缺了两次。"],
+    ["compare", "Which page would you change?", "换一次读取，结果还一样吗？", "Try the experiment in Trace.| Change one request and predict the result.", "试着改一次读取，|猜猜结果还会一样吗？"]
+  ],
+  "teaser": [
+    ["watch", "Can more memory cause more page faults?", "多一格内存，缺页反而更多？", "Same pages. Same rule. One extra slot.", "读的页一样，规则也一样。|下面多了一格。"],
+    ["drop", "The oldest page leaves first.", "先来先出，左边先走", "Watch page five.| The oldest page leaves first.", "盯住第五页。最早进来的先走。"],
+    ["ask", "Tied at 9. Who has to reload page 5?", "都是 9 次，最后读 5，谁得重新加载？", "Nine faults each.| Who has to reload page five?", "两排都缺了九次。|最后读第五页，哪一排需要再加载？"],
+    ["reveal", "The bigger row just lost page 5.", "多一格，反而多加载一次", "The bigger row. It just threw five away.", "下面这排。它刚好把第五页换走了。"],
+    ["end", "Ask a question. Watch the answer.", "说出问题，看懂原理。", "Give Trace a question.| Get a diagram| and an animated explanation.", "只要说出你的问题，|就能得到一张原理图，和一支讲解动画。"]
+  ]
+}

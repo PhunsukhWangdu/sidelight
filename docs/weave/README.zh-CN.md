@@ -31,7 +31,7 @@ Weave 只需要改最后一句。
 需要 Codex 和 Node.js 18 或更高版本。[下载 Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip)，解压后在终端进入 `sidelight-main` 文件夹，运行下面的命令。已有仓库副本时，在仓库根目录运行即可。
 
 ```sh
-node bin/install-weave.cjs
+node bin/skill.cjs install weave-notes
 ```
 
 **新开一个 Codex 对话**，复制这句话就能试。
@@ -77,7 +77,7 @@ Weave 会把原始笔记和文章分开保存，另外列一张表，方便你�
 <details>
 <summary>查看文件清单、安装位置和移除方法</summary>
 
-[安装器](../../bin/install-weave.cjs)只添加 [Weave](../../skills/weave-notes/SKILL.md)，不会改动已有的技能和全局规则。发现同名目录时会停止。默认安装位置是 `~/.codex/skills/weave-notes`，设置过 `CODEX_HOME` 时会使用该目录下的 `skills/weave-notes`。移除时，把安装器显示的技能文件夹移出技能目录即可，笔记会保留。
+[统一安装器](../../bin/skill.cjs)只添加 [Weave](../../skills/weave-notes/SKILL.md)，不会改动已有的技能和全局规则。发现同名目录时会停止。默认安装位置是 `~/.codex/skills/weave-notes`，设置过 `CODEX_HOME` 时会使用该目录下的 `skills/weave-notes`。运行 `node bin/skill.cjs status weave-notes` 查看安装状态，或用 `node bin/skill.cjs uninstall weave-notes` 移除。笔记会保留。旧版若用 `node bin/install-weave.cjs` 安装，移出当时显示的技能文件夹即可。
 
 可用 `WEAVE_HOME` 指定一个私人目录的绝对路径。把它放在代码仓库和技能目录之外。
 

@@ -191,3 +191,29 @@ test('private store refuses repository paths, traversal, redirected raw files an
   assert.match(reject('init', 'topic', 'private'), /outside repositories/)
   assert.equal(fs.existsSync(env.WEAVE_HOME), false)
 })
+
+test('check detects hand edits after saving even before opening a new draft', t => {
+  const { initialVersion, file, run, reject } = topic(t)
+  initialVersion()
+  run('check', 'radar')
+  const edited = read(file('article.md')) + '\n保留这段手写的结尾。\n'
+  write(file('article.md'), edited)
+  const warning = reject('check', 'radar')
+  assert.match(warning, /Hand edits/)
+  assert.doesNotMatch(warning, /0 issues/)
+  assert.equal(read(file('article.md')), edited)
+  assert.ok(!fs.existsSync(file('draft')))
+})
+
+test('a retained attachment does not block the next revision', t => {
+  const { initialVersion, file, draft, run } = topic(t)
+  initialVersion()
+  run('draft', 'radar')
+  write(draft('附注.txt'), '保留给编辑看的短句')
+  run('save', 'radar')
+  assert.equal(read(file('history/002/extras/附注.txt')), '保留给编辑看的短句')
+  assert.doesNotMatch(run('status', 'radar'), /draft open/)
+  run('check', 'radar')
+  run('draft', 'radar')
+  assert.equal(read(draft('article.md')), read(file('article.md')))
+})

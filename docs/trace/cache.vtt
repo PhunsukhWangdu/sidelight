@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+The shop wants the price of a cup. It checks a nearby copy, called a cache, first.
+
+00:00:06.000 --> 00:00:12.000
+There is no saved price for this cup. The lookup continues to the database.
+
+00:00:12.000 --> 00:00:18.000
+Reading the original price costs one database read. The cup costs $7.
+
+00:00:18.000 --> 00:00:24.000
+The shop saves the price under the item name. That way it can find the price again.
+
+00:00:24.000 --> 00:00:30.000
+The shop shows $7. The nearby copy stays available for the next shopper.
+
+00:00:30.000 --> 00:00:37.000
+A second shopper asks for the same price. Will the database have to answer again?
+
+00:00:37.000 --> 00:00:43.000
+The second lookup can use the saved price. No trip to the database is needed.
+
+00:00:43.000 --> 00:00:49.000
+Both see $7. This works while the saved price is still valid. What if it expires?

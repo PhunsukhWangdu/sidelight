@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Each person gets a private copy of the same number.
+
+00:00:04.000 --> 00:00:08.000
+Each adds one to their own copy. The shared total is still 10.
+
+00:00:08.000 --> 00:00:12.000
+Look at Bo’s copy. Does Bo ever read the new total?
+
+00:00:12.000 --> 00:00:17.000
+Saving replaces the number. Both saves worked, yet the total rose only once.
+
+00:00:17.000 --> 00:00:21.000
+Bo now reads 11 and adds one. The new copy holds 12.
+
+00:00:21.000 --> 00:00:25.000
+Only the timing changed. The second read now sees the first save.

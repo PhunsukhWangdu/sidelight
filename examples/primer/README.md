@@ -15,6 +15,7 @@ The [synthetic draft](articles/before.md) says a lit elevator button proves the 
 | Try it | Look for |
 | --- | --- |
 | [Predict the next tap](https://phunsukhwangdu.github.io/sidelight/primer/#read) | Could two buttons end at 30 and still behave differently? |
+| [Test a lunch deadline](https://phunsukhwangdu.github.io/sidelight/folio/samples/noon.html) | Which minute makes the sign and the app disagree? |
 | [Switch to bus passengers](articles/bus.zh-CN.md) · Chinese | Who gets a vote in an average? Try the restaurant puzzle. |
 | [Inspect the evidence](../../skills/write-primer/references/methods.md) · Chinese | Separate research, standards, writing exercises and editorial choices. |
 
@@ -22,17 +23,28 @@ The interface is hypothetical. [RFC 9110 §9.2.2](https://www.rfc-editor.org/rfc
 
 ## Install
 
-[Download Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip) and unzip it, or use a clone. From its root with Node.js 18+, pass the absolute path of **one existing project**. Replace the sample path.
+For all your projects, [download Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip), unzip it and open a terminal in `sidelight-main`. A current clone works too. With Node.js 18+ run this once.
 
 ```sh
-node examples/primer/tools/install.cjs "/absolute/path/to/project"
+node bin/skill.cjs install write-primer
 ```
 
-Start a **new Codex chat in that project**. No npm packages, global changes or other Sidelight skills are needed. The installer copies [four skill files](../../skills/write-primer) into `.agents/skills/write-primer/` there. An existing destination stops the install. For a manual install, copy that folder to the same location in your project. To remove it, move just that copy outside the skills directory. Save any edits before replacing a copy.
+This adds Primer to your Codex home. From the same folder, `node bin/skill.cjs status write-primer` checks it and `node bin/skill.cjs uninstall write-primer` takes it off the skill list.
+
+<details>
+<summary>Only need Primer in one project?</summary>
+
+Skip the command above. From the Sidelight root, run `node examples/primer/tools/install.cjs "/absolute/path/to/project"` with the full path to an existing project. This copies [four files](../../skills/write-primer) into its `.agents/skills/write-primer/` folder, stopping at an existing copy. To remove this local installation, move just that copy outside the skills directory.
+
+</details>
+
+Start a **new Codex chat** in the project and try one message at a time.
 
 ```text
-$write-primer Why does the average passenger ride a bus that's busier than the average bus?
+$write-primer Two buses carry 10 and 30 people. Everyone rides the entire route. Why does the average bus carry 20 people, while the average rider counts 25 people on board including themselves? Explain it to a child and give them a new case to solve.
 ```
+
+Look for two votes in the calculation by bus and forty votes in the riders’ calculation. Ask what happens when both buses have 20 riders.
 
 ```text
 $write-primer Rewrite this guide for a first-time user. Keep paragraph three verbatim. Give each step a visible check. [Paste your draft.]

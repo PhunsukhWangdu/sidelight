@@ -1,6 +1,37 @@
-![Sidelight · Skill Radar, Weave, Sketch and Primer](assets/header.svg)
+![Sidelight · Codex skills](assets/header.svg)
 
-[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Sketch](#sketch)　·　[Primer](#primer)　·　[Folio](#folio)　·　[See how Weave turns notes into an article](https://phunsukhwangdu.github.io/sidelight/weave/)　·　[Install Weave locally](docs/weave/README.md#install)
+**Choose a Codex skill by the result you want. Each works on its own.**
+
+[Interactive gallery](https://phunsukhwangdu.github.io/sidelight/) · [简体中文](README.zh-CN.md) · [Compare tools on one question](examples/checks/README.md#one-minute) · [Report a rough edge](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
+
+| Start here | Try an example | What you get | Install |
+| --- | --- | --- | --- |
+| I forget which skills I have. | **[Skill Radar](https://phunsukhwangdu.github.io/sidelight/assets/skill-radar.mp4)** | Get a quiet suggestion when work changes. | [`skill-radar`](#try-it) |
+| I need a decision from a long answer. | **[Sketch](https://phunsukhwangdu.github.io/sidelight/sketch/)** | Correct one step in a decision map. | [`answer-map`](examples/sketch/README.md#install) |
+| I want to see how something works. | **[Trace](https://phunsukhwangdu.github.io/sidelight/trace/)** | Follow a change in a diagram or video. | [`trace-concept`](docs/trace/README.md#install) |
+| My notes are spread across chats. | **[Weave](https://phunsukhwangdu.github.io/sidelight/weave/)** | Build an article from notes you save. | [`weave-notes`](docs/weave/README.md#install) |
+| My draft assumes too much. | **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/)** | Explain a hard idea with a familiar example. | [`write-primer`](examples/primer/README.md#install) |
+| My article is ready but hard to scan. | **[Folio](https://phunsukhwangdu.github.io/sidelight/folio/)** | Lay out the article and illustrate key steps. | [`layout-article`](docs/folio/README.md#install) |
+
+## Install one skill
+
+Use a current Node.js LTS and Git. For example, to install Trace across your Codex projects, run this in a folder without a `sidelight` subfolder.
+
+```sh
+git clone --depth 1 https://github.com/PhunsukhWangdu/sidelight.git
+cd sidelight
+node bin/skill.cjs install trace-concept
+```
+
+Already have a current checkout? Run just the last line at its root. Replace `trace-concept` with one name from the Install column. Start a **new Codex chat** and type the skill name with `$`.
+
+```text
+$trace-concept Two people like a post. How could 10 become 11? Make a diagram and a replay I can open offline.
+```
+
+Expect a diagram and an HTML walkthrough. [See the result](https://phunsukhwangdu.github.io/sidelight/trace/likes-en.html). In the checkout, `node bin/skill.cjs list` shows all names. Use `node bin/skill.cjs status trace-concept` or `node bin/skill.cjs uninstall trace-concept`.
+
+Skills go under `$CODEX_HOME/skills` (default `~/.codex/skills`). Existing copies are preserved. Removal backs up managed copies under `sidelight-installs`. Only **Skill Radar** uses its own lifecycle below and edits global instructions. Folio downloads locked dependencies via npm. Trace video export needs [optional tools](docs/trace/README.md#add-png-or-video).
 
 ## Skill Radar
 
@@ -71,6 +102,14 @@ RADAR_TEST_CODEX=1 node --test test/lifecycle.test.cjs
 The integration test checks the actual instructions and skill list in two temporary projects after install, pause, resume and uninstall. It makes no model calls. The test verifies what Codex loads. The exact wording of an answer may vary.
 </details>
 
+## Trace
+
+**Why can more memory cause more misses?** Stop before the last read, make a prediction and switch the rule. Use `$trace-concept` to explain another mechanism with a diagram, a film or a walkthrough.
+
+[Change a read](https://phunsukhwangdu.github.io/sidelight/trace/) · [Install Trace](docs/trace/README.md#install) · [English film](https://phunsukhwangdu.github.io/sidelight/trace/media/lesson-en.mp4) · [中文讲解](https://phunsukhwangdu.github.io/sidelight/trace/media/lesson-zh.mp4)
+
+[![Trace · FIFO · 3 vs 4](docs/trace/media/trace.gif)](https://phunsukhwangdu.github.io/sidelight/trace/)
+
 ## Weave
 
 **Turn a week of scattered notes into an article.** Paste a message into Codex today and add what you tried tomorrow. When you’re ready, tell Weave who you’re writing for. You can return to the same topic in another chat and ask it to update just one paragraph.
@@ -115,11 +154,9 @@ Seven notes include an early guess, two measurements and a correction. [Read the
 
 [Read the article](https://phunsukhwangdu.github.io/sidelight/folio/read.html)　·　[Compare editions](https://phunsukhwangdu.github.io/sidelight/folio/#compare)　·　[Install Folio](docs/folio/README.md#install)　·　[22-second demo](https://phunsukhwangdu.github.io/sidelight/folio/media/folio.mp4)
 
-## More from Sidelight
+## Two smaller checks
 
-| Skill | When to use it |
-| --- | --- |
-| [Paired Cases](skills/paired-cases/SKILL.md) | Compare two inputs that differ by one fact to expose a subtle rule change. [Worked example](examples/queue.md#one-job-two-decisions) |
-| [First Run Review](skills/first-run-review/SKILL.md) | Find the first step in a quickstart that assumes the author's setup. |
+- [Paired Cases](examples/checks/README.md#paired-cases) · Change one fact and test which version of a rule holds.
+- [First Run Review](examples/checks/README.md#first-run-review) · Find the first quickstart step a new user cannot complete.
 
-**Public preview** · No license has been selected. [Report a helpful suggestion, a miss or an interruption](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose) with one anonymized example. Omit private code and full chats.
+Public preview. No license has been selected. [Share a small, anonymized example](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose) if a skill misses the mark.

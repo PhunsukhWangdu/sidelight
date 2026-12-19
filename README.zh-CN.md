@@ -1,6 +1,37 @@
-![Sidelight · 侧光](assets/header.svg)
+![Sidelight · Codex skills](assets/header.svg)
 
-[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Sketch](#sketch)　·　[Primer](#primer)　·　[Folio](#folio)　·　[看 Weave 怎么把笔记写成文章](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)　·　[本地安装 Weave](docs/weave/README.zh-CN.md#安装)
+**按你想解决的问题选一个 Codex 技能。每个都能单独用。**
+
+[双语体验馆](https://phunsukhwangdu.github.io/sidelight/zh-CN.html) · [English](README.md) · [同一个例子，不同工具怎么用](examples/checks/README.zh-CN.md#one-minute) · [反馈问题](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
+
+| 要解决的问题 | 先看例子 | 拿到什么 | 安装 |
+| --- | --- | --- | --- |
+| 技能装了一堆，想不起该用哪个。 | **[Skill Radar](https://phunsukhwangdu.github.io/sidelight/assets/skill-radar.zh-CN.mp4)** | 任务变化时，提醒一句哪个技能有用。 | [`skill-radar`](#安装一次) |
+| AI 回答太长，到底怎么选？ | **[Sketch](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/rollout)** | 一句结论加一张可纠正的判断图。 | [`answer-map`](examples/sketch/README.zh-CN.md#安装) |
+| 一个原理想了半天还是没懂。 | **[Trace](https://phunsukhwangdu.github.io/sidelight/trace/zh-CN.html)** | 生成讲解图、动画或逐步演示。 | [`trace-concept`](docs/trace/README.zh-CN.md#安装) |
+| 资料散在几天的笔记和对话里。 | **[Weave](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)** | 分次收集笔记，整理成可追溯的初稿。 | [`weave-notes`](docs/weave/README.zh-CN.md#安装) |
+| 文章写得太专业，新手看不懂。 | **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)** | 从生活例子讲起，用新问题检验理解。 | [`write-primer`](examples/primer/README.zh-CN.md#安装) |
+| 稿子写完了，想排版和配图。 | **[Folio](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html)** | 给成稿排版，把图放在最需要的段落。 | [`layout-article`](docs/folio/README.zh-CN.md#安装) |
+
+## 只安装你需要的技能
+
+准备 Git 和近期的 Node.js 长期支持版。以在所有 Codex 项目里使用 Trace 为例，在没有 `sidelight` 子目录的位置运行。
+
+```sh
+git clone --depth 1 https://github.com/PhunsukhWangdu/sidelight.git
+cd sidelight
+node bin/skill.cjs install trace-concept
+```
+
+已有最新版仓库时，只需在根目录运行最后一行。换工具时把 `trace-concept` 换成表格最后一列中的名字。**新开 Codex 对话**，在名字前加 `$` 即可使用。
+
+```text
+$trace-concept 两人同时点赞，为什么 10 个赞可能只变成 11 个？给我一张图和一个离线回放。
+```
+
+你会拿到一张图和一个 HTML 演示。[先看成品](https://phunsukhwangdu.github.io/sidelight/trace/likes-zh.html)。在仓库里用 `node bin/skill.cjs list` 查所有名字，用 `node bin/skill.cjs status trace-concept` 检查，或用 `node bin/skill.cjs uninstall trace-concept` 卸载。
+
+默认安装到 `~/.codex/skills`，设置过 `CODEX_HOME` 则以它为准。已有副本会保留，卸载时托管副本移入 `sidelight-installs` 备份。只有 **Skill Radar** 使用下方专用管理方式并写入全局提醒。Folio 会通过 npm 下载指定版本的依赖，Trace 导出视频需[额外组件](docs/trace/README.zh-CN.md)。
 
 ## Skill Radar
 
@@ -75,6 +106,14 @@ RADAR_TEST_CODEX=1 node --test test/lifecycle.test.cjs
 集成测试会在两个临时项目里依次检查安装、关闭、恢复和卸载后，Codex 实际加载了哪些规则和技能。测试不会调用模型，具体提醒措辞会随对话变化。
 </details>
 
+## Trace
+
+**为什么多给一格内存，可能反而多缺一次页？** 最后一次读取前停下来猜结果，再切换规则验证。用 `$trace-concept` 把你想学的原理做成图、动画或可回放的演示。
+
+[动手改一次读取](https://phunsukhwangdu.github.io/sidelight/trace/zh-CN.html) · [安装 Trace](docs/trace/README.zh-CN.md#安装) · [English film](https://phunsukhwangdu.github.io/sidelight/trace/media/lesson-en.mp4) · [中文讲解](https://phunsukhwangdu.github.io/sidelight/trace/media/lesson-zh.mp4)
+
+[![Trace · FIFO · 3 vs 4](docs/trace/media/trace.gif)](https://phunsukhwangdu.github.io/sidelight/trace/zh-CN.html)
+
 ## Weave
 
 **把几天里陆续记下的材料写成一篇文章。** 今天在 Codex 里贴一段聊天，明天再补一条亲身经历。等想写了，告诉 Weave 文章要给谁看。换个对话，报上主题名还能接着写，也可以只改其中一段。
@@ -115,11 +154,9 @@ $weave-notes 请根据下面三条笔记，给第一次带娃去湖边的家长�
 
 [读成稿](https://phunsukhwangdu.github.io/sidelight/folio/read.zh-CN.html)　·　[前后对比](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html#compare)　·　[安装 Folio](docs/folio/README.zh-CN.md#安装)　·　[22 秒中文演示](https://phunsukhwangdu.github.io/sidelight/folio/media/folio.zh-CN.mp4)
 
-## Sidelight 的其他技能
+## 另外两个轻量检查工具
 
-| 技能 | 什么时候用 |
-| --- | --- |
-| [Paired Cases](skills/paired-cases/SKILL.md) | 用两个只差一个条件的例子，看清规则到底变在哪里。[查看案例](examples/queue.md#one-job-two-decisions) |
-| [First Run Review](skills/first-run-review/SKILL.md) | 找出安装指南里只有作者自己电脑上才能顺利完成的步骤。 |
+- [Paired Cases](examples/checks/README.zh-CN.md#paired-cases) · 只改一个条件，用两个例子检查规则写对没有。
+- [First Run Review](examples/checks/README.zh-CN.md#first-run-review) · 按新手路线走一遍，找出第一处会卡住的步骤。
 
-**公开预览** · 暂未选择许可证。欢迎用一个脱敏的小例子[反馈一次有用、多余或错过的提醒](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)。请勿公开私人代码或完整聊天记录。
+公开预览，暂未选择许可证。欢迎[用脱敏小例子反馈问题](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)。

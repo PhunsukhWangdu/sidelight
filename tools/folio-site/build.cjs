@@ -4,7 +4,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
 const site = path.join(root, 'docs/folio');
 const repo = 'https://github.com/PhunsukhWangdu/sidelight';
-const command = `git clone --depth 1 ${repo}.git && node sidelight/bin/install-folio.cjs`;
+const command = 'node bin/skill.cjs install layout-article';
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const logo = '<img src="mark.svg" alt="" width="33" height="33">Folio<i>.</i>';
 
@@ -85,7 +85,7 @@ function build(zh, read) {
   ].join('\n      ');
   const header = `<header class="wrap">
     <a class="logo" href="${home}">${logo}</a>
-    ${read ? `<span class="stamp">${sample}</span>` : '<a class="parent" href="../index.html">Sidelight</a>'}
+    ${read ? `<span class="stamp">${sample}</span>` : `<a class="parent" href="../${home}">Sidelight</a>`}
     <nav>
       ${nav}
     </nav>
@@ -149,10 +149,10 @@ function build(zh, read) {
     </section>
     <section id="install">
       <div>
-        <span class="stamp">Git · Node.js 18+ · npm</span>
+        <span class="stamp">Node.js 18.3+ · npm</span>
         <h2>${t('Try it on a draft.', '用自己的稿子试试。')}</h2>
-        <p>${t('Run the command in a terminal to install Folio from GitHub and its dependencies from npm. Open a new Codex chat, paste the prompt and add your article as text or Markdown.', '在终端执行命令，从 GitHub 安装 Folio 并从 npm 获取依赖。打开新的 Codex 对话，粘贴下方用法，再附上纯文本或 Markdown 原稿。')}</p>
-        <a href="${repo}/tree/main/skills/layout-article">${t('Inspect the skill on GitHub', '在 GitHub 查看技能')} ↗</a>
+        <p>${t('Unzip Sidelight and open a terminal in sidelight-main. Run the command once. It fetches rendering tools from npm. Start a new Codex chat, paste the prompt and add your article as text or Markdown.', '解压 Sidelight，在终端进入 sidelight-main，运行一次安装命令。安装器会通过 npm 下载排版工具。新开 Codex 对话，粘贴下方用法，再附上纯文本或 Markdown 原稿。')}</p>
+        <a href="${repo}/archive/refs/heads/main.zip">${t('Download Sidelight', '下载 Sidelight')} ↓</a> · <a href="${repo}/blob/main/docs/folio/README${t('', '.zh-CN')}.md">${t('Full guide', '完整指南')} ↗</a>
       </div>
       <div>
         ${copy(t('1. Install Folio', '1. 安装 Folio'), command)}

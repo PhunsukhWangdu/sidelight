@@ -225,3 +225,27 @@ test('two fresh project contexts see the toggle and keep project rules', {skip: 
     }
   }
 })
+
+test('reinstall restores a missing manual skill without taking ownership of any surviving copy',t=>{
+  const {run,reject,home,dir,md}=fixture(t)
+  const shared=path.join(home,'.agents','skills','skill-radar','SKILL.md')
+  write(shared,'shared')
+  run('install')
+  fs.unlinkSync(shared)
+  reject('status')
+  run('install')
+  assert.ok(read(md).includes('name: skill-radar'))
+  assert.match(run('status'),/Skill: managed/)
+  run('uninstall')
+  assert.ok(!exists(dir))
+})
+
+test('a directory in place of the skill file cannot pass a status check', t=>{
+  const {run,reject,md}=fixture(t)
+  run('install')
+  fs.unlinkSync(md)
+  fs.mkdirSync(md)
+  reject('status')
+  run('uninstall')
+  assert.ok(fs.statSync(md).isDirectory())
+})

@@ -18,6 +18,9 @@ const stat = file => fs.lstatSync(file, { throwIfNoEntry: false })
 
 function install() {
   if (process.argv.length !== 2) throw new Error('Usage: node bin/install-folio.cjs')
+  if (typeof require('node:util').parseArgs !== 'function') {
+    throw new Error('Folio needs Node.js 18.3 or later. Check node --version.')
+  }
   if (!path.isAbsolute(home) || !path.isAbsolute(configured)) {
     throw new Error('HOME and CODEX_HOME must be absolute paths.')
   }

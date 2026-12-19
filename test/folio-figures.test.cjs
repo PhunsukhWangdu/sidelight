@@ -133,3 +133,14 @@ test('labels remain plain text, preserve Unicode and fail explicitly if too long
   assert.throws(() => render(flow, { accent: 'red' }), /accent/)
   assert.throws(() => render({ ...mailEN, rows: [['Start', 'Read', 'Lost']] }), /mail state/)
 })
+
+test('a short English pickup label fits intact opposite a shorter state', () => {
+  const pair = {
+    type: 'compare', alt: 'The app moves noon orders to tomorrow.', caption: 'Check the noon order.',
+    columns: ['Sign', 'App'], rows: [['11:59', 'Today', 'Today'], ['12:00', 'Today', 'Tomorrow']]
+  }
+  const labels = nodes(render(pair))
+  assert.deepEqual(labels.slice(-3).map(t => t.value), ['12:00', 'Today', 'Tomorrow'])
+  assert.equal(labels.at(-1).y, labels.at(-2).y)
+  assert.throws(() => render({ ...pair, rows: [['12:00', 'Today', 'M'.repeat(30)]] }), /Shorten/)
+})

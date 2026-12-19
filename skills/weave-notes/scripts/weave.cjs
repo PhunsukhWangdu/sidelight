@@ -152,9 +152,12 @@ function audit(records, bundle, prior) {
       issues.push(s.id + ' unread, missing in questions.md')
     }
   }
-  console.log(`${records.length} sources · ${points.length} points · ${issues.length} issue${issues.length === 1 ? '' : 's'}`)
   report.push('', '## Gaps · 未覆盖', '', ...(issues.length ? issues.map(s => '- ' + cell(s)) : ['None detected mechanically · 机械核对未发现缺项，语义仍需人工核对。']), '')
-  return { issues, coverage: report.join('\n') }
+  return { issues, coverage: report.join('\n'), pointCount: points.length }
+}
+function reportAudit(records, pointCount, issues) {
+  console.log(`${records.length} sources · ${pointCount} points · ${issues.length} issue${issues.length === 1 ? '' : 's'}`)
+  if (issues.length) fail(issues.join('\n'))
 }
 
 function load(dir) {
@@ -204,6 +207,7 @@ function review(dir, cmd, reviewed) {
   const records = sources(raw)
   const baseline = JSON.stringify({ live, sources: createHash('sha256').update(raw).digest('hex') })
   if (cmd === 'draft') {
+    if (stat(draft)) fail('A draft already exists. Review it or run check before continuing: ' + draft)
     mkdir(draft)
     put(draft, live || Object.fromEntries(files.map(f => [f, ''])))
     write(join(draft, 'base.json'), baseline)
@@ -215,23 +219,26 @@ function review(dir, cmd, reviewed) {
   if (cmd === 'save' && !open) fail('Start a draft first.')
   const candidate = open ? load(draft) : live
   if (!candidate) fail('No article yet.')
-  const { issues, coverage } = audit(records, candidate, last?.['points.jsonl'])
+  const { issues, coverage, pointCount } = audit(records, candidate, last?.['points.jsonl'])
+  const edited = JSON.stringify(last) !== JSON.stringify(live)
   if (open) {
     write(join(draft, 'coverage.md'), coverage.replace('(sources.md)', '(../sources.md)'))
     const stale = read(join(draft, 'base.json')) !== baseline
-    if (stale || JSON.stringify(last) !== JSON.stringify(live)) {
+    if (stale || edited) {
       const diff = ['# Review changes · 请核对差异', '',
         ...differences('Saved → live · 人工改动', last, live),
         ...differences('Live → draft · 拟议修改', live, candidate)]
       write(join(draft, 'conflict.md'), diff.join('\n') + '\n')
-      if (stale || !reviewed) issues.push((stale ? 'Stale draft, rebase' : 'Hand edits, review') + ' draft/conflict.md')
+      if (stale || !reviewed) issues.push((stale ? 'Stale draft. Keep a copy, start a fresh draft and reapply your edits. See' : 'Hand edits. Compare the versions in') + ' draft/conflict.md')
     }
+  } else if (edited) {
+    issues.push('Hand edits since the last save. Run draft, then check to compare changes.')
   }
-  if (issues.length) fail(issues.join('\n'))
+  reportAudit(records, pointCount, issues)
   if (cmd !== 'save') return
   const version = join(history, number(n + 1))
   mkdir(version)
-  if (live && JSON.stringify(last) !== JSON.stringify(live)) {
+  if (live && edited) {
     mkdir(join(version, 'before'))
     put(join(version, 'before'), live)
   }
@@ -244,7 +251,12 @@ function review(dir, cmd, reviewed) {
     if (stat(file)?.isFile()) fs.unlinkSync(file)
   }
   if (fs.readdirSync(draft).length === 0) fs.rmdirSync(draft)
-  else console.warn('Extra files retained in ' + draft)
+  else {
+    // Keep the author's files intact without making a finished draft look open.
+    const extras = join(version, 'extras')
+    fs.renameSync(draft, extras)
+    console.warn('Extra draft files retained in ' + extras)
+  }
   console.log('Saved ' + version)
 }
 
@@ -253,9 +265,9 @@ function main([cmd, slug, ...args]) {
     directory(slug)
     const records = sources(read(join(slug, 'sources.jsonl')))
     const check = audit(records, load(slug))
-    if (check.issues.length) fail(check.issues.join('\n'))
-    if (read(join(slug, 'coverage.md')) !== check.coverage) fail('Stale coverage.md. Compare it with points.jsonl.')
-    if (read(join(slug, 'sources.md')) !== index(records)) fail('Stale sources.md. Compare it with sources.jsonl.')
+    if (read(join(slug, 'coverage.md')) !== check.coverage) check.issues.push('Stale coverage.md. Compare it with points.jsonl.')
+    if (read(join(slug, 'sources.md')) !== index(records)) check.issues.push('Stale sources.md. Compare it with sources.jsonl.')
+    reportAudit(records, check.pointCount, check.issues)
     return
   }
   const root = store()

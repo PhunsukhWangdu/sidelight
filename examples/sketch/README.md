@@ -45,14 +45,20 @@ In the **113-skill comparison**, enabling reminders added around **207 tokens** 
 
 ## Install
 
-Sketch lives in [skills/answer-map](../../skills/answer-map) in Sidelight. With Git and Node.js 18+, run these commands from the project where you want Sketch. The sibling directory `sidelight-sketch` should not already exist.
+For all your projects, [download Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip), unzip it and open a terminal in `sidelight-main`. A current clone works too. With Node.js 18+ run this once.
 
 ```sh
-git clone --depth 1 https://github.com/PhunsukhWangdu/sidelight.git ../sidelight-sketch
-node ../sidelight-sketch/examples/sketch/install.cjs .
+node bin/skill.cjs install answer-map
 ```
 
-Already in a Sidelight checkout? Run `node examples/sketch/install.cjs /path/to/project`. The installer only copies [answer-map](../../skills/answer-map) into the target project’s `.agents/skills/`. It stops if the destination exists. No global rule changes. To remove Sketch, move that copy out of the skills directory after checking for local edits.
+This adds Sketch to your Codex home. From the same folder, `node bin/skill.cjs status answer-map` checks it and `node bin/skill.cjs uninstall answer-map` takes it off the skill list. Your reminder rules stay unchanged.
+
+<details>
+<summary>Only need Sketch in one project?</summary>
+
+Skip the command above. From the Sidelight root run `node examples/sketch/install.cjs "/path/to/project"`, replacing the path with an existing project. This installer checks all four files and adds only [answer-map](../../skills/answer-map) to that project's `.agents/skills/`. It stops at an existing copy. To remove this local installation, move that folder outside the skills directory after checking for edits.
+
+</details>
 
 Start a **new Codex chat in the target project**. Send these three messages one at a time.
 
@@ -68,6 +74,6 @@ The expected decision goes from **expand** to **pause**. Try “diagram only” 
 
 A map reflects the evidence supplied. Watch for a missing exception, an ambiguous requirement or a suspected cause drawn as fact. The skill uses the current conversation. It needs no background process or external drawing service. Text arrows work without additional software. Inline Mermaid depends on the host. The optional renderer supports a chain, one binary fork with an optional join, or two columns. PNG capture needs a browser.
 
-[Skill instructions](../../skills/answer-map/SKILL.md) · [Checks and limitations](tests/README.md) · [Share a redacted example](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
+[See the noon cutoff flip](../checks/README.md#one-minute) · [Skill instructions](../../skills/answer-map/SKILL.md) · [Checks and limitations](tests/README.md) · [Share a redacted example](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
 
 By [PhunsukhWangdu](https://github.com/PhunsukhWangdu) · [Star Sidelight](https://github.com/PhunsukhWangdu/sidelight) · Public preview, no license selected.

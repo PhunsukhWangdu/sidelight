@@ -1,0 +1,254 @@
+{
+  "lang": "en",
+  "title": "Can a copy save a database read?",
+  "note": "Model of two lookups for the same cup. The price stays fixed. Change whether the copy expires before the second lookup. The marker shows where each lookup is processed.",
+  "sources": [
+    "Illustrative model. On a miss, fetch the price and save it. On a hit, use the saved copy. Only a fetch counts as a database read."
+  ],
+  "view": "route",
+  "stations": [
+    "Shop",
+    "Cache",
+    "Database"
+  ],
+  "objects": [
+    "Lookup"
+  ],
+  "steps": [
+    {
+      "id": "start",
+      "label": "A shopper asks for a price.",
+      "caption": "The shop wants the price of a cup. It checks a nearby copy, called a cache, first.",
+      "seconds": 6,
+      "positions": [
+        0
+      ],
+      "state": [
+        "Asking",
+        "Empty",
+        "0 reads"
+      ]
+    },
+    {
+      "id": "miss",
+      "label": "The cache is empty.",
+      "caption": "There is no saved price for this cup. The lookup continues to the database.",
+      "seconds": 6,
+      "positions": [
+        1
+      ],
+      "state": [
+        "Asking",
+        "Empty",
+        "0 reads"
+      ]
+    },
+    {
+      "id": "read",
+      "label": "The database answers.",
+      "caption": "Reading the original price costs one database read. The cup costs $7.",
+      "seconds": 6,
+      "positions": [
+        2
+      ],
+      "state": [
+        "Asking",
+        "Empty",
+        "1 read"
+      ]
+    },
+    {
+      "id": "fill",
+      "label": "Save a copy for next time.",
+      "caption": "The shop saves the price under the item name. That way it can find the price again.",
+      "seconds": 6,
+      "positions": [
+        1
+      ],
+      "state": [
+        "Asking",
+        "$7",
+        "1 read"
+      ]
+    },
+    {
+      "id": "first",
+      "label": "The first shopper gets an answer.",
+      "caption": "The shop shows $7. The nearby copy stays available for the next shopper.",
+      "seconds": 6,
+      "positions": [
+        0
+      ],
+      "state": [
+        "$7",
+        "$7",
+        "1 read"
+      ]
+    },
+    {
+      "id": "predict",
+      "label": "Same cup. Another read?",
+      "caption": "A second shopper asks for the same price. Will the database have to answer again?",
+      "seconds": 6,
+      "positions": [
+        0
+      ],
+      "state": [
+        "Asking",
+        "$7",
+        "1 read"
+      ],
+      "pause": true
+    },
+    {
+      "id": "check",
+      "label": "The cache already has the price.",
+      "caption": "The second lookup can use the saved price. No trip to the database is needed.",
+      "seconds": 6,
+      "positions": [
+        1
+      ],
+      "state": [
+        "Asking",
+        "$7",
+        "1 read"
+      ]
+    },
+    {
+      "id": "result",
+      "label": "Two shoppers. Just one database read.",
+      "caption": "Both see $7. This works while the saved price is still valid. What if it expires?",
+      "seconds": 6,
+      "positions": [
+        0
+      ],
+      "state": [
+        "$7",
+        "$7",
+        "1 read"
+      ]
+    }
+  ],
+  "poster": "check",
+  "comparison": {
+    "labels": [
+      "Keep the copy",
+      "Expire the copy"
+    ],
+    "steps": [
+      {
+        "id": "start",
+        "label": "A shopper asks for a price.",
+        "caption": "The shop wants the price of a cup. It checks a nearby copy, called a cache, first.",
+        "seconds": 6,
+        "positions": [
+          0
+        ],
+        "state": [
+          "Asking",
+          "Empty",
+          "0 reads"
+        ]
+      },
+      {
+        "id": "miss",
+        "label": "The cache is empty.",
+        "caption": "There is no saved price for this cup. The lookup continues to the database.",
+        "seconds": 6,
+        "positions": [
+          1
+        ],
+        "state": [
+          "Asking",
+          "Empty",
+          "0 reads"
+        ]
+      },
+      {
+        "id": "read",
+        "label": "The database answers.",
+        "caption": "Reading the original price costs one database read. The cup costs $7.",
+        "seconds": 6,
+        "positions": [
+          2
+        ],
+        "state": [
+          "Asking",
+          "Empty",
+          "1 read"
+        ]
+      },
+      {
+        "id": "fill",
+        "label": "Save a copy for next time.",
+        "caption": "The shop saves the price under the item name. That way it can find the price again.",
+        "seconds": 6,
+        "positions": [
+          1
+        ],
+        "state": [
+          "Asking",
+          "$7",
+          "1 read"
+        ]
+      },
+      {
+        "id": "first",
+        "label": "The first shopper gets an answer.",
+        "caption": "The shop shows $7. The nearby copy stays available for the next shopper.",
+        "seconds": 6,
+        "positions": [
+          0
+        ],
+        "state": [
+          "$7",
+          "$7",
+          "1 read"
+        ]
+      },
+      {
+        "id": "predict",
+        "label": "The saved price expires.",
+        "caption": "The second shopper asks for the same price. Will the database need to answer again?",
+        "seconds": 6,
+        "positions": [
+          0
+        ],
+        "state": [
+          "Asking",
+          "Empty",
+          "1 read"
+        ],
+        "pause": true
+      },
+      {
+        "id": "check",
+        "label": "An expired copy cannot answer.",
+        "caption": "The price has disappeared from the cache. The shop has to check the database.",
+        "seconds": 6,
+        "positions": [
+          1
+        ],
+        "state": [
+          "Asking",
+          "Empty",
+          "1 read"
+        ]
+      },
+      {
+        "id": "result",
+        "label": "Two shoppers. Two database reads.",
+        "caption": "The second read also returns $7. The only change was when the saved copy expired.",
+        "seconds": 6,
+        "positions": [
+          2
+        ],
+        "state": [
+          "Asking",
+          "Empty",
+          "2 reads"
+        ]
+      }
+    ]
+  }
+}

@@ -117,10 +117,23 @@ function render(spec, { lang = 'en', accent = '#08675d' } = {}) {
       text(heading, centers[i], 12 + h / 2, 17, paper)
     })
     let y = 12 + h + 15
-    list(spec.rows, 'rows', 1, 8).forEach((row, index) => {
+    const rows = list(spec.rows, 'rows', 1, 8)
+    // Reserve the same font size across both columns. An unbroken word
+    // such as “Tomorrow” can fit at 16px without splitting or clipping.
+    let stateSize = 17
+    if (!spec.symbol) {
+      for (const row of rows) {
+        for (const cell of list(row, 'row', 3).slice(1)) {
+          for (const word of label(cell).match(/[\w'’.%+-]+/g) || []) {
+            while (stateSize > 15 && width(word, stateSize) > 92) stateSize--
+          }
+        }
+      }
+    }
+    rows.forEach((row, index) => {
       const [step, ...cells] = list(row, 'row', 3)
       const tag = wrap(step, 78, 15)
-      const states = cells.map(cell => wrap(cell, spec.symbol ? 68 : 92, 17))
+      const states = cells.map(cell => wrap(cell, spec.symbol ? 68 : 92, stateSize))
       const height = Math.max(tag.length * 21, ...states.map(a => a.length * 23)) + 16
       const cy = y + height / 2
       text(tag, 168, cy, 15, muted, 400)
@@ -129,7 +142,7 @@ function render(spec, { lang = 'en', accent = '#08675d' } = {}) {
         if (index && spec.arrows) arrow(x, y - 24, y - 6, colors[i])
         box(x - 52, y, 104, height, '#ffffff', line)
         if (spec.symbol) envelope(x - (/^[已未]读$/.test(cells[i]) ? 31 : 42), cy, cells[i])
-        text(state, x + (spec.symbol ? 13 : 0), cy)
+        text(state, x + (spec.symbol ? 13 : 0), cy, stateSize)
       })
       y += height + 28
     })

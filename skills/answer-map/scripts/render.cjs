@@ -71,8 +71,10 @@ function render(map, {interactive=false}={}) {
       if (n.kind==='decision' && (!opensFork || i!==items.length-1)) throw Error('A decision needs two labeled outcomes');
       if (n.unverified!==undefined && typeof n.unverified!=='boolean') throw Error('Expected a boolean for unverified');
       if (n.unverified && !i && !leading) throw Error('No incoming chain edge to mark');
-      const label = n.unverified ? (zh?'待验证':'Unverified') : '';
-      return ((i || leading) ? edge(label,!!label) : '') + node(n);
+      const branch = !i && typeof leading==='string' ? leading : '';
+      const status = n.unverified ? (zh?'待验证':'Unverified') : '';
+      const label = [branch,status].filter(Boolean).join(' · ');
+      return ((i || leading) ? edge(label,n.unverified) : '') + node(n);
     }).join('');
   }
   if (typeof compare!=='boolean') throw Error('Expected a boolean for compare');
@@ -89,8 +91,8 @@ function render(map, {interactive=false}={}) {
       const active = selected===i;
       const label = (active?'✓ ':'') + escape(branch.label);
       html += `<div class="am-lane${active?' am-selected':''}">`;
-      html += compare ? `<span class="am-caption">${label}</span>` : edge(label);
-      html += chain(branch.nodes);
+      if (compare) html += `<span class="am-caption">${label}</span>`;
+      html += chain(branch.nodes,compare ? false : label);
       html += (after?'<div class="am-tail"></div>':'') + '</div>';
     });
     html += '</div>' + (after ? chain(after,true) : '');

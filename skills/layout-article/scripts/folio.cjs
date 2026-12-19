@@ -39,6 +39,7 @@ function printPDF(command, out) {
 }
 
 function main() {
+  if (typeof parseArgs !== 'function') throw Error('Folio needs Node.js 18.3 or later. Check node --version.')
   const { positionals: [action, file, out, extra], values } = parseArgs({
     allowPositionals: true, options: Object.fromEntries(['plan', 'previous', 'style', 'accent', 'pdf'].map(k => [k, { type: 'string' }]))
   })

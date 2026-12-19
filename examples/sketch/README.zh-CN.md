@@ -39,16 +39,20 @@
 
 ## 安装
 
-Sketch 的源码在 [Sidelight 的 skills/answer-map 目录](../../skills/answer-map)。在你想使用 Sketch 的项目里打开终端，运行以下两行。需要 Git 和 Node.js 18 或以上版本，且上一级目录中还没有 `sidelight-sketch`。
+想在各个项目里使用，[下载 Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip)，解压后在终端进入 `sidelight-main`。已有最新仓库副本时，直接在根目录操作。用 Node.js 18 或更高版本运行一次。
 
 ```sh
-git clone --depth 1 https://github.com/PhunsukhWangdu/sidelight.git ../sidelight-sketch
-node ../sidelight-sketch/examples/sketch/install.cjs .
+node bin/skill.cjs install answer-map
 ```
 
-如果已经有 Sidelight 仓库，直接从仓库根目录运行 `node examples/sketch/install.cjs /目标项目路径` 即可。
+它会将 Sketch 加入当前 Codex 用户的技能目录，保留已有提醒规则。在同一目录用 `node bin/skill.cjs status answer-map` 查看安装状态，用 `node bin/skill.cjs uninstall answer-map` 移除。
 
-安装器只复制 [answer-map](../../skills/answer-map) 到项目内的 `.agents/skills/answer-map/`。同名目录已存在就停止。全局配置和 Radar 提醒保持原样。卸载时确认没有需要保留的个人改动，再把这个目录移出项目技能目录。
+<details>
+<summary>只想给一个项目安装？</summary>
+
+跳过上面的命令。从 Sidelight 根目录运行 `node examples/sketch/install.cjs "/目标项目路径"`，把路径换成已有项目。安装器确认四个文件都在，只把 [answer-map](../../skills/answer-map) 放进项目里的 `.agents/skills/`，遇到同名目录就停止。卸载时确认个人改动已保存，再把这个目录移出项目技能目录。
+
+</details>
 
 在目标项目**新开 Codex 对话**，依次发送下面三条消息。
 
@@ -75,6 +79,6 @@ $answer-map 200 次导出中有 2 次失败。只有失败率超过 1% 才暂停
 
 图能帮助定位判断，仍需核对原文里的单位、例外和否定词。十秒看懂是设计目标，尚无真人计时结果。
 
-[测试记录](tests/README.md) · [技能指令](../../skills/answer-map/SKILL.md) · [只提交脱敏反馈](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
+[换一道午餐题](../checks/README.zh-CN.md#one-minute) · [测试记录](tests/README.md) · [技能指令](../../skills/answer-map/SKILL.md) · [只提交脱敏反馈](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
 
 作者 [PhunsukhWangdu](https://github.com/PhunsukhWangdu) · [给 Sidelight 加星](https://github.com/PhunsukhWangdu/sidelight) · 公开预览，暂未选择许可证。

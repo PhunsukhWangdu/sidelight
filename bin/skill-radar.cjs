@@ -27,6 +27,7 @@ const hash = data => createHash('sha256').update(data).digest('hex')
 const check = (ok, reason) => { if (!ok) throw new Error(reason) }
 const stat = file => fs.lstatSync(file, { throwIfNoEntry: false })
 const exists = file => Boolean(stat(file))
+const skillPresent = () => [path.join(dest, 'SKILL.md'), shared].some(f => fs.statSync(f, { throwIfNoEntry: false })?.isFile())
 function read(file) {
   const info = stat(file)
   if (!info) return null
@@ -145,15 +146,17 @@ function run(action, adopt) {
     const mode = !s.block ? 'OFF' : target === current ? 'ON' : 'SHADOWED'
     console.log('Skill Radar ' + s.version + ' · ' + mode + ' · ' + cfg)
     console.log(s.owned ? 'Skill: managed' : 'Skill: pre-existing, kept separately')
-    if (mode === 'SHADOWED' || (!exists(path.join(dest, 'SKILL.md')) && !exists(shared))) {
-      console.error('Check the active global file and skill location.')
+    if (mode === 'SHADOWED' || !skillPresent()) {
+      console.error(mode === 'SHADOWED'
+        ? 'Check the active global file. Uninstall and install again to use it.'
+        : 'Missing skill file. Check the skill location and run install again.')
       process.exitCode = 1
     }
     return
   }
-  if (action === 'install' && !old) {
+  if (action === 'install' && !s.owned) {
     if (exists(path.join(dest, 'SKILL.md')) || exists(shared)) {
-      check([path.join(dest, 'SKILL.md'), shared].some(f => fs.existsSync(f) && fs.statSync(f).isFile()),
+      check(skillPresent(),
         'Broken existing skill path. Resolve it before installing.')
       console.log('Keeping the existing Skill Radar skill.')
     } else {

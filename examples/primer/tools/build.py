@@ -52,7 +52,7 @@ def build(zh):
 <link rel="stylesheet" href="primer.css">
 <script defer src="demo.js"></script>
 <header class="mast wrap">
-  {mark_name}<a class="byline" href="https://phunsukhwangdu.github.io/sidelight/">Sidelight</a>
+  {mark_name}<a class="byline" href="https://phunsukhwangdu.github.io/sidelight/{t('', 'zh-CN.html')}">Sidelight</a>
   <nav><a href="#read">{t('Article','读原文')}</a><a href="#film">{t('Watch','看短片')}</a><a href="#try">{t('Install','安装')}</a><a class="lang" href="{t('zh-CN.html','index.html')}" lang="{t('zh-CN','en')}">{t('中文','EN')}</a></nav>
 </header>
 <main>
@@ -96,10 +96,11 @@ def build(zh):
 </div></section>
 <section id="try" class="wrap install"><p class="label">Sidelight &nbsp; / &nbsp; $write-primer</p>
   <h2>{t('Bring a question of your own.', '换成你自己的难题。')}</h2>
-  <p>{t('From a local Sidelight checkout with Node.js 18+, replace the path with an existing project. Only that project gets the skill. Start a new Codex chat there.', '在 Sidelight 仓库根目录使用 Node.js 18+，把路径换成已有项目的绝对路径。只安装到该项目。然后在项目中新开 Codex 对话。')}</p>
-  <pre>node examples/primer/tools/install.cjs /absolute/path/to/project</pre>
-  <pre>$write-primer {t('Why does the average passenger ride a bus that is busier than the average bus?', '为什么平均每班坐了 20 人，乘客报出来的平均数却是 25？')}</pre>
-  <p><a href="https://github.com/PhunsukhWangdu/sidelight/tree/main/examples/primer">{t('Primer on GitHub', 'GitHub 项目页')} ↗</a>　·　<a href="https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip">{t('Download Sidelight', '下载 Sidelight')} ↓</a></p>
+  <p>{t('1. Download and unzip Sidelight. Open a terminal in sidelight-main. With Node.js 18+, install Primer once for all your projects.', '1. 下载并解压 Sidelight，打开终端进入 sidelight-main 文件夹，用 Node.js 18 或更高版本给所有项目安装 Primer。')}</p>
+  <pre>node bin/skill.cjs install write-primer</pre>
+  <p>{t('2. Start a new Codex chat. Paste this question.', '2. 新开一个 Codex 对话，粘贴这个问题。')}</p>
+  <pre>$write-primer {t('Two buses carry 10 and 30 people. Everyone rides the whole route. Why do the two buses average 20 riders, while the average rider reports 25 people on board including themselves?', '两班公交车分别坐了 10 人和 30 人，大家从起点坐到终点。为什么平均每班坐了 20 人，而每位乘客报告的车上人数（含自己）平均却是 25？')}</pre>
+  <p><a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/examples/primer/README{ext}.md">{t('Project-only install and removal', '只给一个项目安装及移除方法')} ↗</a>　·　<a href="https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip">{t('Download Sidelight', '下载 Sidelight')} ↓</a></p>
   <p class="status">{t('Public preview · Fictional inputs · No reader study yet · No license selected', '公开预览 · 合成素材 · 尚未真人试读 · 暂未选择许可证')}</p>
 </section>
 </main>

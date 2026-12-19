@@ -10,13 +10,15 @@
 
 ## Install
 
-Use Git, Node.js 18+ and npm in a directory without an existing `sidelight` folder.
+Use Node.js 18.3+ and npm. [Download Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip), unzip it and open a terminal in `sidelight-main`. A current clone works too. Run this once for all your projects.
 
 ```sh
-git clone --depth 1 https://github.com/PhunsukhWangdu/sidelight.git && node sidelight/bin/install-folio.cjs
+node bin/skill.cjs install layout-article
 ```
 
-Already have a current clone? Run `node bin/install-folio.cjs` at its root. The [installer](../../bin/install-folio.cjs) downloads the locked rendering dependencies once with npm scripts disabled. It adds only `skills/layout-article` under `$CODEX_HOME` (default `~/.codex`), stops at an existing copy and leaves global instructions alone. No other Sidelight skill is required.
+The [shared installer](../../bin/skill.cjs) calls the [Folio setup](../../bin/install-folio.cjs) to fetch the locked rendering dependencies with npm scripts disabled. It installs Folio under `$CODEX_HOME/skills` (default `~/.codex/skills`), stops at an existing copy and leaves reminder rules alone. No other skill is required.
+
+From the same folder, `node bin/skill.cjs status layout-article` checks the installation and `node bin/skill.cjs uninstall layout-article` removes this managed copy from Codex. For an older copy installed with `node bin/install-folio.cjs`, move the skill folder outside the skills directory after saving edits.
 
 Start a new Codex chat. Paste this and your draft, or attach a text or Markdown file.
 
@@ -33,6 +35,6 @@ $layout-article Lay out this draft for mobile. Keep my words and their order. Wh
 
 The [skill](../../skills/layout-article/SKILL.md) reads the draft and chooses a tutorial, essay or story layout. It decides which pictures earn their place. The [local renderer](../../skills/layout-article/references/build.md) applies that plan without sending your draft to a server. Scene illustrations can use an available image tool with a generic brief. Missing evidence stays missing. A notice may need no pictures.
 
-[Try six more synthetic drafts](../../examples/folio/README.md) · [Check the tests](../../examples/folio/checks.md) · [Send feedback](https://github.com/PhunsukhWangdu/sidelight/issues/new?title=Folio%20feedback)
+[See a lunch cutoff in three rows](https://phunsukhwangdu.github.io/sidelight/folio/samples/noon.html) · [Try six more synthetic drafts](../../examples/folio/README.md) · [Check the tests](../../examples/folio/checks.md) · [Send feedback](https://github.com/PhunsukhWangdu/sidelight/issues/new?title=Folio%20feedback)
 
 Which picture helped? Which would you cut? How many edits did you still need? Would you use Folio again? Please share only an anonymized description. Keep private drafts out of issues.

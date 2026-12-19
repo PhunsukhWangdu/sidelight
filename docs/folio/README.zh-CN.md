@@ -10,13 +10,15 @@
 
 ## 安装
 
-需要 Git、Node.js 18 或更高版本，以及 npm。在尚无 `sidelight` 子目录的地方运行下面的命令。
+准备 Node.js 18.3 或更高版本和 npm。[下载 Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip)，解压后在终端进入 `sidelight-main`。已有最新仓库副本时，直接在根目录操作。安装一次，各个项目都能用。
 
 ```sh
-git clone --depth 1 https://github.com/PhunsukhWangdu/sidelight.git && node sidelight/bin/install-folio.cjs
+node bin/skill.cjs install layout-article
 ```
 
-已有最新仓库时，在根目录运行 `node bin/install-folio.cjs` 即可。[安装器](../../bin/install-folio.cjs)会下载版本锁定的渲染依赖，禁用 npm 安装脚本。只在 `$CODEX_HOME`（默认 `~/.codex`）下添加 `skills/layout-article`，遇到已有副本就停止。全局指令保持原样，可以独立使用。
+[统一安装器](../../bin/skill.cjs)调用 [Folio 安装脚本](../../bin/install-folio.cjs)，通过 npm 下载版本锁定的排版工具，禁用 npm 安装脚本。技能安装到 `$CODEX_HOME/skills`（默认 `~/.codex/skills`），遇到已有副本就停止。全局指令保持原样，不依赖其他技能。
+
+在同一目录用 `node bin/skill.cjs status layout-article` 查看，用 `node bin/skill.cjs uninstall layout-article` 移除统一安装器添加的副本。此前若直接运行 `node bin/install-folio.cjs` 安装，保留个人修改后把原副本移出技能目录即可。
 
 新开一个 Codex 对话，复制下面这句话，再粘贴正文或附上纯文本、Markdown 文件。
 
@@ -33,6 +35,6 @@ $layout-article 帮我排好这篇文章。读到哪里需要一张图才好懂�
 
 [技能](../../skills/layout-article/SKILL.md)负责读稿、选择教程、长文或故事版式，判断哪里值得加图。[本地渲染器](../../skills/layout-article/references/build.md)执行排版方案，不上传原稿。情境插画可以用脱敏描述调用可用的生图工具。缺少依据就不做统计图，简短通知也可以留作纯文字。
 
-[再试六类合成样稿](../../examples/folio/README.md) · [查看验收记录](../../examples/folio/checks.md) · [反馈体验](https://github.com/PhunsukhWangdu/sidelight/issues/new?title=Folio%20feedback)
+[看午餐规则的三行对照图](https://phunsukhwangdu.github.io/sidelight/folio/samples/noon.zh-CN.html) · [再试六类合成样稿](../../examples/folio/README.md) · [查看验收记录](../../examples/folio/checks.md) · [反馈体验](https://github.com/PhunsukhWangdu/sidelight/issues/new?title=Folio%20feedback)
 
 哪张图真的有帮助？哪里多余？排好后还改了几处？下次还会用吗？只需描述脱敏后的体验，请勿上传私人原稿。

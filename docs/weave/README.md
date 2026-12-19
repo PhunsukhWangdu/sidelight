@@ -29,7 +29,7 @@ The next day you tell Weave, “It was five extra minutes on my own, but ten wit
 You’ll need Codex and Node.js 18 or later. [Download Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip), unzip it and open a terminal in the `sidelight-main` folder. If you already have a clone, use its root directory.
 
 ```sh
-node bin/install-weave.cjs
+node bin/skill.cjs install weave-notes
 ```
 
 **Start a new Codex chat** and paste this to try the example.
@@ -72,7 +72,7 @@ Weave keeps the original notes alongside the article. A separate table shows whi
 
 Weave keeps a folder for each topic under `~/.weave-notes/` on your computer. It works with material you supply and doesn’t look through other chats. The local helper makes no network calls. Your usual Codex data settings apply to what you share with Codex.
 
-The [installer](../../bin/install-weave.cjs) adds only [Weave](../../skills/weave-notes/SKILL.md) under `$CODEX_HOME/skills/weave-notes`. The default Codex home is `~/.codex`. It stops if the name is taken and leaves existing rules alone. To remove Weave, move the folder printed at installation out of the skill search path. Your notes stay in place.
+The [shared installer](../../bin/skill.cjs) adds only [Weave](../../skills/weave-notes/SKILL.md) under `$CODEX_HOME/skills/weave-notes`. The default Codex home is `~/.codex`. It stops if the name is taken and leaves existing rules alone. Use `node bin/skill.cjs status weave-notes` to check the installation or `node bin/skill.cjs uninstall weave-notes` to remove it. Your notes stay in place. For an earlier installation made with `node bin/install-weave.cjs`, move the skill folder printed by that installer outside the skill search path.
 
 <details>
 <summary>Files and custom storage</summary>

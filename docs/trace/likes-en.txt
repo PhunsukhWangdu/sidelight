@@ -1,0 +1,23 @@
+Two likes. Why only +1?
+The left and right columns track private copies. The middle holds the shared count. Each colored marker is one request.
+
+
+00:00:00.000 --> 00:00:04.000 · read
+Both read 10. · Like A → Shared · Like B → Shared · Ada 10 · Shared 10 · Bo 10 · Each person gets a private copy of the same number.
+
+00:00:04.000 --> 00:00:08.000 · add
+Both calculate 11. · Like A → Ada · Like B → Bo · Ada 11 · Shared 10 · Bo 11 · Each adds one to their own copy. The shared total is still 10.
+
+00:00:08.000 --> 00:00:12.000 · guess
+Ada saves 11. What will Bo save? · Like A → Shared · Like B → Bo · Ada 11 · Shared 11 · Bo 11 · Look at Bo’s copy. Does Bo ever read the new total?
+
+00:00:12.000 --> 00:00:17.000 · clash
+Bo saves 11 over 11. · Like A → Shared · Like B → Shared · Ada 11 · Shared 11 · Bo 11 · Saving replaces the number. Both saves worked, yet the total rose only once.
+
+00:00:17.000 --> 00:00:21.000 · replay
+Replay. Bo waits for Ada to save. · Like A → Shared · Like B → Bo · Ada 11 · Shared 11 · Bo 12 · Bo now reads 11 and adds one. The new copy holds 12.
+
+00:00:21.000 --> 00:00:25.000 · serial
+Bo saves 12. Both likes count. · Like A → Shared · Like B → Shared · Ada 11 · Shared 12 · Bo 12 · Only the timing changed. The second read now sees the first save.
+
+Model: two clients, successful reads and writes, no other writers. Each write replaces the full value. No atomic increment, lock or conflict detection.

@@ -139,3 +139,38 @@ test('fresh Codex input discovers the project skill without loading its body',
   assert.equal(text.split('answer-map/SKILL.md').length-1,1);
   assert.ok(!text.includes('Use once, including follow-up edits.'));
 });
+
+test('the project installer checks the full skill before writing and omits private extras',t=>{
+  const root=workspace(t);
+  const source=path.join(root,'copy','skills','answer-map');
+  const installer=path.join(root,'copy','examples','sketch','install.cjs');
+  fs.mkdirSync(path.dirname(installer),{recursive:true});
+  fs.copyFileSync(require.resolve('../install.cjs'),installer);
+  fs.cpSync(path.resolve(__dirname,'../../../skills/answer-map'),source,{recursive:true});
+  const program=require(installer);
+  const project=workspace(t);
+  fs.writeFileSync(path.join(source,'personal.md'),'do not copy');
+  const helper=path.join(source,'scripts','render.cjs');
+  fs.unlinkSync(helper);
+  assert.throws(()=>program(project),/Missing/);
+  assert.ok(!fs.existsSync(path.join(project,'.agents')));
+  fs.copyFileSync(script,helper);
+  const result=program(project);
+  assert.ok(!fs.existsSync(path.join(result,'personal.md')));
+  assert.equal(fs.readFileSync(path.join(result,'scripts','render.cjs'),'utf8'),fs.readFileSync(script,'utf8'));
+});
+
+test('an uncertain first outcome keeps the branch name and marks its incoming arrow',()=>{
+  const map={
+    nodes:[{...n(1,'Has the package left?'),kind:'decision'}],
+    branches:[
+      {label:'Yes',nodes:[{...n(2,'Delivery today'),unverified:true}]},
+      {label:'No',nodes:[n(3,'Still at the desk')]}
+    ]
+  };
+  const rendered=render(map);
+  assert.match(rendered,/am-edge am-dashed.*Yes · Unverified/);
+  assert.match(rendered,/class="am-edge"><span class="am-caption">No</);
+  assert.equal((rendered.match(/class="am-edge/g)||[]).length,2);
+  assert.throws(()=>render({compare:true,branches:map.branches}),/No incoming/);
+});

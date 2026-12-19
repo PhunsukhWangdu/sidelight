@@ -1,6 +1,6 @@
 # Building a Folio edition
 
-Run with Node.js 18+ in the draft workspace. Set `FOLIO` to the absolute path of `scripts/folio.cjs` next to this skill. The installer fetches locked dependencies once. For a manual copy without dependencies, run `npm ci --ignore-scripts --no-audit --no-fund` inside the skill's `scripts` directory first. Rendering runs locally.
+Run with Node.js 18.3+ in the draft workspace. Set `FOLIO` to the absolute path of `scripts/folio.cjs` next to this skill. The installer fetches locked dependencies once. For a manual copy without dependencies, run `npm ci --ignore-scripts --no-audit --no-fund` inside the skill's `scripts` directory first. Rendering runs locally.
 
 ```sh
 node "$FOLIO" inspect draft.md
