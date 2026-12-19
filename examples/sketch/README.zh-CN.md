@@ -2,7 +2,7 @@
 
 **这一大段，到底要我决定什么？** 用 `$answer-map` 看一句结论和一张编号图。哪里有问题，直接指着编号改。
 
-[在线改图](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/radar) · [安装](#安装) · [English](README.md) · [21 秒中文演示](https://github.com/PhunsukhWangdu/sidelight/raw/refs/heads/main/examples/sketch/media/sketch.zh-CN.mp4) · [下载双语交互页](https://github.com/PhunsukhWangdu/sidelight/raw/refs/heads/main/examples/sketch/index.html)
+**[技能源码](../../skills/answer-map) · [安装指南](#安装)** · [在线改图](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/radar) · [English](README.md) · [21 秒中文演示](https://github.com/PhunsukhWangdu/sidelight/raw/refs/heads/main/examples/sketch/media/sketch.zh-CN.mp4)
 
 ## 关掉 Radar，会不会把一百多个技能占的上下文也省掉？
 
@@ -35,18 +35,20 @@
 
 </details>
 
-下载 [index.html](index.html) 后直接打开，点“中文”再选 Radar。点任一节点查依据，点“纠正⑤”切换建议，也可以撤回。两个案例均为预设交互，图由本地脚本渲染。页面不连接模型，也不改设置。
+[打开中文演示](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/radar)，也可在本地打开仓库里的 [index.html](index.html)。点任一节点查依据，点“纠正⑤”切换建议，也可以撤回。两个案例均为预设交互，图由本地脚本渲染。页面不连接模型，也不改设置。
 
 ## 安装
 
-已有仓库时，在仓库根目录运行 `node examples/sketch/install.cjs /目标项目路径`。也可以在打算使用的项目里执行下面两行，需要 Git 和 Node.js 18 或以上版本。请选一个不存在的下载目录。
+Sketch 的源码在 [Sidelight 的 skills/answer-map 目录](../../skills/answer-map)。在你想使用 Sketch 的项目里打开终端，运行以下两行。需要 Git 和 Node.js 18 或以上版本，且上一级目录中还没有 `sidelight-sketch`。
 
 ```sh
 git clone --depth 1 https://github.com/PhunsukhWangdu/sidelight.git ../sidelight-sketch
 node ../sidelight-sketch/examples/sketch/install.cjs .
 ```
 
-只复制 [answer-map](../../skills/answer-map) 到项目内的 `.agents/skills/answer-map/`。同名目录已存在就停止。全局配置和 Radar 提醒保持原样。卸载时确认没有需要保留的个人改动，再把这个目录移出项目技能目录。
+如果已经有 Sidelight 仓库，直接从仓库根目录运行 `node examples/sketch/install.cjs /目标项目路径` 即可。
+
+安装器只复制 [answer-map](../../skills/answer-map) 到项目内的 `.agents/skills/answer-map/`。同名目录已存在就停止。全局配置和 Radar 提醒保持原样。卸载时确认没有需要保留的个人改动，再把这个目录移出项目技能目录。
 
 在目标项目**新开 Codex 对话**，依次发送下面三条消息。
 

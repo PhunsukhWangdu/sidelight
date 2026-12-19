@@ -3,6 +3,7 @@ import argparse
 import json
 import subprocess
 import threading
+from urllib.parse import unquote
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -60,7 +61,8 @@ def states(browser, shots):
             page.on('pageerror',lambda error: errors.append(str(error)))
             page.on('request',lambda r: errors.append(r.url) if r.url.startswith('http') else None)
             page.goto(DEMO, wait_until='networkidle')
-            assert page.locator('a').evaluate_all('(links)=>links.map(a=>a.href)') == [REPO, REPO.rsplit('/',1)[0]]
+            assert page.locator('a:not([id])').evaluate_all('(links)=>links.map(a=>a.href)') == [REPO, REPO.rsplit('/',1)[0]]
+            assert not page.locator('a[download], a[href*=".zip"]').count()
             if mobile:
                 expect(page.locator('#long')).to_be_hidden()
                 page.locator('summary').tap()
@@ -71,6 +73,17 @@ def states(browser, shots):
                 if lang!='en':
                     page.locator('#language').click()
                     expect(page.locator('html')).to_have_attribute('lang',lang)
+                source_link = page.locator('header #get')
+                expect(source_link).to_have_attribute('href',REPO+'/tree/main/skills/answer-map')
+                expect(source_link).to_have_text('去 GitHub 获取技能' if lang=='zh-CN' else 'Get skill on GitHub')
+                guide = REPO+'/blob/main/examples/sketch/'+('README.zh-CN.md#安装' if lang=='zh-CN' else 'README.md#install')
+                for selector in ['header #guide','footer #footGuide']:
+                    assert unquote(page.locator(selector).get_attribute('href')) == guide
+                for link in [source_link, page.locator('header #guide')]:
+                    expect(link).to_be_visible()
+                    box = link.bounding_box()
+                    assert 0 <= box['y'] and box['y'] + box['height'] <= height
+                    assert box['height'] >= 44
                 for name in ['rollout','radar']:
                     page.locator('#'+name).click()
                     case = CASES[name][lang]
@@ -102,11 +115,6 @@ def states(browser, shots):
                         page.locator('#change').click()
                     expect(page.locator('#change')).to_have_attribute('aria-pressed','false')
                     expect(page.locator('#verdict')).to_have_text(case['before']['conclusion'])
-            page.locator('#get').click()
-            expect(page.locator('#setup')).to_be_visible()
-            check(page)
-            page.locator('#get').click()
-            expect(page.locator('#setup')).to_be_hidden()
             assert not errors,errors
             page.close()
     print(f'{count} offline states, lowest measured text contrast {minimum:.2f}:1')

@@ -2,7 +2,7 @@
 
 **Too much text. Where’s the decision?** Ask `$answer-map` for a one-sentence answer and a numbered diagram. Correct a step to see what changes.
 
-[Try the interactive demo](https://phunsukhwangdu.github.io/sidelight/sketch/) · [Install](#install) · [Try a correction](#change-one-step) · [中文指南](README.zh-CN.md) · [21-second video](https://github.com/PhunsukhWangdu/sidelight/raw/refs/heads/main/examples/sketch/media/sketch.en.mp4)
+**[Skill source](../../skills/answer-map) · [Install guide](#install)** · [Try the interactive demo](https://phunsukhwangdu.github.io/sidelight/sketch/) · [Try a correction](#change-one-step) · [中文指南](README.zh-CN.md) · [21-second video](https://github.com/PhunsukhWangdu/sidelight/raw/refs/heads/main/examples/sketch/media/sketch.en.mp4)
 
 ![An export trial has two failures in 200 attempts. Changing step 3 from above 1% to at least 1% changes the decision from expand to pause.](media/sketch.gif)
 
@@ -41,11 +41,11 @@ In the **113-skill comparison**, enabling reminders added around **207 tokens** 
 
 </details>
 
-[Download the bilingual interactive page](https://github.com/PhunsukhWangdu/sidelight/raw/refs/heads/main/examples/sketch/index.html) and open it locally. Select any node to see its evidence. Try the correction and undo it. The page uses fixed examples and makes no model calls. It also works on a static web server.
+[Open the interactive demo](https://phunsukhwangdu.github.io/sidelight/sketch/) or open [index.html](index.html) in a local checkout. Select any node to see its evidence. Try the correction and undo it. The page uses fixed examples and makes no model calls. It also works on a static web server.
 
 ## Install
 
-With Node.js 18+ and Git, run these commands from the project where you want Sketch. Use a new directory name for the checkout.
+Sketch lives in [skills/answer-map](../../skills/answer-map) in Sidelight. With Git and Node.js 18+, run these commands from the project where you want Sketch. The sibling directory `sidelight-sketch` should not already exist.
 
 ```sh
 git clone --depth 1 https://github.com/PhunsukhWangdu/sidelight.git ../sidelight-sketch
