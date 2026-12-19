@@ -1,4 +1,6 @@
-![Sidelight · Home of Skill Radar](assets/header.svg)
+![Sidelight · Skill Radar and Weave](assets/header.svg)
+
+[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Explore the seven-note example](https://phunsukhwangdu.github.io/sidelight/weave/)　·　[Install Weave locally](docs/weave/README.md#install)
 
 ## Skill Radar
 
@@ -68,6 +70,22 @@ RADAR_TEST_CODEX=1 node --test test/lifecycle.test.cjs
 
 The integration test checks the actual instructions and skill list in two temporary projects after install, pause, resume and uninstall. It makes no model calls. The test verifies what Codex loads. The exact wording of an answer may vary.
 </details>
+
+## Weave
+
+**Turn scattered notes into an article you can check.** Seven notes about Skill Radar include an early guess, two measurements and a correction. One number is easy to misread. What did those 207 tokens actually measure?
+
+[Read the article](examples/weave/article.en.md)　·　[Trace the evidence](examples/weave/coverage.en.md)　·　[Interactive demo](https://phunsukhwangdu.github.io/sidelight/weave/)　·　[Setup](docs/weave/README.md#install)　·　[中文](docs/weave/README.zh-CN.md)
+
+![Weave traces a claim to two notes and restores a missing caveat about caching and billing. Simulated interaction.](assets/weave/weave.gif)
+
+[Download the ZIP](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip) and unzip it, or use a local clone. From the repository root, run `node bin/install-weave.cjs` with Node.js 18+. Start a new Codex chat and try this.
+
+```text
+$weave-notes Start a topic called “Reminder overhead.” Save this question for later without drafting yet. Does the skill list disappear when reminders are off?
+```
+
+Weave keeps topic files under `~/.weave-notes/` by default. The installer leaves existing skills and reminder rules alone.
 
 ## More from Sidelight
 

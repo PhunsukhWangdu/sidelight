@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Weave · 七段碎片，一篇文章。</title>
+  <meta name="description" content="Weave 是一款 Codex 技能，帮你把零散笔记写成文章，点开结论就能回到原文，还能找回漏写的限定条件。">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="weave.css">
+  <script src="weave.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5m-13 0h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><path d="M15 8V3H3v13h5m0-8h13v13H8z"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="mark.svg" width="43" height="32" alt=""> Weave</a>
+    <nav aria-label="主导航">
+      <a href="#example">读案例</a>
+      <a href="#check">试试查漏</a>
+      <a href="index.html" hreflang="en" lang="en">English</a>
+      <a class="install" href="#install">安装 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div class="pitch">
+        <span class="label">Sidelight 出品 · Codex 技能</span>
+        <h1>七段碎片，<br><em>一篇文章。</em></h1>
+        <p>Weave 把陆续记下的问题、实验和纠正写成一篇文章。点开结论就能回看原文，还能找回改稿时漏掉的那一句。</p>
+        <div class="actions">
+          <a class="primary" href="#example">阅读样例文章 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <button class="watch" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> 看演示视频</button>
+        </div>
+      </div>
+      <button class="desk" data-notes="DG" aria-label="查看 207 tokens 的两条依据">
+        <span class="backnote" aria-hidden="true">A<br> <i></i><i></i><i></i></span>
+        <span class="book" aria-hidden="true"></span>
+        <span class="plate" aria-hidden="true">
+          <span class="plate-bar"><span>观察笔记</span> <span>№ 01</span></span>
+          <span class="plate-title">装了 80 多个技能，<br>Codex 每次都要读完吗？</span>
+          <img src="river.svg" alt="">
+          <span class="quote">打开提醒后，新对话的输入多了约 <mark>207 tokens</mark>，其中包括包在规则外面的标记。</span>
+        </span>
+        <img class="pencil" src="pencil.svg" alt="">
+        <span class="annotation" aria-hidden="true">207 哪来的？</span>
+      </button>
+    </section>
+    <section id="example" class="wrap">
+      <div class="section-top">
+        <span class="label">样例成稿</span>
+        <a href="../../examples/weave/article.md" download>下载 Markdown <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <p class="touch-tip">点正文里的<mark>高亮文字</mark>，回看原始笔记。</p>
+      <div class="reader">
+        <article>
+          <h2>装了 80 多个技能，Codex 每次都要读完吗？</h2>
+          <p>你刚请 Codex 帮忙排查一次重复扣款，Skill Radar 就提醒你试试某个测试技能。它怎么知道你装过这个技能？<a href="#note-A" data-notes="A" class="trace">难道它先把八十多份说明全读了一遍？</a></p>
+          <h3>先分清目录和说明书</h3>
+          <p>把技能清单想成书架上的目录。知道一本书叫什么、放在哪儿，和翻开书照着做，是两件事。下面这次 Codex 命令行测试里，清单列出了技能名称和文件路径。看到清单，不能推断所有说明书都进了对话。</p>
+          <p>在这套配置里，Codex 在新对话里加载 Radar 的全局提醒规则。模型结合你眼前的任务和可用技能，判断有没有值得提醒的那一个。<a href="#note-C" data-notes="C" class="trace">推荐一个技能不会启动它。</a>至于“<a href="#note-B" data-notes="B" class="trace">有程序一直监听，再叫另一个模型筛选</a>”，这只是早期猜想，记录里没有证据支持。</p>
+          <h3><a href="#note-F" data-notes="F" class="trace">关掉提醒，目录还在吗？</a></h3>
+          <p>在这次对照里，目录还在。要看清开关改变了什么，得把两次记录分开。这里用 token 表示模型处理文本的小单位，数字都用同一种分词方式 <code>o200k_base</code> 估算。</p>
+          <ul>
+            <li><strong>量目录有多长。</strong> 一次本机新对话里，120 个技能的名称和路径行合计约 <a href="#note-D" data-notes="D" class="trace">2,734 tokens</a>。</li>
+            <li><strong>量开关改变了什么。</strong> 另一次隔离对照固定了 113 个技能，开关前后的清单逐字相同。打开提醒后，新对话的输入多了<a href="#note-D" data-notes="DG" class="trace">约 207 tokens</a>，其中包括包在规则外面的标记。</li>
+          </ul>
+          <p><strong>207 tokens 只表示这次新对话的输入长度差。</strong> <a href="#note-G" data-notes="G" class="trace">这次没测后续每一轮，更没测账单。</a><a href="#note-E" data-notes="E" class="trace">实际计费还取决于缓存和客户端。</a></p>
+          <h3>只想偶尔问一次怎么办？</h3>
+          <p>关闭全局提醒后，新开一个对话，仍可以手动问：“$skill-radar 这个重复扣款的问题能稳定复现，下一步用哪个技能？”单独问一次，只得到这一次的建议。它不会把整个对话的提醒都打开。</p>
+          <p>如果你想自己做对照，开关各试一次，每次都新开对话，保持技能和问题相同。先核对清单，再比较输入长度。这样才能看清目录和提醒规则各占多少。换了客户端，得重新测。</p>
+        </article>
+        <aside>
+          <h3>七段原始材料</h3>
+          <p>点正文里的<mark>高亮文字</mark>，就能看到依据。也可以直接打开下面的笔记。</p>
+          <ol>
+            <li><button data-notes="A"><span>A</span> 最初的疑问 <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></li>
+            <li><button data-notes="B"><span>B</span> 未经证实的猜想 <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></li>
+            <li><button data-notes="C"><span>C</span> 提醒是怎么来的 <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></li>
+            <li><button data-notes="D"><span>D</span> 两次独立测量 <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></li>
+            <li><button data-notes="E"><span>E</span> 实际计费的限定 <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></li>
+            <li><button data-notes="F"><span>F</span> 关掉提醒会怎样 <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></li>
+            <li><button data-notes="G"><span>G</span> 后来补上的纠正 <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></li>
+          </ol>
+          <small>数字来自样例中的本机观测，重复扣款是模拟场景。结果仅适用于这次测试。</small>
+        </aside>
+      </div>
+    </section>
+    <section id="check">
+      <div class="wrap split">
+        <div>
+          <span class="label">改稿查漏 · 模拟操作</span>
+          <h2>哪一句漏了？</h2>
+          <p>试着删掉最后一句，再对照笔记 E 检查草稿。少了这个限定，读者可能会把输入长度当成实际费用。</p>
+          <small>这里演示的是指定原句的匹配。原材料有没有漏拆、成稿有没有曲解，仍需逐条对照。</small>
+        </div>
+        <div class="exercise">
+          <div class="bar">
+            <span>草稿节选</span>
+            <button data-notes="E">笔记 E <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
+          </div>
+          <blockquote id="draft">这次没测后续每一轮，更没测账单。<mark id="caveat">实际计费还取决于缓存和客户端。</mark></blockquote>
+          <div class="exercise-foot">
+            <button class="primary" id="edit">删掉限定句</button>
+            <span role="status" id="result"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="install" class="wrap split">
+      <div>
+        <span class="label">本地上手</span>
+        <h2>安装 Weave</h2>
+        <p>需要 Node.js 18 或更高版本。安装器只添加 Weave，遇到同名技能就会停止，保留已有技能和全局规则。</p>
+        <div class="downloads">
+          <a class="primary" href="https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip">下载 ZIP <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a href="https://github.com/PhunsukhWangdu/sidelight#weave">在 GitHub 查看 <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+        </div>
+        <small>技能默认安装到 <code>~/.codex/skills/weave-notes/</code>。如果设置了 <code>CODEX_HOME</code>，会使用该目录下的 <code>skills/weave-notes/</code>。</small>
+        <small>主题文件默认保存在 <code>~/.weave-notes/</code>。Weave 只处理你指定的材料，没有后台监听或自动上传。对话仍受你的 Codex 数据设置约束。</small>
+      </div>
+      <div class="setup">
+        <div>
+          <h3>1. 在终端运行</h3>
+          <p>解压后进入 <code>sidelight-main</code> 目录。已有本地副本时，直接在副本根目录运行。</p>
+          <div class="snippet">
+            <code>node bin/install-weave.cjs</code>
+            <button class="copy" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>复制</span></button>
+          </div>
+        </div>
+        <div>
+          <h3>2. 新开一个 Codex 对话</h3>
+          <div class="snippet">
+            <code>$weave-notes 新建主题「提醒的开销」，收下这条问题，先别写文章。关掉提醒，技能列表还在吗？</code>
+            <button class="copy" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>复制</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="mark.svg" width="33" height="24" alt=""> Weave</a>
+    <nav aria-label="核对文件">
+      <a href="../../examples/weave/sources.md">来源索引</a>
+      <a href="../../examples/weave/coverage.md">知识点核对表</a>
+      <a href="../../examples/weave/questions.md">待确认问题</a>
+      <a href="../../examples/weave/changes.md">修改说明</a>
+    </nav>
+  </footer>
+  <dialog id="evidence" aria-labelledby="evidence-title">
+    <div class="bar">
+      <h2 id="evidence-title">回看原文</h2>
+      <button class="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="notes">
+      <section id="note-A" hidden>
+        <h3><small>A · S001</small> 最初的疑问</h3>
+        <blockquote>装了八十多个技能，Radar 会把八十多份说明发给 AI 吗？</blockquote>
+      </section>
+      <section id="note-B" hidden>
+        <h3><small>B · S002</small> 未经证实的猜想</h3>
+        <blockquote>可能有一个后台程序一直监听，另外叫一个模型来筛选。</blockquote>
+      </section>
+      <section id="note-C" hidden>
+        <h3><small>C · S003</small> 提醒是怎么来的</h3>
+        <blockquote>Codex 在新对话中加载全局提醒规则，模型根据当前任务和可用技能判断是否提醒；推荐一个技能本身不会启动它。</blockquote>
+      </section>
+      <section id="note-D" hidden>
+        <h3><small>D · S004</small> 两次独立测量</h3>
+        <blockquote>一次本机 CLI 的新对话里，120 个技能的名称和路径行约 2,734 tokens。另一次隔离对照中，同一组 113 个技能，开关前后清单逐字相同，打开提醒增加约 207 tokens，含规则包装。用 o200k_base 估算。</blockquote>
+      </section>
+      <section id="note-E" hidden>
+        <h3><small>E · S005</small> 实际计费的限定</h3>
+        <blockquote>实际计费与缓存、客户端有关。关闭全局提醒后仍可手动调用，开关影响新对话。单独问一次不等于开启整个对话提醒。</blockquote>
+      </section>
+      <section id="note-F" hidden>
+        <h3><small>F · S006</small> 关掉提醒会怎样</h3>
+        <blockquote>那把提醒关了，技能列表会不会也消失？</blockquote>
+      </section>
+      <section id="note-G" hidden>
+        <h3><small>G · S007</small> 后来补上的纠正</h3>
+        <blockquote>把‘每轮额外扣 207 tokens’改掉，这次只比较了新对话输入长度。</blockquote>
+        <details class="revision">
+          <summary>加入 G 之后，这段话改了哪里？</summary>
+          <p><strong>初稿</strong>那以后会每轮额外扣 207 tokens 吗？这份记录回答不了。实际计费还取决于缓存和客户端。</p>
+          <p><strong>修订后</strong>207 tokens 只表示这次新对话的输入长度差。 这次没测后续每一轮，更没测账单。实际计费还取决于缓存和客户端。</p>
+        </details>
+      </section>
+    </div>
+    <a class="next" href="#check">试试改稿查漏 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+  </dialog>
+  <dialog id="film" aria-labelledby="film-title">
+    <div class="bar">
+      <h2 id="film-title">Weave 演示</h2>
+      <button class="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <video controls playsinline preload="none" width="1920" height="1080" src="../../assets/weave/weave.zh-CN.mp4"></video>
+    <small>手机横屏播放，方便看清视频里的文字。</small>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sidelight · Skill Radar &amp; Weave for Codex</title>
+  <meta name="description" content="Find a useful Codex skill when your task changes, or turn scattered notes into an article you can check.">
+  <style>
+    * { box-sizing: border-box }
+    :root { --night:#0b1b2c; --paper:#f7f3e8; --ink:#123e32; --sun:#ffcb78; --serif:Georgia,"Songti SC",serif }
+    body { margin:0; background:var(--paper); color:var(--night); font:17px/1.6 "Avenir Next","Segoe UI","PingFang SC",sans-serif }
+    h1,h2,p { margin:0 }
+    a { color:inherit; text-decoration:none }
+    a:focus-visible { outline:3px solid currentColor; outline-offset:6px }
+    a:hover { text-decoration:underline; text-underline-offset:.24em }
+    header,main { margin-inline:auto; width:min(91%,1260px) }
+    header { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:clamp(25px,4.6vw,67px) 0 clamp(25px,3.5vw,50px) }
+    h1 { display:flex; align-items:center; gap:14px; font:clamp(36px,5vw,70px)/1 var(--serif); letter-spacing:-.06em }
+    h1 svg { width:.84em }
+    header a,nav { font-size:16px; font-weight:600 }
+    main { display:grid; grid-template-columns:1fr 1fr; margin-bottom:6vw }
+    article { padding:clamp(30px,4vw,66px); display:flex; flex-direction:column; align-items:start; min-width:0 }
+    .radar { color:#fff6de; background:var(--night); --accent:var(--sun); --secondary:#c0d6dc }
+    .weave { color:var(--ink); background:#e8ecdd url(weave/grain.svg); --accent:#286049; --secondary:#265140 }
+    .art { display:block; width:100%; aspect-ratio:560/176; margin:0 auto clamp(30px,3.4vw,51px) }
+    .label { color:var(--accent); font:600 12px/1.4 Menlo,Consolas,monospace; text-transform:uppercase; letter-spacing:.13em }
+    h2 { font:clamp(48px,5.3vw,76px)/1.14 var(--serif); letter-spacing:-.055em; margin:.2em 0 .25em }
+    p { font-size:clamp(17px,1.42vw,20px); max-width:29em; color:var(--secondary); text-wrap:pretty; margin-bottom:34px }
+    nav { margin-top:auto; display:flex; align-items:center; gap:14px 24px; flex-wrap:wrap }
+    .go { display:inline-flex; align-items:center; justify-content:center; gap:24px; padding:12px 21px; border-radius:3px; background:var(--sun); color:var(--night) }
+    .weave .go { color:var(--paper); background:var(--ink) }
+    .go:hover { text-decoration:none; filter:brightness(1.1) }
+    .go:focus-visible { outline-color:var(--accent) }
+    .go span { font-size:21px; line-height:1; transition:transform .2s }
+    .go:hover span { transform:translateX(4px) }
+    @media(max-width:810px) {
+      header,main { width:min(93%,580px) }
+      header a { font-size:14px }
+      h1 { gap:8px }
+      main { grid-template-columns:1fr }
+      article { padding:clamp(23px,6vw,39px) }
+      .art { margin-bottom:24px }
+      p { margin-bottom:24px }
+    }
+    @media(max-width:420px) {
+      header,main { width:100% }
+      header { padding-inline:6vw }
+      h1 { font-size:30px }
+      main { margin-bottom:0 }
+      nav { gap:12px 17px; font-size:15px }
+      .go { padding:11px 15px; gap:12px }
+    }
+    @media(prefers-reduced-motion:reduce) { .go span { transition:none } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <svg viewBox="0 0 44 42" aria-hidden="true">
+        <path fill="#e7a62d" d="M0 19h13L39 1v40L13 23H0Z"/>
+        <path fill="#0b1b2c" d="M0 19h14L25 2v17h18v4H25v17L14 23H0Z"/>
+      </svg>
+      Sidelight
+    </h1>
+    <a href="https://github.com/PhunsukhWangdu/sidelight/tree/main/skills">All skills <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <article class="radar">
+      <svg class="art" viewBox="0 0 560 176" aria-hidden="true">
+        <defs>
+          <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#9bc9d7" opacity=".4"/></pattern>
+          <linearGradient id="light" x2="1" y2="0">
+            <stop stop-color="#ffcb78" stop-opacity=".02"/><stop offset="1" stop-color="#ffcb78" stop-opacity=".55"/>
+          </linearGradient>
+          <ellipse id="ring" rx="33" ry="81"/>
+        </defs>
+        <path fill="url(#dots)" d="M0 0h560v176H0z"/>
+        <path d="M14 0L252 88 14 176Z" fill="url(#light)"/>
+        <path d="M0 88h560" stroke="#ffcb78" stroke-width="1.5"/>
+        <g fill="none" stroke="#9cbfce" stroke-width="1.25">
+          <use href="#ring" transform="translate(252 88) rotate(-51)" stroke="#ffcb78"/>
+          <use href="#ring" transform="translate(262 88) rotate(-42)" stroke="#ffdc9c"/>
+          <use href="#ring" transform="translate(272 88) rotate(-33)" stroke="#ffeabd"/>
+          <use href="#ring" transform="translate(282 88) rotate(-24)" stroke="#fff0ce"/>
+          <use href="#ring" transform="translate(292 88) rotate(-15)" stroke="#fff7e8"/>
+          <use href="#ring" transform="translate(302 88) rotate(-6)" stroke="#d8e8e2"/>
+          <use href="#ring" transform="translate(312 88) rotate(3)"/>
+          <use href="#ring" transform="translate(322 88) rotate(12)"/>
+          <use href="#ring" transform="translate(332 88) rotate(21)"/>
+          <use href="#ring" transform="translate(342 88) rotate(30)"/>
+          <use href="#ring" transform="translate(352 88) rotate(39)"/>
+          <use href="#ring" transform="translate(362 88) rotate(48)"/>
+        </g>
+        <circle cx="252" cy="88" r="6" fill="#ffcb78"/>
+        <circle cx="479" cy="88" r="4" fill="#ffcb78"/>
+      </svg>
+      <span class="label">Codex · Skill reminders</span>
+      <h2>Skill Radar</h2>
+      <p>You can finally reproduce the bug. Which skill would help next? Radar can suggest one you already have and explain why it fits.</p>
+      <nav aria-label="Skill Radar">
+        <a class="go" href="https://github.com/PhunsukhWangdu/sidelight#skill-radar">Try Skill Radar <span aria-hidden="true">↗</span></a>
+        <a lang="zh-CN" href="https://github.com/PhunsukhWangdu/sidelight/blob/main/README.zh-CN.md#skill-radar">中文指南</a>
+      </nav>
+    </article>
+    <article class="weave">
+      <img class="art" src="weave/river.svg" alt="" width="560" height="176" style="height:auto">
+      <span class="label">Codex · Writing from notes</span>
+      <h2>Weave</h2>
+      <p>Weave turns scattered notes into an article you can check. Follow the number 207 back to two notes and find the sentence that went missing.</p>
+      <nav aria-label="Weave">
+        <a class="go" href="weave/index.html">Explore Weave <span aria-hidden="true">→</span></a>
+        <a lang="zh-CN" href="weave/zh-CN.html">中文演示</a>
+      </nav>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 488">
+  <defs>
+    <linearGradient id="metal">
+      <stop stop-color="#564731"/><stop offset=".15" stop-color="#ceaf68"/>
+      <stop offset=".32" stop-color="#ffefb6"/><stop offset=".5" stop-color="#d7b26f"/>
+      <stop offset=".83" stop-color="#948254"/><stop offset="1" stop-color="#54422e"/>
+    </linearGradient>
+    <linearGradient id="wood">
+      <stop stop-color="#a06432"/><stop offset=".19" stop-color="#db9a55"/>
+      <stop offset=".44" stop-color="#ffdda7"/><stop offset=".85" stop-color="#d6a76b"/>
+      <stop offset="1" stop-color="#845322"/>
+    </linearGradient>
+    <linearGradient id="cap">
+      <stop stop-color="#163a31"/><stop offset=".28" stop-color="#487767"/>
+      <stop offset=".38" stop-color="#295749"/><stop offset="1" stop-color="#092c24"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="1" width="42" height="78" rx="10" fill="url(#cap)"/>
+  <path d="M2 47h42v368l-20 72h-2L2 415Z" fill="url(#wood)"/>
+  <path d="M2 47h42v368q-6-13-11-1-10-13-20 0-6-12-11 1Z" fill="#efa820"/>
+  <path d="M2 47h11v367q-6-12-11 1Z" fill="#ffe285"/>
+  <path d="M13 47h20v367q-10-13-20 0Z" fill="#ffc336"/>
+  <path d="M33 47h11v368q-6-13-11-1Z" fill="#c37d0b"/>
+  <path d="M16 466q6-4 14 0l-6 21h-2Z" fill="#272c25"/>
+  <rect x="1" y="30" width="44" height="38" rx="3" fill="url(#metal)"/>
+  <path d="M2 36h42M2 40h42M2 57h42M2 61h42" fill="none" stroke="#68512e" stroke-width="2" opacity=".45"/>
+  <path d="M2 37h42M2 41h42M2 58h42M2 62h42" fill="none" stroke="#fffcdc" opacity=".66"/>
+  <g fill="none" stroke="#865410" opacity=".8">
+    <path d="M23 107V87m0 172v94" stroke-width="1.6"/>
+    <circle cx="23" cy="123" r="6"/>
+    <path d="M18 145l10 4-7 4 7 4-10 4m0 19v-9h10v9m-5-8v6m5 10-10 5 10 5m-4-8v6m-6 9 10 5-10 5m0 18v-9h10v9m-5-8v6" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+</svg>

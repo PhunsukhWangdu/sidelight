@@ -1,5 +1,7 @@
 ![Sidelight · 侧光](assets/header.svg)
 
+[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[体验七段笔记写成的文章](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)　·　[本地安装 Weave](docs/weave/README.zh-CN.md#安装)
+
 ## Skill Radar
 
 **装了很多技能，轮到要用却想不起名字？** 给 Codex 装一次，换项目也能用。任务进入新阶段时，Radar 会从当前对话里可用的技能中挑一个，用一句话说清楚为什么现在值得用。普通小改动就保持安静。
@@ -72,6 +74,20 @@ RADAR_TEST_CODEX=1 node --test test/lifecycle.test.cjs
 
 集成测试会在两个临时项目里依次检查安装、关闭、恢复和卸载后，Codex 实际加载了哪些规则和技能。测试不会调用模型，具体提醒措辞会随对话变化。
 </details>
+
+## Weave
+
+**把零散笔记写成一篇能回查原文的文章。** 关于 Radar 的七段笔记里，夹着一次猜测、两组数据和一条纠正。只看“多了 207 tokens”，很容易把输入长度误当成每轮费用。
+
+[先读成稿](examples/weave/article.md)　·　[逐条核对依据](examples/weave/coverage.md)　·　[互动演示](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)　·　[安装指南](docs/weave/README.zh-CN.md#安装)　·　[24 秒中文视频](assets/weave/weave.zh-CN.mp4)
+
+需要 Node.js 18 或更高版本。[下载 ZIP](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip) 并解压，或使用本地仓库。在仓库根目录运行 `node bin/install-weave.cjs`，然后新开一个 Codex 对话。
+
+```text
+$weave-notes 新建主题「提醒的开销」，收下这条问题，先别写文章。关掉提醒，技能列表还在吗？
+```
+
+主题默认保存在 `~/.weave-notes/`。安装器只添加 Weave，保留已有技能和提醒规则。
 
 ## Sidelight 的其他技能
 

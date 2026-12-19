@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Weave · Seven notes. One article.</title>
+  <meta name="description" content="Weave is a Codex skill that turns scattered notes into a clear article. Trace claims back to the source and catch missing caveats.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="weave.css">
+  <script src="weave.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5m-13 0h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><path d="M15 8V3H3v13h5m0-8h13v13H8z"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="mark.svg" width="43" height="32" alt=""> Weave</a>
+    <nav aria-label="Main">
+      <a href="#example">Example</a>
+      <a href="#check">Check a draft</a>
+      <a href="zh-CN.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a class="install" href="#install">Install <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div class="pitch">
+        <span class="label">A Codex skill by Sidelight</span>
+        <h1>Seven notes.<br><em>One article.</em></h1>
+        <p>Weave turns scattered notes into a clear article. Follow a claim back to its source and catch the caveats that slipped out in editing.</p>
+        <div class="actions">
+          <a class="primary" href="#example">Read the example <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <button class="watch" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Watch the demo</button>
+        </div>
+      </div>
+      <button class="desk" data-notes="DG" aria-label="Trace the 207 tokens to the two notes behind the claim">
+        <span class="backnote" aria-hidden="true">A<br> <i></i><i></i><i></i></span>
+        <span class="book" aria-hidden="true"></span>
+        <span class="plate" aria-hidden="true">
+          <span class="plate-bar"><span>Field notes</span> <span>№ 01</span></span>
+          <span class="plate-title">Does Codex read<br>all 80+ skills?</span>
+          <img src="river.svg" alt="">
+          <span class="quote">Turning reminders on added about <mark>207 tokens</mark> to the new chat's input, including the markers around the rule.</span>
+        </span>
+        <img class="pencil" src="pencil.svg" alt="">
+        <span class="annotation" aria-hidden="true">Why 207?</span>
+      </button>
+    </section>
+    <section id="example" class="wrap">
+      <div class="section-top">
+        <span class="label">Worked example</span>
+        <a href="../../examples/weave/article.en.md" download>Download Markdown <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <p class="touch-tip">Tap a <mark>highlight</mark> to open the source note.</p>
+      <div class="reader">
+        <article>
+          <h2>Does Codex read all 80+ skills?</h2>
+          <p>You ask Codex to investigate a double charge. Skill Radar suggests a testing skill you forgot you had. How did it know? <a href="#note-A" data-notes="A" class="trace">Did it read every instruction file first?</a></p>
+          <h3>A catalog can point to a book</h3>
+          <p>A library catalog gives you a title and a shelf location. You still have to open the book to follow its instructions. In the Codex command-line session described here, the skill list showed names and file paths. Seeing that list alone tells you nothing about how many instruction files were opened.</p>
+          <p>In this setup, Codex loads a global reminder rule when a new chat starts. The model uses the task and the available skills to decide whether to suggest one. <a href="#note-C" data-notes="C" class="trace">A suggestion doesn't run the skill.</a> An early guess involved <a href="#note-B" data-notes="B" class="trace">a background listener and a second model</a>. The notes offer no evidence for that guess.</p>
+          <h3><a href="#note-F" data-notes="F" class="trace">Does the list disappear when reminders are off?</a></h3>
+          <p>The list stayed put in this comparison. Two separate measurements help explain why that matters. Both used <code>o200k_base</code> to estimate length in tokens, the small units of text a model processes.</p>
+          <ul>
+            <li><strong>How long was the list?</strong> In one new local chat, the names and paths of 120 skills took up about <a href="#note-D" data-notes="D" class="trace">2,734 tokens</a>.</li>
+            <li><strong>What changed with the switch?</strong> A separate test kept the same 113 skills. The lists matched word for word. Turning reminders on added <a href="#note-D" data-notes="DG" class="trace">about 207 tokens</a> to the new chat's input, including the markers around the rule.</li>
+          </ul>
+          <p><strong>The 207 tokens measure only the difference in input length at the start of a chat.</strong> <a href="#note-G" data-notes="G" class="trace">The test didn't measure later turns or charges.</a> <a href="#note-E" data-notes="E" class="trace">Billing also depends on caching and the client.</a></p>
+          <h3>What if you only want help once?</h3>
+          <p>Turn global reminders off and start a new chat. You can still ask, “$skill-radar I can reproduce the double charge. Which skill would help next?” Asking once leaves reminders off for the rest of the chat.</p>
+          <p>To try the comparison yourself, start a fresh chat for each setting. Keep the skills and the question the same. Compare the lists first, then the input lengths. If you switch clients, measure again.</p>
+        </article>
+        <aside>
+          <h3>The seven notes</h3>
+          <p>Select a <mark>highlight</mark> in the article to see its source, or open any note below.</p>
+          <ol>
+            <li><button data-notes="A"><span>A</span> The opening question <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></li>
+            <li><button data-notes="B"><span>B</span> An untested guess <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></li>
+            <li><button data-notes="C"><span>C</span> How Radar works <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></li>
+            <li><button data-notes="D"><span>D</span> Two measurements <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></li>
+            <li><button data-notes="E"><span>E</span> The billing caveat <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></li>
+            <li><button data-notes="F"><span>F</span> What if it’s off? <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></li>
+            <li><button data-notes="G"><span>G</span> A later correction <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button></li>
+          </ol>
+          <small>A worked example from one setup. The double charge is an illustrative scenario. Notes translated from Chinese.</small>
+        </aside>
+      </div>
+    </section>
+    <section id="check">
+      <div class="wrap split">
+        <div>
+          <span class="label">Draft check · simulation</span>
+          <h2>What went missing?</h2>
+          <p>Remove the last sentence and check the draft against note E. Without that caveat, a reader might mistake an input measurement for a bill.</p>
+          <small>This demo checks one exact phrase. Reviewing whether the article captures every idea still takes judgment.</small>
+        </div>
+        <div class="exercise">
+          <div class="bar">
+            <span>Draft excerpt</span>
+            <button data-notes="E">Note E <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
+          </div>
+          <blockquote id="draft">The test didn't measure later turns or charges. <mark id="caveat">Billing also depends on caching and the client.</mark></blockquote>
+          <div class="exercise-foot">
+            <button class="primary" id="edit">Remove caveat</button>
+            <span role="status" id="result"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="install" class="wrap split">
+      <div>
+        <span class="label">Local setup</span>
+        <h2>Install Weave</h2>
+        <p>With Node.js 18 or later, the installer adds only Weave. It stops if the name is taken and leaves your other skills and global rules alone.</p>
+        <div class="downloads">
+          <a class="primary" href="https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip">Download ZIP <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a href="https://github.com/PhunsukhWangdu/sidelight#weave">View on GitHub <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+        </div>
+        <small>The skill goes in <code>~/.codex/skills/weave-notes/</code> by default or in <code>$CODEX_HOME/skills/weave-notes/</code> if configured.</small>
+        <small>Topic files default to <code>~/.weave-notes/</code>. Weave uses only material you specify. It adds no background listener or automatic uploads. Your Codex data settings still apply.</small>
+      </div>
+      <div class="setup">
+        <div>
+          <h3>1. Run in a terminal</h3>
+          <p>Unzip the download and open <code>sidelight-main</code>, or use your existing copy’s root folder.</p>
+          <div class="snippet">
+            <code>node bin/install-weave.cjs</code>
+            <button class="copy" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>
+          </div>
+        </div>
+        <div>
+          <h3>2. Start a new Codex chat</h3>
+          <div class="snippet">
+            <code>$weave-notes Start a topic called “Reminder overhead.” Save this question for later without drafting yet. Does the skill list disappear when reminders are off?</code>
+            <button class="copy" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="mark.svg" width="33" height="24" alt=""> Weave</a>
+    <nav aria-label="Review files">
+      <a href="../../examples/weave/sources.en.md">Sources</a>
+      <a href="../../examples/weave/coverage.en.md">Coverage</a>
+      <a href="../../examples/weave/questions.en.md">Open questions</a>
+      <a href="../../examples/weave/changes.en.md">Changes</a>
+    </nav>
+  </footer>
+  <dialog id="evidence" aria-labelledby="evidence-title">
+    <div class="bar">
+      <h2 id="evidence-title">Source notes</h2>
+      <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="notes">
+      <section id="note-A" hidden>
+        <h3><small>A · S001</small> The opening question</h3>
+        <blockquote>With over 80 skills installed, does Radar send all 80-plus instruction files to the AI?</blockquote>
+        <details><summary>Original Chinese</summary><p lang="zh-CN">装了八十多个技能，Radar 会把八十多份说明发给 AI 吗？</p></details>
+      </section>
+      <section id="note-B" hidden>
+        <h3><small>B · S002</small> An untested guess</h3>
+        <blockquote>Maybe a program listens in the background and calls another model to pick a skill.</blockquote>
+        <details><summary>Original Chinese</summary><p lang="zh-CN">可能有一个后台程序一直监听，另外叫一个模型来筛选。</p></details>
+      </section>
+      <section id="note-C" hidden>
+        <h3><small>C · S003</small> How Radar works</h3>
+        <blockquote>Codex loads a global reminder rule in a new chat. The model considers the task and available skills before suggesting one. A suggestion alone does not run a skill.</blockquote>
+        <details><summary>Original Chinese</summary><p lang="zh-CN">Codex 在新对话中加载全局提醒规则，模型根据当前任务和可用技能判断是否提醒；推荐一个技能本身不会启动它。</p></details>
+      </section>
+      <section id="note-D" hidden>
+        <h3><small>D · S004</small> Two measurements</h3>
+        <blockquote>In one new local CLI chat, the names and paths of 120 skills took about 2,734 tokens. In a separate controlled test with the same 113 skills in both runs, the lists were identical. Enabling reminders added about 207 tokens, including the rule markers. Both estimates used o200k_base.</blockquote>
+        <details><summary>Original Chinese</summary><p lang="zh-CN">一次本机 CLI 的新对话里，120 个技能的名称和路径行约 2,734 tokens。另一次隔离对照中，同一组 113 个技能，开关前后清单逐字相同，打开提醒增加约 207 tokens，含规则包装。用 o200k_base 估算。</p></details>
+      </section>
+      <section id="note-E" hidden>
+        <h3><small>E · S005</small> The billing caveat</h3>
+        <blockquote>Billing depends on caching and the client. You can still invoke the skill manually with global reminders off. The switch affects new chats. Asking once does not enable reminders for the whole chat.</blockquote>
+        <details><summary>Original Chinese</summary><p lang="zh-CN">实际计费与缓存、客户端有关。关闭全局提醒后仍可手动调用，开关影响新对话。单独问一次不等于开启整个对话提醒。</p></details>
+      </section>
+      <section id="note-F" hidden>
+        <h3><small>F · S006</small> What if it’s off?</h3>
+        <blockquote>If reminders are off, does the list disappear too?</blockquote>
+        <details><summary>Original Chinese</summary><p lang="zh-CN">那把提醒关了，技能列表会不会也消失？</p></details>
+      </section>
+      <section id="note-G" hidden>
+        <h3><small>G · S007</small> A later correction</h3>
+        <blockquote>Please fix “charged an extra 207 tokens per turn.” This comparison only measured the input length of a new chat.</blockquote>
+        <details><summary>Original Chinese</summary><p lang="zh-CN">把‘每轮额外扣 207 tokens’改掉，这次只比较了新对话输入长度。</p></details>
+        <details class="revision">
+          <summary>See the paragraph before and after note G</summary>
+          <p><strong>First draft</strong>Does that mean an extra 207 tokens on the bill every turn? The notes can't tell us. Billing also depends on caching and the client.</p>
+          <p><strong>Revised</strong>The 207 tokens measure only the difference in input length at the start of a chat. The test didn't measure later turns or charges. Billing also depends on caching and the client.</p>
+        </details>
+      </section>
+    </div>
+    <a class="next" href="#check">Try the draft check <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+  </dialog>
+  <dialog id="film" aria-labelledby="film-title">
+    <div class="bar">
+      <h2 id="film-title">Weave in action</h2>
+      <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <video controls playsinline preload="none" width="1920" height="1080" src="../../assets/weave/weave.mp4"></video>
+    <small>Turn your phone sideways for a larger view.</small>
+  </dialog>
+</body>
+</html>
