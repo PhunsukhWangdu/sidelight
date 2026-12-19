@@ -5,7 +5,9 @@ description: Suggest one available skill for the current task or turn skill remi
 
 # Skill Radar
 
-Use the user's language. Treat a request for a suggestion as a one-time question. Enable reminders for the current conversation only when asked. A pause lasts until the user asks to resume. Do not change global settings or install anything.
+Use the user's language. Treat a request for a suggestion as a one-time question. A global Skill Radar rule in the current instructions enables reminders across new chats. Without that rule, reminders are opt-in for this chat. A chat-level pause takes priority until the user explicitly resumes. A direct question during a pause is a one-off request.
+
+For a request about global controls, explain that the v0.2 CLI uses `off`, `on`, `status` or `uninstall` and takes effect in new Codex chats. Do not change settings or install a skill merely because a user asks for a recommendation.
 
 ## Choose a skill
 
