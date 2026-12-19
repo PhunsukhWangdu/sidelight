@@ -2,79 +2,78 @@
 
 ## Skill Radar
 
-**Find the right skill without remembering its name.** Skill Radar looks at the skills available in a Codex chat and suggests one when the task changes. Routine edits get no reminder.
+**Find the right skill without remembering its name.** Install once for Codex. When the work changes, Radar can suggest one skill already available in the chat and explain why it helps. Routine edits stay quiet.
 
-[Try it](#try-it)　·　[Read the skill](skills/skill-radar/SKILL.md)　·　[Chinese guide](README.zh-CN.md)　·　[Share feedback](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
+[Install](#try-it)　·　[15-second video](https://github.com/PhunsukhWangdu/sidelight/raw/refs/heads/main/assets/skill-radar.mp4)　·　[中文指南](README.zh-CN.md)　·　[Share feedback](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
 
-> **Example** · A chat with a test-driven development skill installed
->
-> **You**　“Double-clicking Pay creates two orders. The bug reproduces every time.”
->
-> **Radar**　“Try `$tdd` to capture the double click in a failing test before changing the handler.”
->
-> **You**　“Rename the test to describe the expected behavior.”
->
-> *No further suggestion. The task continues.*
+![Skill Radar v0.2 demo. One install covers two projects. A reproducible checkout bug gets a testing suggestion. A rename gets none.](assets/skill-radar.gif)
 
-Radar suggests a skill. It never launches one on its own.
+*The two project checks use real Codex inputs. The conversation illustrates a chat with `$tdd` installed.*
 
 ## Try it
 
-**Already use skills?** From the root of a project, install just Skill Radar for Codex with the [skills CLI](https://skills.sh/docs/cli). Review the [instructions](skills/skill-radar/SKILL.md) first.
+Run this once from any directory with Node.js 18+, npm and Git. The [installer](bin/skill-radar.cjs) has no runtime package dependencies.
 
 ```sh
-npx skills add PhunsukhWangdu/sidelight --skill skill-radar -a codex
+npx github:PhunsukhWangdu/sidelight install
 ```
+
+**Start a new Codex chat in any project** that uses the same Codex home. No activation prompt is needed. A suggestion never runs another skill on its own. Project instructions, available skills and model judgment affect when you see one.
+
+To check the fit right away, ask in a new chat.
+
+```text
+$skill-radar Double-clicking Pay reliably creates two orders. Which available skill would help next?
+```
+
+With a testing skill available, Radar might suggest capturing the double click in a failing test. Try a routine rename next. Expect no repeat suggestion.
+
+## Pause, resume or remove
+
+| Command | Effect |
+| --- | --- |
+| `npx github:PhunsukhWangdu/sidelight status` | Check the active rule and skill ownership. |
+| `npx github:PhunsukhWangdu/sidelight off` | Pause global reminders. Keep `$skill-radar` available on request. |
+| `npx github:PhunsukhWangdu/sidelight on` | Resume global reminders. |
+| `npx github:PhunsukhWangdu/sidelight uninstall` | Remove the managed rule, state and unchanged files installed by Radar. |
+
+Changes apply to **new chats**. In an open chat, say “Pause skill reminders” or “Resume skill reminders” to affect only that conversation.
 
 <details>
-<summary>Prefer to install through Codex?</summary>
+<summary>What changes on disk?</summary>
 
-Paste this into a Codex chat with Skill Installer available.
+The CLI uses `$CODEX_HOME` or `~/.codex`. It adds one marked section to the active global `AGENTS.md` or a nonempty `AGENTS.override.md`, installs the [skill](skills/skill-radar/SKILL.md) under `skills/skill-radar/` when needed, and records ownership in `skill-radar.json`. No project files change. Install separately for each device or Codex home.
 
-```text
-$skill-installer Install https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/skill-radar
-```
+Radar uses the context already available to Codex. It adds no background service, chat history search, prompt logs or telemetry. Running npx may contact GitHub and npm. From a local clone, use `node bin/skill-radar.cjs off` or another command above without npx.
 
-The installer uses your personal Codex skills directory by default. Pick one installation method to avoid duplicates.
+If the managed rule was edited, the CLI stops so you can review it. Keep personal instructions outside the markers. If status reports `SHADOWED`, a different global file now takes priority. Uninstall and install again to use the active file.
 </details>
 
-Open a new Codex chat in that project. Pick one of these modes.
+<details>
+<summary>Already have v0.1 or a custom copy?</summary>
 
-**Ask once** · Replace the example with a real task.
+Installing the skill alone through `skills add` or Skill Installer enables manual use. Run the command under [Try it](#try-it) for global reminders. Existing personal copies in the Codex or shared `~/.agents/skills` directory stay in place. Remove a duplicate project copy with its original installer if needed.
 
-```text
-$skill-radar A checkout bug now reproduces reliably. Which available skill would help next, and why? Only recommend one.
-```
+If an earlier global rule already exists, inspect and back up the text between `<!-- skill-radar:start -->` and `<!-- skill-radar:end -->`. Only use `npx github:PhunsukhWangdu/sidelight install --adopt` to **replace** that block. Uninstalling removes the replacement and does not restore the old text.
+</details>
 
-**Get occasional reminders** · Enable for this chat.
+<details>
+<summary>Verify the behavior locally</summary>
 
-```text
-$skill-radar Turn on reminders in this chat. Suggest one skill when the task changes and it would clearly help. Stay quiet on routine edits.
-```
-
-Say “Pause skill reminders” to stop. A new conversation needs its own opt-in. The skill adds no background process, file scan, or separate logging. It only knows the skills visible to the current agent. With no good match, a direct question gets a practical next step.
-
-### New to skills?
-
-Try a controlled example with [Paired Cases](skills/paired-cases/SKILL.md), another skill in this collection. Install it alongside Radar, then open a new chat.
+Run `npm test` in a clone. With a Codex CLI that supports `codex debug prompt-input`, run the full suite from a POSIX shell.
 
 ```sh
-npx skills add PhunsukhWangdu/sidelight --skill paired-cases -a codex
+RADAR_TEST_CODEX=1 node --test test/lifecycle.test.cjs
 ```
 
-```text
-$skill-radar Free shipping starts at $100, but checkout checks for more than $100. Which skill can show the difference with two nearly identical carts?
-```
-
-With both skills visible, expect a suggestion for `$paired-cases`. To actually run it, ask for `$paired-cases` with the same checkout rule. Compare `$100.00` and `$100.01`.
+The integration test checks the actual instructions and skill list in two temporary projects after install, pause, resume and uninstall. It makes no model calls. The test verifies what Codex loads. The exact wording of an answer may vary.
+</details>
 
 ## More from Sidelight
 
 | Skill | When to use it |
 | --- | --- |
-| [Paired Cases](skills/paired-cases/SKILL.md) | Expose a subtle rule change with two inputs that differ by one fact. [Worked example](examples/queue.md#one-job-two-decisions) |
-| [First Run Review](skills/first-run-review/SKILL.md) | Find the first step in a quickstart that depends on the author's setup. |
+| [Paired Cases](skills/paired-cases/SKILL.md) | Compare two inputs that differ by one fact to expose a subtle rule change. [Worked example](examples/queue.md#one-job-two-decisions) |
+| [First Run Review](skills/first-run-review/SKILL.md) | Find the first step in a quickstart that assumes the author's setup. |
 
-**Public preview** · No license has been selected. Behavior depends on the host and available skills. The install CLI has its own [telemetry settings](https://skills.sh/docs/cli#telemetry).
-
-[Report a helpful suggestion, a miss, or an interruption](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose). One anonymized example is enough. Keep private code and full chats out of public issues.
+**Public preview** · No license has been selected. [Report a helpful suggestion, a miss or an interruption](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose) with one anonymized example. Omit private code and full chats.

@@ -2,77 +2,82 @@
 
 ## Skill Radar
 
-**技能装了很多，想用时却记不起名字？** 当任务进入新阶段，Skill Radar 会从当前对话能看到的技能中，挑一个最有帮助的提醒你。普通小改动就不打扰。
+**装了很多技能，轮到要用却想不起名字？** 给 Codex 装一次，换项目也能用。任务进入新阶段时，Radar 会从当前对话里可用的技能中挑一个，用一句话说清楚为什么现在值得用。普通小改动就保持安静。
 
-[English](README.md)　·　[查看技能指令](skills/skill-radar/SKILL.md)　·　[反馈体验](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
+[English](README.md)　·　[下载 15 秒中文演示](https://github.com/PhunsukhWangdu/sidelight/raw/refs/heads/main/assets/skill-radar.zh-CN.mp4)　·　[阅读技能指令](skills/skill-radar/SKILL.md)　·　[反馈体验](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
 
-> **示例** · 假设这个对话里有测试驱动开发技能
+> **你**　“连点两次支付，就会生成两笔订单。每次都能复现。”
 >
-> **你**　“找到了。连续点两次支付，每次都能复现重复下单。”
+> **Radar**　“用 `$tdd` 先写个测试，验证双击只能生成一笔订单，再改支付逻辑。”
 >
-> **Radar**　“这时可以用 `$tdd` 先写一个双击只生成一笔订单的测试，再改支付逻辑。”
+> **你**　“把这个测试的名字改清楚。”
 >
-> **你**　“把测试名改得更清楚一点。”
->
-> *继续改名，不再提示技能。*
+> *继续改名，不再提醒。*
 
-Radar 只推荐。要使用某个技能，仍然可以直接点名。
+视频中两个项目的加载结果来自 Codex 实测。对话是示例，假设当前已安装 `$tdd`。
 
-## 先试一次
+## 安装一次
 
-**已经装过其他技能？** 先读[技能指令](skills/skill-radar/SKILL.md)，再在项目根目录运行下面这条命令，只给当前项目的 Codex 装 Skill Radar。
+需要 Node.js 18 以上版本（含 18）、npm 和 Git。在任意目录执行下面这条命令。[安装器](bin/skill-radar.cjs)没有额外的运行时依赖。
 
 ```sh
-npx skills add PhunsukhWangdu/sidelight --skill skill-radar -a codex
+npx github:PhunsukhWangdu/sidelight install
 ```
+
+**在任意项目里新开一个 Codex 对话**，只要共用同一个 Codex 配置目录，就能加载提醒规则，不用每次开场都点名。项目指令、当前可用的技能和模型判断都会影响提醒时机。推荐本身不会执行其他技能。
+
+想马上试一试，可以直接问下面这句。
+
+```text
+$skill-radar 已经能稳定复现双击支付生成两笔订单的问题。下一步用哪个现有技能最合适？
+```
+
+## 关闭、恢复和卸载
+
+| 命令 | 作用 |
+| --- | --- |
+| `npx github:PhunsukhWangdu/sidelight status` | 查看全局提醒状态、配置位置和技能归属。 |
+| `npx github:PhunsukhWangdu/sidelight off` | 全局关闭自动提醒，仍能手动问 `$skill-radar`。 |
+| `npx github:PhunsukhWangdu/sidelight on` | 恢复全局提醒。 |
+| `npx github:PhunsukhWangdu/sidelight uninstall` | 移除托管的规则、状态和安装器创建且未经修改的技能文件。 |
+
+全局变更对**新对话**生效。只想让当前对话安静下来，直接说“暂停技能提醒”，需要时再说“恢复技能提醒”。
 
 <details>
-<summary>更习惯直接在 Codex 里安装？</summary>
+<summary>安装器改动哪些文件？</summary>
 
-如果有 Skill Installer，也可以在对话里输入下面这句。它默认装到个人技能目录，两种方法选一种即可。
+安装器使用 `$CODEX_HOME`，默认是 `~/.codex`。它在全局 `AGENTS.md` 中追加一段带标记的规则。如果存在非空的 `AGENTS.override.md`，则使用优先级更高的这个文件。需要时，它会把技能安装到 `skills/skill-radar/`，用 `skill-radar.json` 记录自己管理的内容。项目文件保持不变。另一台设备或另一套 Codex 配置需要单独安装。
 
-```text
-$skill-installer 请安装 https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/skill-radar
-```
+Radar 只使用当前 Codex 对话已有的信息，不添加后台进程，不翻其他对话，不记录提示词，也不收集遥测数据。运行 npx 可能会访问 GitHub 和 npm。在已下载的仓库根目录，可以直接运行 `node bin/skill-radar.cjs off` 等命令。
+
+如果标记内的规则被修改，安装器会停下来让你核对。请把个人偏好写在标记之外。状态为 `SHADOWED` 时，说明优先读取的全局文件变了。卸载再安装，就能使用当前生效的文件。
 </details>
 
-在这个项目里新开一个 Codex 对话，选一种模式。
+<details>
+<summary>之前已经安装过 v0.1 或自定义版怎么办？</summary>
 
-**只问一次**　把示例替换成你自己的任务。
+用 `skills add` 或 Skill Installer 只装了技能的用户，可以直接运行上面的安装命令开启全局提醒。已有的个人技能和 `~/.agents/skills` 下的共享技能会保留。若项目内另有重复副本，可以用原安装工具清理。
 
-```text
-$skill-radar 结账时重复下单的问题现在能稳定复现了。下一步最值得用哪个已安装的技能？只推荐一个并说明原因。
-```
+如果全局文件中已存在旧版提醒规则，请先检查并备份 `<!-- skill-radar:start -->` 和 `<!-- skill-radar:end -->` 之间的内容。确定要**替换这段规则**时，再运行 `npx github:PhunsukhWangdu/sidelight install --adopt`。卸载会移除新规则，旧规则不会自动恢复。
+</details>
 
-**本次对话持续提醒**
+<details>
+<summary>如何验证跨项目生效？</summary>
 
-```text
-$skill-radar 开启本对话的技能提醒。只在任务进入新阶段，且有明确帮助时，顺带推荐一个技能。小改动时保持安静。
-```
-
-说“暂停技能提醒”即可关闭。公开版不改全局设置，新对话需要重新开启。它不在后台监听、不扫描磁盘、不另存日志，只根据当前对话可用的技能做判断。主动提问时，如果没有特别匹配的技能，会给出普通的下一步建议。
-
-### 还没有其他技能？
-
-可以再装同仓库的 [Paired Cases](skills/paired-cases/SKILL.md)，随后新开一个对话。
+在仓库根目录运行 `npm test`。如果 Codex CLI 支持 `codex debug prompt-input`，还可以在 macOS 或 Linux 的终端运行完整测试。
 
 ```sh
-npx skills add PhunsukhWangdu/sidelight --skill paired-cases -a codex
+RADAR_TEST_CODEX=1 node --test test/lifecycle.test.cjs
 ```
 
-```text
-$skill-radar 满 100 元包邮，代码却写成超过 100 元包邮。用哪个技能能设计两个只差一分钱的购物车，测出两种规则的区别？
-```
-
-如果两个技能都可见，预期会推荐 `$paired-cases`。想看测试例子，再点名 `$paired-cases`，让它对比 100.00 元和 100.01 元。
+集成测试会在两个临时项目里依次检查安装、关闭、恢复和卸载后，Codex 实际加载了哪些规则和技能。测试不会调用模型，具体提醒措辞会随对话变化。
+</details>
 
 ## Sidelight 的其他技能
 
-| 技能 | 用法 |
+| 技能 | 什么时候用 |
 | --- | --- |
-| [Paired Cases](skills/paired-cases/SKILL.md) | 只改变一个条件，用两个例子测出规则的差别。[完整案例](examples/queue.md) |
-| [First Run Review](skills/first-run-review/SKILL.md) | 从新用户的角度，找出文档里第一处会让人卡住的地方。 |
+| [Paired Cases](skills/paired-cases/SKILL.md) | 用两个只差一个条件的例子，看清规则到底变在哪里。[查看案例](examples/queue.md#one-job-two-decisions) |
+| [First Run Review](skills/first-run-review/SKILL.md) | 找出安装指南里只有作者自己电脑上才能顺利完成的步骤。 |
 
-公开预览版，暂未选择许可证。效果取决于所用工具和对话能看到的技能。安装用的命令行工具有单独的[统计设置](https://skills.sh/docs/cli#telemetry)。
-
-欢迎[留下反馈](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)，说说哪次提醒有用、哪次漏掉了、哪次打扰了你。请只提供脱敏的小例子，不要贴私人代码或完整聊天记录。
+**公开预览** · 暂未选择许可证。欢迎用一个脱敏的小例子[反馈一次有用、多余或错过的提醒](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)。请勿公开私人代码或完整聊天记录。
