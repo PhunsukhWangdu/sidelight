@@ -1,67 +1,80 @@
-![Sidelight · A second look at the things we miss](assets/header.svg)
+![Sidelight · Home of Skill Radar](assets/header.svg)
 
-[中文说明](README.zh-CN.md)　·　[Try it](#try-it)　·　[Worked example](examples/queue.md)　·　[Feedback](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
+## Skill Radar
 
-I had more than a hundred skills installed. When a bug finally became reproducible, I still had to remember which skill could help me turn it into a test.
+**Find the right skill without remembering its name.** Skill Radar looks at the skills available in a Codex chat and suggests one when the task changes. Routine edits get no reminder.
 
-**Skill Radar** started with that moment. It suggests one useful skill when the task changes. Two other skills cover mistakes I want to catch before shipping.
+[Try it](#try-it)　·　[Read the skill](skills/skill-radar/SKILL.md)　·　[Chinese guide](README.zh-CN.md)　·　[Share feedback](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
 
-| When this happens | Ask for | What you get |
-| --- | --- | --- |
-| “I can reproduce it now. What next?” | [Skill Radar](skills/skill-radar/SKILL.md) | One available skill and a reason to use it, or a direct next step if none fits. |
-| “These rules sound identical.” | [Paired Cases](skills/paired-cases/SKILL.md) | Two inputs that differ by one fact and expose the difference. |
-| “It works on my machine.” | [First Run Review](skills/first-run-review/SKILL.md) | The first place a new reader would get stuck, plus a concrete fix. |
+> **Example** · A chat with a test-driven development skill installed
+>
+> **You**　“Double-clicking Pay creates two orders. The bug reproduces every time.”
+>
+> **Radar**　“Try `$tdd` to capture the double click in a failing test before changing the handler.”
+>
+> **You**　“Rename the test to describe the expected behavior.”
+>
+> *No further suggestion. The task continues.*
+
+Radar suggests a skill. It never launches one on its own.
 
 ## Try it
 
-**Start with an example.** A job should be ready when every dependency has finished. Someone rewrites that as “ready if the dependency list is empty”. What test would catch the mistake?
+**Already use skills?** From the root of a project, install just Skill Radar for Codex with the [skills CLI](https://skills.sh/docs/cli). Review the [instructions](skills/skill-radar/SKILL.md) first.
+
+```sh
+npx skills add PhunsukhWangdu/sidelight --skill skill-radar -a codex
+```
 
 <details>
-<summary>See the pair that separates the two rules</summary>
+<summary>Prefer to install through Codex?</summary>
 
-Keep one dependency A in the list. Change only whether A has finished.
+Paste this into a Codex chat with Skill Installer available.
 
-| Input | Intended result | Shortcut |
-| --- | --- | --- |
-| A is unfinished | Waiting | Waiting |
-| A is finished | Ready | Waiting |
+```text
+$skill-installer Install https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/skill-radar
+```
 
-The second row catches the regression. A test with an empty list would pass under both rules. [See the next question about worker capacity](examples/queue.md).
-
+The installer uses your personal Codex skills directory by default. Pick one installation method to avoid duplicates.
 </details>
 
-### Test in Codex
+Open a new Codex chat in that project. Pick one of these modes.
 
-Review the [three skill folders](skills) first. You can ask Codex to install just one with its built-in skill installer.
-
-```text
-$skill-installer Install https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/paired-cases
-```
-
-For all three, use this instead.
+**Ask once** · Replace the example with a real task.
 
 ```text
-$skill-installer Install skills/skill-radar, skills/paired-cases and skills/first-run-review from PhunsukhWangdu/sidelight. Skip any names already installed.
+$skill-radar A checkout bug now reproduces reliably. Which available skill would help next, and why? Only recommend one.
 ```
 
-Start a new chat and try one of these prompts.
+**Get occasional reminders** · Enable for this chat.
 
 ```text
-$paired-cases A queued job is ready when all dependencies are done. Our code checks for an empty list. Show two examples that distinguish the rules.
+$skill-radar Turn on reminders in this chat. Suggest one skill when the task changes and it would clearly help. Stay quiet on routine edits.
+```
+
+Say “Pause skill reminders” to stop. A new conversation needs its own opt-in. The skill adds no background process, file scan, or separate logging. It only knows the skills visible to the current agent. With no good match, a direct question gets a practical next step.
+
+### New to skills?
+
+Try a controlled example with [Paired Cases](skills/paired-cases/SKILL.md), another skill in this collection. Install it alongside Radar, then open a new chat.
+
+```sh
+npx skills add PhunsukhWangdu/sidelight --skill paired-cases -a codex
 ```
 
 ```text
-$skill-radar Suggest a skill when the next step changes in this chat. Keep quiet on routine edits. Do not run another skill just because you suggested it.
+$skill-radar Free shipping starts at $100, but checkout checks for more than $100. Which skill can show the difference with two nearly identical carts?
 ```
 
-```text
-$first-run-review Walk through this README as a new user. Identify the first missing step without executing commands.
-```
+With both skills visible, expect a suggestion for `$paired-cases`. To actually run it, ask for `$paired-cases` with the same checkout rule. Compare `$100.00` and `$100.01`.
 
-Skill Radar uses the skill list visible in the current conversation. It has no background service, telemetry or disk scanner. Ask it to pause reminders at any time. A suggestion is not an execution record. For a one-off recommendation, ask “Which skill would help right now?”
+## More from Sidelight
 
-## Feedback
+| Skill | When to use it |
+| --- | --- |
+| [Paired Cases](skills/paired-cases/SKILL.md) | Expose a subtle rule change with two inputs that differ by one fact. [Worked example](examples/queue.md#one-job-two-decisions) |
+| [First Run Review](skills/first-run-review/SKILL.md) | Find the first step in a quickstart that depends on the author's setup. |
 
-This is a public preview. No license has been selected. The three skills are plain instructions, with no runtime dependencies. Results depend on the host and the skills it can see.
+**Public preview** · No license has been selected. Behavior depends on the host and available skills. The install CLI has its own [telemetry settings](https://skills.sh/docs/cli#telemetry).
 
-[Share a missed reminder, a rule that fooled the examples, or a confusing setup step](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose). A short, anonymized example is enough. Please keep private code and conversation logs out of public issues.
+[Report a helpful suggestion, a miss, or an interruption](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose). One anonymized example is enough. Keep private code and full chats out of public issues.

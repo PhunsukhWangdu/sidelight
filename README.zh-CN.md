@@ -1,69 +1,78 @@
 ![Sidelight · 侧光](assets/header.svg)
 
-[English](README.md)　·　[看完整案例](examples/queue.md)　·　[提交反馈](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
+## Skill Radar
 
-我装了上百个技能，真正碰到问题时，却经常一个名字都想不起来。
+**技能装了很多，想用时却记不起名字？** 当任务进入新阶段，Skill Radar 会从当前对话能看到的技能中，挑一个最有帮助的提醒你。普通小改动就不打扰。
 
-所以我做了 **Skill Radar**。刚开始排查故障时，你需要找到复现方法。等你说“我知道怎么复现了”，接下来更有用的可能是补一个回归测试。它只在这样的转折点提醒一句。
+[English](README.md)　·　[查看技能指令](skills/skill-radar/SKILL.md)　·　[反馈体验](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
 
-Sidelight 在英文里有“侧光”的意思。光线换个角度，原本容易漏掉的东西就看得见了。
+> **示例** · 假设这个对话里有测试驱动开发技能
+>
+> **你**　“找到了。连续点两次支付，每次都能复现重复下单。”
+>
+> **Radar**　“这时可以用 `$tdd` 先写一个双击只生成一笔订单的测试，再改支付逻辑。”
+>
+> **你**　“把测试名改得更清楚一点。”
+>
+> *继续改名，不再提示技能。*
 
-| 什么时候用 | 选哪个 | 会得到什么 |
-| --- | --- | --- |
-| 技能装了很多，想不起现在用哪个 | [Skill Radar](skills/skill-radar/SKILL.md) | 根据当前任务推荐一个可用技能，告诉你为什么值得用。 |
-| 两种写法看着都对，担心改错业务规则 | [Paired Cases](skills/paired-cases/SKILL.md) | 只改变一个条件，用两个例子测出差别。 |
-| 自己跑得通，别人照文档做却卡住 | [First Run Review](skills/first-run-review/SKILL.md) | 找出第一处阻碍，给出能直接替换的文字和验证方法。 |
+Radar 只推荐。要使用某个技能，仍然可以直接点名。
 
-## 先试一道题
+## 先试一次
 
-任务只要所有依赖都已完成，就可以进入就绪状态。现在把判断改成“依赖列表为空”。测一个没依赖的任务，两种写法都会通过。
+**已经装过其他技能？** 先读[技能指令](skills/skill-radar/SKILL.md)，再在项目根目录运行下面这条命令，只给当前项目的 Codex 装 Skill Radar。
+
+```sh
+npx skills add PhunsukhWangdu/sidelight --skill skill-radar -a codex
+```
 
 <details>
-<summary>怎样只改一个条件，就让问题露出来？</summary>
+<summary>更习惯直接在 Codex 里安装？</summary>
 
-保留一个依赖 A，只改变 A 是否完成。
+如果有 Skill Installer，也可以在对话里输入下面这句。它默认装到个人技能目录，两种方法选一种即可。
 
-| 输入 | 按原规则 | 按新写法 |
-| --- | --- | --- |
-| A 还没完成 | 等待 | 等待 |
-| A 已经完成 | 就绪 | 等待 |
-
-第二行能抓住问题。任务依然有依赖，只是它已经完成了。[再试试没有空闲工位的情况](examples/queue.md)。
-
+```text
+$skill-installer 请安装 https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/skill-radar
+```
 </details>
 
-## 在 Codex 中体验
+在这个项目里新开一个 Codex 对话，选一种模式。
 
-先查看[技能源码](skills)。想只试一个，在 Codex 中输入下面这句话。
-
-```text
-$skill-installer 请安装 https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/paired-cases
-```
-
-想一次体验三个，可以改用这一句。
+**只问一次**　把示例替换成你自己的任务。
 
 ```text
-$skill-installer 请从 PhunsukhWangdu/sidelight 安装 skills/skill-radar、skills/paired-cases 和 skills/first-run-review。已有同名技能就跳过。
+$skill-radar 结账时重复下单的问题现在能稳定复现了。下一步最值得用哪个已安装的技能？只推荐一个并说明原因。
 ```
 
-装好后新开一个对话，选一句试试。
+**本次对话持续提醒**
 
 ```text
-$paired-cases 满 100 元包邮，代码写成超过 100 元包邮。给我两个只差一分钱的例子。
+$skill-radar 开启本对话的技能提醒。只在任务进入新阶段，且有明确帮助时，顺带推荐一个技能。小改动时保持安静。
+```
+
+说“暂停技能提醒”即可关闭。公开版不改全局设置，新对话需要重新开启。它不在后台监听、不扫描磁盘、不另存日志，只根据当前对话可用的技能做判断。主动提问时，如果没有特别匹配的技能，会给出普通的下一步建议。
+
+### 还没有其他技能？
+
+可以再装同仓库的 [Paired Cases](skills/paired-cases/SKILL.md)，随后新开一个对话。
+
+```sh
+npx skills add PhunsukhWangdu/sidelight --skill paired-cases -a codex
 ```
 
 ```text
-$skill-radar 开启本对话技能提醒。任务进入新阶段时，如果有特别合适的技能就提醒一句，不要替我运行它。
+$skill-radar 满 100 元包邮，代码却写成超过 100 元包邮。用哪个技能能设计两个只差一分钱的购物车，测出两种规则的区别？
 ```
 
-```text
-$first-run-review 假设第一次拿到这个项目，只读检查 README。指出我会在哪一步卡住，并写出修订后的那一段。
-```
+如果两个技能都可见，预期会推荐 `$paired-cases`。想看测试例子，再点名 `$paired-cases`，让它对比 100.00 元和 100.01 元。
 
-只想问一次，可以直接问“我现在适合用哪个技能？”说“暂停技能提醒”就结束本对话的提醒。公开版只看当前对话可见的技能，没有后台监听、文件扫描或独立日志，也不会自动修改你的全局偏好。**推荐过一个技能，不代表已经运行过它。**
+## Sidelight 的其他技能
 
-## 帮我改进
+| 技能 | 用法 |
+| --- | --- |
+| [Paired Cases](skills/paired-cases/SKILL.md) | 只改变一个条件，用两个例子测出规则的差别。[完整案例](examples/queue.md) |
+| [First Run Review](skills/first-run-review/SKILL.md) | 从新用户的角度，找出文档里第一处会让人卡住的地方。 |
 
-这是公开预览版，暂未选择许可证。三个技能都由文字指令组成，实际效果取决于工具和可见的技能清单。
+公开预览版，暂未选择许可证。效果取决于所用工具和对话能看到的技能。安装用的命令行工具有单独的[统计设置](https://skills.sh/docs/cli#telemetry)。
 
-如果它在不该提醒的时候打断了你，或者你找到了一个能难住它的案例，欢迎[留下反馈](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)。给一个脱敏的小例子就好，别贴私人代码或完整对话。
+欢迎[留下反馈](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)，说说哪次提醒有用、哪次漏掉了、哪次打扰了你。请只提供脱敏的小例子，不要贴私人代码或完整聊天记录。
