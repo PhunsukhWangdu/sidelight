@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Primer · 再点一下，会怎样？</title>
+<link rel="stylesheet" href="primer.css">
+<script defer src="demo.js"></script>
+<header class="mast wrap">
+  <div class="wordmark"><svg class="mark" viewBox="0 0 54 48" aria-hidden="true">
+<path fill="currentColor" d="M2 10 25 15 25 45 2 38ZM28 15 52 10 52 38 28 45Z"/>
+<path fill="#94e5c4" d="M8 4 23 11 23 39 8 32ZM31 11 46 4 46 32 31 39Z"/>
+<path fill="currentColor" d="M12 0 25 9 25 39 12 29Z"/></svg>Primer</div><a class="byline" href="https://phunsukhwangdu.github.io/sidelight/">Sidelight</a>
+  <nav><a href="#read">读原文</a><a href="#film">看短片</a><a href="#try">安装</a><a class="lang" href="index.html" lang="en">EN</a></nav>
+</header>
+<main>
+<section class="wrap hero">
+  <div class="pitch">
+    <p class="label">为普通读者写作的 Codex 技能</p>
+    <h1>再点一下，<br>会<em>怎样？</em></h1>
+    <p class="lead">收件箱卡住了。要是第一下已经成功，再点哪个按钮，会把未读的小蓝点点回来？</p>
+    <p class="promise">Primer 把难懂的概念写成一篇文章。读完一遍，换一道题，你能自己判断吗？</p>
+    <a href="#read" class="jump">读完整篇文章 <span>↓</span></a>
+  </div>
+  <section class="sheet" aria-label="互动示例">
+    <div class="folio"><span class="issue"></span><span>合成示例</span><button id="reset"><svg width="19" height="19" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v6h6M3.3 9a8 8 0 1 1 1 7"/></svg>重来</button></div>
+    <h2 id="task"></h2>
+    <p id="assume"></p>
+    <div id="steps"></div>
+    <div class="verdict" aria-live="polite" aria-atomic="true"><p id="hint"></p><button id="next" hidden></button></div>
+    <noscript>按钮需启用 JavaScript。下方文章可以直接阅读。</noscript>
+  </section>
+</section>
+<section class="paper" id="read"><div class="wrap spread">
+  <aside><div class="label">改写之前</div>
+    <blockquote>设操作为 f，幂等性要求对定义域内任意状态 x 均满足 f(f(x)) = f(x)。</blockquote>
+    <small>合成原稿节选</small>
+    <div class="side-note">第二个 f 做了什么？<br>盯住那个小蓝点。</div>
+  </aside>
+  <article><p class="label">改写成稿  /  01</p><h2>为什么“设为已读”可以点两次，“切换已读”却不行？</h2>
+  <p>你在手机上点了一下，想把一封未读邮件标成已读。屏幕卡住了，小蓝点还在。手指已经悬在按钮上方。要是刚才那一下其实成功了，再点一次，会把小蓝点点回来吗？</p>
+<p>先猜猜看。假想有两个按钮，一个叫“设为已读”，一个叫“切换已读”。哪个会让你白忙一场？</p>
+<h3>让同一封邮件从头来两遍</h3>
+<p>每次都从未读开始。假设两下都生效，发出的指令完全一样，中间没人改这封邮件。我们先只盯着那个代表未读的小蓝点。</p>
+<p>按“设为已读”，蓝点消失了。再按一次，要求还是“让这封邮件处于已读状态”。它已经是了，蓝点就不会回来。</p>
+<p>把邮件放回未读，再试“切换已读”。第一下，蓝点也消失了。可这回按钮的意思是“把现在的状态反过来”。第二下碰到的已经是一封已读邮件，于是蓝点又回来了。</p>
+<table><thead><tr><th>按哪个按钮</th><th>起初</th><th>第一下后</th><th>第二下后</th></tr></thead><tbody><tr><td>设为已读</td><td>未读</td><td>已读</td><td>已读</td></tr><tr><td>切换已读</td><td>未读</td><td>已读</td><td>未读</td></tr></tbody></table>
+<p>把表格左边遮住，只看每一行的最后两格。<strong>重复同一个操作，你关心的效果和做一次相同</strong>，这种性质叫“幂等”。说一个操作幂等，换个允许的起点也得成立。就算邮件一开始已读，“设为已读”做一次、两次，往后再做多少次，它都保持已读。</p>
+<h3>小蓝点看不见的事</h3>
+<p>手机第一次可能提示“已标记”，第二次提示“已经是已读了”。两次都执行了，提示也不同，已读标记照样没变。至于刚才卡住时有没有执行成功，光凭“幂等”两个字可看不出来。</p>
+<p>现在换成团队共用的邮箱。假如每点一次“设为已读”，同事都会收到一条“有人处理了”的通知呢？你这边的蓝点只消失了一次，同事的手机却响了两声。把通知条数也算进去，做两次的效果就变了。</p>
+<h3>换你试试</h3>
+<p>手机音量从 20 开始，最高是 100。先试“设为 30”，连按两次。把音量调回 20，再试“增加 5”，也连按两次。只看音量，哪一个操作幂等？</p>
+<p>再想一步。假如音量已经是 100，再按“增加 5”也不会超过 100。光看这一次，够下结论吗？</p>
+<p>在往下看之前，试着给每个按钮写下两个数。</p>
+  <details><summary>对一对答案</summary><h3>你写的是哪两组数？</h3>
+<p>“设为 30”是 <strong>30、30</strong>。从任何音量出发，它每次都把音量调到 30，所以幂等。</p>
+<p>“增加 5”是 <strong>25、30</strong>。有意思的是，两组最后都停在 30。可要比的是同一个按钮按一次和按两次。25 和 30 不同，这一个例子就够推翻“增加 5 总是幂等”。从 100 开始得到的两个 100，只说明碰到了上限。</p>
+<p>再回到卡住的屏幕前。先想清楚，这一下到底让手机做什么？假如上一次已经成功，再照做一遍，除了眼前的小蓝点，还有谁会察觉？</p></details>
+  <p class="source">文中界面为简化模型。仅核对 HTTP 定义时参见 <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2">RFC 9110 §9.2.2</a>.</p>
+  </article>
+</div></section>
+<section id="film" class="screen"><div class="wrap reel">
+  <div><p class="label">短片  /  24 秒</p><h2>从一行公式，<br>到手指一点。</h2>
+    <p>看到音量按钮时，停一下。给每个按钮写下两个数。</p>
+    <a href="media/primer.zh-CN.mp4">单独播放 ↗</a></div>
+  <video controls playsinline preload="none" poster="media/poster.zh-CN.jpg" width="1920" height="1080" aria-label="Primer 演示">
+    <source src="media/primer.zh-CN.mp4" type="video/mp4">
+    <track kind="captions" src="media/primer.zh-CN.vtt" srclang="zh-CN" label="简体中文">
+  </video>
+</div></section>
+<section id="try" class="wrap install"><p class="label">Sidelight &nbsp; / &nbsp; $write-primer</p>
+  <h2>换成你自己的难题。</h2>
+  <p>在 Sidelight 仓库根目录使用 Node.js 18+，把路径换成已有项目的绝对路径。只安装到该项目。然后在项目中新开 Codex 对话。</p>
+  <pre>node examples/primer/tools/install.cjs /absolute/path/to/project</pre>
+  <pre>$write-primer 为什么平均每班坐了 20 人，乘客报出来的平均数却是 25？</pre>
+  <p><a href="https://github.com/PhunsukhWangdu/sidelight/tree/main/examples/primer">GitHub 项目页 ↗</a>　·　<a href="https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip">下载 Sidelight ↓</a></p>
+  <p class="status">公开预览 · 合成素材 · 尚未真人试读 · 暂未选择许可证</p>
+</section>
+</main>
+</html>

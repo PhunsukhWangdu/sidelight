@@ -1,6 +1,6 @@
 ![Sidelight · 侧光](assets/header.svg)
 
-[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Sketch](#sketch)　·　[体验七段笔记写成的文章](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)　·　[本地安装 Weave](docs/weave/README.zh-CN.md#安装)
+[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Sketch](#sketch)　·　[Primer](#primer)　·　[体验七段笔记写成的文章](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)　·　[本地安装 Weave](docs/weave/README.zh-CN.md#安装)
 
 ## Skill Radar
 
@@ -94,6 +94,14 @@ $weave-notes 新建主题「提醒的开销」，收下这条问题，先别写�
 **这一大段，到底要我决定什么？** 用 `$answer-map` 看一句结论和一张编号图。把③的“超过 1%”改成“达到 1%”，看看为什么“扩大试用”变成了“暂停”。
 
 [改一下③](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/rollout)　·　[看 Radar 案例](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/radar)　·　[安装与用法](examples/sketch/README.zh-CN.md)　·　[21 秒中文视频](https://github.com/PhunsukhWangdu/sidelight/raw/refs/heads/main/examples/sketch/media/sketch.zh-CN.mp4)
+
+## Primer
+
+**收件箱卡住了。再点一下，未读的小蓝点会回来吗？** 用 `$write-primer` 把专业草稿写成给外行读的文章。读完一遍，换成调音量，你能自己判断第二下会发生什么吗？
+
+[试试两个按钮](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)　·　[读成稿](examples/primer/articles/read.zh-CN.md)　·　[改写前后](examples/primer/articles/notes.zh-CN.md)　·　[安装 Primer](examples/primer/README.zh-CN.md#安装)
+
+[![从合成定义到两次点击，再换一道音量题。](docs/primer/media/primer.zh-CN.gif)](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)
 
 ## Sidelight 的其他技能
 

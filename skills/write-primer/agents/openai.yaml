@@ -1,0 +1,4 @@
+interface:
+  display_name: "Primer"
+  short_description: "Write an explanation readers can apply to a new case"
+  default_prompt: "Use $write-primer to explain a difficult idea to a newcomer and give them a fresh case to try."

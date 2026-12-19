@@ -1,6 +1,6 @@
-![Sidelight · Skill Radar, Weave and Sketch](assets/header.svg)
+![Sidelight · Skill Radar, Weave, Sketch and Primer](assets/header.svg)
 
-[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Sketch](#sketch)　·　[Explore the seven-note example](https://phunsukhwangdu.github.io/sidelight/weave/)　·　[Install Weave locally](docs/weave/README.md#install)
+[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Sketch](#sketch)　·　[Primer](#primer)　·　[Explore the seven-note example](https://phunsukhwangdu.github.io/sidelight/weave/)　·　[Install Weave locally](docs/weave/README.md#install)
 
 ## Skill Radar
 
@@ -94,6 +94,14 @@ Weave keeps topic files under `~/.weave-notes/` by default. The installer leaves
 [Try the correction](https://phunsukhwangdu.github.io/sidelight/sketch/)　·　[Install Sketch](examples/sketch/README.md#install)　·　[Does turning off Radar save context?](examples/sketch/README.md#change-one-step)　·　[中文](examples/sketch/README.zh-CN.md)
 
 [![Sketch changes a rollout decision from expand to pause after a correction to step 3. Simulated interaction.](examples/sketch/media/sketch.gif)](https://phunsukhwangdu.github.io/sidelight/sketch/)
+
+## Primer
+
+**Your inbox freezes. Could a second tap bring the blue dot back?** Use `$write-primer` to turn a technical draft into an article for newcomers. Read it once. Can you predict what happens with two volume buttons?
+
+[Try both buttons](https://phunsukhwangdu.github.io/sidelight/primer/)　·　[Read the rewrite](examples/primer/articles/read.md)　·　[Compare the synthetic draft](examples/primer/articles/before.md)　·　[Install Primer](examples/primer/README.md#install)　·　[中文](examples/primer/README.zh-CN.md)
+
+[![A synthetic definition becomes two taps on an unread message, then a new question about volume.](docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/)
 
 ## More from Sidelight
 
