@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self'; img-src 'self' data:">
+<title>12 点整下单，今天能取餐吗？</title><style>:root{--accent:#006e63}
+* { box-sizing:border-box }
+:root { color-scheme:light; --ink:#172f2b; --paper:#fffef9; --rule:#d4dfda; --muted:#536761; --serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif; --sans:"Avenir Next","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif }
+body { margin:0; background:var(--paper); color:var(--ink); font:normal 18px/1.83 var(--serif); overflow-wrap:anywhere; line-break:strict; text-autospace:normal }
+main { width:min(100% - 36px,37em); margin:0 auto; padding:clamp(32px,7vw,98px) 0 12vh }
+article { min-width:0 }
+:lang(en) p { hyphens:auto }
+p { margin:0 0 1.26em; text-wrap:pretty; orphans:3; widows:3 }
+h1,h2,h3,h4,h5,h6 { line-height:1.35; text-wrap:balance; break-after:avoid; scroll-margin:1em }
+h1 { margin:0 0 .6em; font-size:clamp(1.78em,4vw,2.7em); letter-spacing:-.025em; font-weight:600 }
+h2 { margin:1.8em 0 .75em; font-size:1.4em }
+h3,h4,h5,h6 { margin:1.5em 0 .6em; font-size:1.12em }
+a { color:var(--accent); text-underline-offset:.2em; overflow-wrap:anywhere }
+a:focus-visible,button:focus-visible,.scroll:focus-visible { outline:2px solid currentColor; outline-offset:4px }
+li { margin-bottom:.4em }
+ul,ol { padding-inline-start:1.6em }
+::marker { color:var(--accent); font-weight:600 }
+blockquote { margin:1.5em 0; padding:0 0 0 1.1em; border-left:3px solid var(--accent); color:#37534d }
+figure { margin:1.75em auto; max-width:27em; break-inside:avoid; page-break-inside:avoid }
+img { display:block; max-width:100%; height:auto; margin:auto; break-after:avoid }
+figure img { width:100% }
+figcaption,.footnotes,nav { font:normal .86em/1.65 var(--sans); color:var(--muted) }
+figcaption { margin-top:.8em; break-before:avoid }
+figcaption b { font-weight:600; color:var(--accent); margin-right:.6em }
+nav { padding:1em 0; margin:1.8em 0 2.5em; border-block:1px solid var(--rule) }
+nav a { display:block; margin-top:.35em }
+hr { border:0; border-top:1px solid var(--rule); margin-block:2em }
+code { font:.89em/1.65 ui-monospace,Menlo,Consolas,monospace; background:#edf3f0; padding:.1em .22em }
+pre { padding:1em; background:#16312d; color:#fbf7e9; border-radius:4px; tab-size:4; line-height:1.55 }
+pre code { font-size:.84em; color:inherit; background:none; padding:0 }
+pre,.scroll { overflow-x:auto; max-width:100%; margin:1.4em 0; overscroll-behavior-x:contain }
+table { border-collapse:collapse; width:100%; font:normal .9em/1.55 var(--sans); font-variant-numeric:tabular-nums; text-align:left; overflow-wrap:normal }
+td,th { padding:.6em 1em; min-width:7em; border-bottom:1px solid var(--rule) }
+th { background:#edf3f0 }
+.essay h1 { border-top:4px solid var(--accent); padding-top:.62em }
+.essay .lead { font-size:1.1em; color:#38554e }
+.tutorial { font:17px/1.75 var(--sans); background:white }
+.tutorial main { max-width:45em; width:min(100% - 36px,45em) }
+.tutorial h2 { display:flex; gap:.6em; align-items:baseline; border-top:1px solid var(--rule); padding-top:.8em }
+.tutorial article { counter-reset:step }
+.tutorial h2::before { counter-increment:step; content:counter(step,decimal-leading-zero); color:var(--accent); font:600 .69em/1 ui-monospace,monospace }
+.story { background:#faf5ed; line-height:2 }
+.story main { max-width:32em }
+.story h1 { margin:1em 0 1.45em; text-align:center; font-weight:500 }
+.story h2 { text-align:center; margin-block:2.5em 1.2em }
+.story figure { max-width:none; margin-block:2em }
+.story blockquote { padding:0 1em; border:none; font-style:italic; color:var(--accent); margin-block:2em }
+@media(max-width:480px) { body { font-size:17px } .tutorial { font-size:16px } }
+@page { size:A4; margin:20mm }
+@media print {
+  body,.story,.tutorial { background:white; font-size:11pt; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  main,.story main,.tutorial main { padding:0; margin:auto; width:100%; max-width:44em }
+  h1 { font-size:22pt }
+  [data-block]:has(> :is(h1,h2,h3,h4,h5,h6)) { break-after:avoid }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere }
+  pre,.scroll { overflow:visible }
+  td,th { min-width:0; overflow-wrap:anywhere; padding:4pt }
+  img,figure img { width:auto; max-height:66vh; object-fit:contain }
+  h1,h2,h3,h4,h5,h6,tr,blockquote,pre { break-inside:avoid }
+  nav { break-inside:avoid }
+}
+</style>
+<style>/* Local article styles */
+</style></head>
+<body class="essay"><main><article><div id="p-df5fcb23c3ab" data-block="p-df5fcb23c3ab"><h1 id="12-点整下单今天能取餐吗">12 点整下单，今天能取餐吗？</h1>
+</div>
+<div id="p-a9c804f9d10d" data-block="p-a9c804f9d10d"><p class="lead">假设食堂和手机程序看的是同一块钟，都只记到分钟。</p>
+</div>
+<div id="p-b7a9b2c283e1" data-block="p-b7a9b2c283e1"><p>食堂写着“12:00 及以前”，12:00 还算今天取餐。过了 12:00 就得等到明天。</p>
+</div>
+<div id="p-050d4dd30519" data-block="p-050d4dd30519"><p>程序写的是“早于 12:00”。它把 12:00 这一分钟也算到了明天。</p>
+</div>
+<figure id="fig-noon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NzIiIGhlaWdodD0iNTAyIiB2aWV3Qm94PSIwIDAgMzM2IDI1MSIgeG1sOmxhbmc9InpoLUNOIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IjExOjU5IOWSjCAxMjowMSDkuKTovrnliKTmlq3kuIDoh7TvvIwxMjowMCDpo5/loILlhYHorrjlvZPlpKnlj5bvvIznqIvluo/ljbTnrpfmmI7lpKnjgIIiPgo8dGl0bGU+MTE6NTkg5ZKMIDEyOjAxIOS4pOi+ueWIpOaWreS4gOiHtO+8jDEyOjAwIOmjn+WgguWFgeiuuOW9k+WkqeWPlu+8jOeoi+W6j+WNtOeul+aYjuWkqeOAgjwvdGl0bGU+PGRlc2M+5Y+q55yL5Lit6Ze06L+Z5LiA6KGM77yM5beu5Yir5bCx5ZyoIDEyOjAw44CCPC9kZXNjPgo8cmVjdCB3aWR0aD0iMzM2IiBoZWlnaHQ9IjI1MSIgcng9IjEwIiBmaWxsPSIjZmZmZGY3Ii8+CjxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgUGluZ0ZhbmcgU0MsIE1pY3Jvc29mdCBZYUhlaSwgTm90byBTYW5zIENKSyBTQywgc2Fucy1zZXJpZiI+CjxyZWN0IHg9IjgiIHk9IjEyIiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjM5IiByeD0iNiIgZmlsbD0iIzAwNmU2MyIgc3Ryb2tlPSJub25lIi8+Cjx0ZXh0IHg9IjczIiB5PSIzNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmRmNyI+6aOf5aCC6KeE5YiZPC90ZXh0Pgo8cmVjdCB4PSIxOTgiIHk9IjEyIiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjM5IiByeD0iNiIgZmlsbD0iI2EzNDExZSIgc3Ryb2tlPSJub25lIi8+Cjx0ZXh0IHg9IjI2MyIgeT0iMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZkZjciPueoi+W6j+WGmeazlTwvdGV4dD4KPHRleHQgeD0iMTY4IiB5PSI5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzRmNjI1ZSI+MTE6NTk8L3RleHQ+CjxyZWN0IHg9IjIxIiB5PSI2NiIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIzOSIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NhZDRjYyIvPgo8dGV4dCB4PSI3MyIgeT0iOTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNzJlMmMiPuS7iuWkqTwvdGV4dD4KPHJlY3QgeD0iMjExIiB5PSI2NiIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIzOSIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NhZDRjYyIvPgo8dGV4dCB4PSIyNjMiIHk9IjkxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTcyZTJjIj7ku4rlpKk8L3RleHQ+Cjx0ZXh0IHg9IjE2OCIgeT0iMTU3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNGY2MjVlIj4xMjowMDwvdGV4dD4KPHJlY3QgeD0iMjEiIHk9IjEzMyIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIzOSIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NhZDRjYyIvPgo8dGV4dCB4PSI3MyIgeT0iMTU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTcyZTJjIj7ku4rlpKk8L3RleHQ+CjxyZWN0IHg9IjIxMSIgeT0iMTMzIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjM5IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2FkNGNjIi8+Cjx0ZXh0IHg9IjI2MyIgeT0iMTU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTcyZTJjIj7mmI7lpKk8L3RleHQ+Cjx0ZXh0IHg9IjE2OCIgeT0iMjI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNGY2MjVlIj4xMjowMTwvdGV4dD4KPHJlY3QgeD0iMjEiIHk9IjIwMCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIzOSIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NhZDRjYyIvPgo8dGV4dCB4PSI3MyIgeT0iMjI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTcyZTJjIj7mmI7lpKk8L3RleHQ+CjxyZWN0IHg9IjIxMSIgeT0iMjAwIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjM5IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2FkNGNjIi8+Cjx0ZXh0IHg9IjI2MyIgeT0iMjI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTcyZTJjIj7mmI7lpKk8L3RleHQ+CjwvZz48L3N2Zz4K" alt="11:59 和 12:01 两边判断一致，12:00 食堂允许当天取，程序却算明天。"><figcaption><b>图 1</b> 只看中间这一行，差别就在 12:00。</figcaption></figure>
+<div id="p-f37f99d48dd1" data-block="p-f37f99d48dd1"><p>试试把同一份订单放到 11:59，两种说法都允许当天取。再把时间往后挪两分钟，12:01 这单都得明天取。只有正好 12:00 时，两个答案不同。</p>
+</div>
+<div id="p-47896f237957" data-block="p-47896f237957"><h2 id="换个场景">换个场景</h2>
+</div>
+<div id="p-fb5a2c31f877" data-block="p-fb5a2c31f877"><p>图书馆的告示写着“周三及以前归还”。如果程序只接受“早于周三”，哪天归还会被误判？</p>
+</div>
+<div id="p-9cb9c789b500" data-block="p-9cb9c789b500"><p>周三。把规则里的“及以前”换成“早于”，正好少了一天。</p>
+</div>
+</article></main></body></html>

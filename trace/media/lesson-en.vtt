@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:02.348
+Could more memory mean more page faults?
+
+00:00:02.708 --> 00:00:04.526
+Each slot holds one page of data.
+
+00:00:04.526 --> 00:00:06.842
+Both rows read the same numbered pages.
+
+00:00:07.208 --> 00:00:08.498
+Both rows start empty.
+
+00:00:08.498 --> 00:00:10.229
+Each time a page needs loading,
+
+00:00:10.229 --> 00:00:11.607
+count one page fault.
+
+00:00:12.000 --> 00:00:13.110
+When a row fills up,
+
+00:00:13.110 --> 00:00:15.226
+the first page in is the first one out.
+
+00:00:15.226 --> 00:00:16.258
+Look on the left.
+
+00:00:16.625 --> 00:00:17.861
+Here comes page four.
+
+00:00:17.861 --> 00:00:19.465
+The top row loses page one.
+
+00:00:19.465 --> 00:00:20.969
+The bottom row has room.
+
+00:00:21.333 --> 00:00:22.584
+Read one and two again.
+
+00:00:22.584 --> 00:00:24.977
+Only the bottom row still has both pages.
+
+00:00:25.375 --> 00:00:27.245
+Using an old page doesn't move it.
+
+00:00:27.245 --> 00:00:28.999
+Page one is still first to go.
+
+00:00:29.375 --> 00:00:31.645
+To load five, the top row drops four.
+
+00:00:31.645 --> 00:00:33.229
+The bottom row drops one.
+
+00:00:33.625 --> 00:00:35.205
+Now we need one and two again.
+
+00:00:35.205 --> 00:00:37.226
+The bigger row has to reload both.
+
+00:00:37.625 --> 00:00:39.596
+Read three. Now find page five.
+
+00:00:39.596 --> 00:00:41.361
+In which row will it leave next?
+
+00:00:41.750 --> 00:00:43.953
+Here comes four. The top row loses two.
+
+00:00:43.953 --> 00:00:45.595
+The bottom row loses five.
+
+00:00:45.958 --> 00:00:48.050
+Nine faults each. One last request.
+
+00:00:48.050 --> 00:00:49.776
+Who has to reload page five?
+
+00:00:51.750 --> 00:00:52.974
+Only the bigger row.
+
+00:00:52.974 --> 00:00:54.834
+Ten faults below, nine above.
+
+00:00:55.208 --> 00:00:56.452
+This can really happen.
+
+00:00:56.452 --> 00:00:57.927
+We counted page faults here.
+
+00:00:57.927 --> 00:00:59.628
+Speed is a separate question.
+
+00:01:00.000 --> 00:01:02.077
+Same pages. Now remove the one
+
+00:01:02.077 --> 00:01:03.494
+that went unused the longest.
+
+00:01:03.875 --> 00:01:06.060
+Using one and two moves them to the right.
+
+00:01:06.060 --> 00:01:07.820
+Now the bigger row loses three
+
+00:01:07.820 --> 00:01:08.736
+instead of one.
+
+00:01:09.125 --> 00:01:09.785
+Play it through.
+
+00:01:09.785 --> 00:01:11.981
+Now the bigger row wins by two faults.
+
+00:01:12.375 --> 00:01:13.992
+Try the experiment in Trace.
+
+00:01:13.992 --> 00:01:16.526
+Change one request and predict the result.

@@ -59,7 +59,7 @@ function act(row) {
   const button = rows.children[row + 1].querySelector('button')
   if (step === 2) button.setAttribute('aria-disabled', 'true')
   if (counts.every(n => n === 2)) {
-    feedback(pick('Mark as read keeps the flag read. Toggle flips it back. Only the first is idempotent for this flag.', '设为已读，两次都是已读。切换会翻回未读。只看标记，前者幂等。'), pick('Try volume →', '换道题 →'))
+    feedback(pick('Mark as read leaves it read every time. We call that idempotent for this flag. Toggle brings the blue dot back.', '设为已读，点多少次都保持已读。这种效果叫幂等。切换则会把小蓝点点回来。'), pick('Try volume →', '换道题 →'))
   } else {
     const state = cell(row, step).textContent
     feedback(names[0][row] + ' · ' + cols[step] + ' → ' + state +
@@ -72,9 +72,9 @@ function start(isVolume) {
   upper = false
   volume = isVolume
   $('.issue').textContent = volume ? '02 / 02' : '01 / 02'
-  $('#task').textContent = volume ? pick('Which stays the same?', '哪个第二下不变？') : pick('Tap each button twice.', '两个按钮，各点两下。')
+  $('#task').textContent = volume ? pick('Which keeps the first result?', '哪个第二下不变？') : pick('Tap each button twice.', '两个按钮，各点两下。')
   $('#assume').textContent = volume
-    ? pick('Start each at 20. Pick the idempotent volume control.', '音量都从 20 开始。选出幂等的那个按钮。')
+    ? pick('Start at 20 each time. Pick the button that gives the same volume on both taps.', '都从音量 20 开始。选一个连按两次后音量和第一次相同的按钮。')
     : pick('Same unread message. Both taps work. No other changes.', '同一封未读邮件。两次都生效，中间没人动它。')
   rows.innerHTML = '<div class="headers"><span></span>' + cols.map(label => '<span>' + label + '</span>').join('') + '</div>'
   names[Number(volume)].forEach((name, row) => {

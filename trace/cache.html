@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Can a copy save a database read? · Trace</title>
+<style>
+*{box-sizing:border-box}
+body{color:#f6f8ed;background:#061111;margin:0;font:16px/1.55 system-ui,sans-serif;color-scheme:dark}
+main{width:min(100%,1120px,141vh);margin:2vh auto 20px}
+section{background:#0a1a1b;border-radius:20px;overflow:hidden;border:1px solid #294542}
+svg{width:100%;height:auto;display:block}
+nav[hidden]{display:none}
+nav{display:flex;align-items:center;gap:10px;padding:0 4.5% 16px}
+button{background:#173735;color:#f6f8ed;padding:10px 16px;font:inherit;font-weight:600;min-height:44px;border:1px solid #42605e;border-radius:12px;cursor:pointer}
+.switch{display:flex;gap:8px;justify-content:center;margin:12px 4.5%;flex-wrap:wrap}
+.switch button{overflow-wrap:anywhere}
+button[aria-pressed="true"]{border-color:#a6f9d0;color:#a6f9d0}
+button[aria-pressed="true"]::before{content:"✓  "}
+button:hover{background:#2a5451}
+button:disabled{opacity:.45;cursor:default}
+#play{background:#a6f9d0;color:#091e1c;min-width:100px}
+input{min-width:0;flex:1;accent-color:#a6f9d0;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ff9bb9;outline-offset:2px}
+details,p{margin:16px 4.5%;color:#bbcec6;overflow-wrap:anywhere}
+summary{cursor:pointer;color:#f6f8ed}
+li{padding-block:4px}
+#read{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:750px){main{margin:0 auto;width:min(100%,490px)}nav{flex-wrap:wrap;gap:6px}input{flex-basis:100%;order:-1;height:30px}button,#play{font-size:14px;min-width:0;flex:1;padding:6px 2px}}
+</style>
+<main>
+<section>
+<div id="stage" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" role="img" width="1280" height="720" viewBox="0 0 1280 720"><title>Can a copy save a database read?</title><desc>A shopper asks for a price. · Lookup → Shop · Shop Asking · Cache Empty · Database 0 reads · The shop wants the price of a cup. It checks a nearby copy, called a cache, first.</desc><rect x="0" y="0" width="1280" height="720" rx="0" fill="#0a1a1b" stroke="none" stroke-width="1.5"/><path d="M56 44 c21 0 20 -10 42 -10" fill="none" stroke="#a6f9d0" stroke-width="4"/><circle cx="98" cy="34" r="4" fill="#a6f9d0" stroke="none" stroke-width="3"/><path d="M56 44 c21 0 20 10 42 10" fill="none" stroke="#ff9bb9" stroke-width="4"/><circle cx="98" cy="54" r="4" fill="#ff9bb9" stroke="none" stroke-width="3"/><circle cx="56" cy="44" r="5" fill="#f6f8ed" stroke="none" stroke-width="3"/><text font-family="Arial, Helvetica, DejaVu Sans, Liberation Sans, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="29" x="116" y="54" fill="#f6f8ed" text-anchor="start">Trace</text><text font-family="Arial, Helvetica, DejaVu Sans, Liberation Sans, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="24" x="1224" y="53" fill="#bbcec6" text-anchor="end">01 / 08</text><rect x="264" y="41" width="803" height="5" rx="2.5" fill="#345451" stroke="none" stroke-width="1.5"/><rect x="264" y="41" width="100.375" height="5" rx="2.5" fill="#a6f9d0" stroke="none" stroke-width="1.5"/><text font-family="Arial, Helvetica, DejaVu Sans, Liberation Sans, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="43" x="56" y="119" fill="#f6f8ed" text-anchor="start">Can a copy save a database read?</text><rect x="60" y="161" width="381.3333333333333" height="334" rx="16" fill="#132d2b" stroke="#345451" stroke-width="1.5"/><text font-family="Arial, Helvetica, DejaVu Sans, Liberation Sans, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="29" x="250.66666666666666" y="203" fill="#f6f8ed" text-anchor="middle">Shop</text><text font-family="Arial, Helvetica, DejaVu Sans, Liberation Sans, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="25" x="250.66666666666666" y="473" fill="#bbcec6" text-anchor="middle">Asking</text><rect x="449.33333333333337" y="161" width="381.3333333333333" height="334" rx="16" fill="#132d2b" stroke="#345451" stroke-width="1.5"/><text font-family="Arial, Helvetica, DejaVu Sans, Liberation Sans, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="29" x="640" y="203" fill="#f6f8ed" text-anchor="middle">Cache</text><text font-family="Arial, Helvetica, DejaVu Sans, Liberation Sans, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="25" x="640" y="473" fill="#bbcec6" text-anchor="middle">Empty</text><rect x="838.6666666666666" y="161" width="381.3333333333333" height="334" rx="16" fill="#132d2b" stroke="#345451" stroke-width="1.5"/><text font-family="Arial, Helvetica, DejaVu Sans, Liberation Sans, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="29" x="1029.3333333333333" y="203" fill="#f6f8ed" text-anchor="middle">Database</text><text font-family="Arial, Helvetica, DejaVu Sans, Liberation Sans, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="25" x="1029.3333333333333" y="473" fill="#bbcec6" text-anchor="middle">0 reads</text><rect x="148.66666666666666" y="302.5" width="204" height="62" rx="31" fill="#a6f9d0" stroke="none" stroke-width="1.5"/><text font-family="Arial, Helvetica, DejaVu Sans, Liberation Sans, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="26" x="250.66666666666666" y="341.5" fill="#0a1a1b" text-anchor="middle">Lookup</text><rect x="56" y="535" width="1168" height="157" rx="18" fill="#142f2d" stroke="#345451" stroke-width="1.5"/><rect x="57" y="555" width="5" height="117" rx="2" fill="#a6f9d0" stroke="none" stroke-width="1.5"/><text font-family="Arial, Helvetica, DejaVu Sans, Liberation Sans, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="32" x="82" y="581" fill="#a6f9d0" text-anchor="start">A shopper asks for a price.</text><text font-family="Arial, Helvetica, DejaVu Sans, Liberation Sans, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="26" x="82" y="627" fill="#f6f8ed" text-anchor="start">The shop wants the price of a cup. It</text><text font-family="Arial, Helvetica, DejaVu Sans, Liberation Sans, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="26" x="82" y="662" fill="#f6f8ed" text-anchor="start">checks a nearby copy, called a cache, first.</text></svg></div>
+<div id="read" role="status" aria-live="polite"></div>
+<div class="switch" role="group" aria-label="Change condition">
+<button id="primary" aria-pressed="true">Keep the copy</button>
+<button id="alternate" aria-pressed="false">Expire the copy</button>
+</div>
+<nav >
+<button id="first">Reset</button>
+<button id="back">Back</button>
+<button id="play">Play</button>
+<button id="next">Next</button>
+<input id="slider" type="range" min="1" max="8" step="1" value="1" aria-label="Choose a step">
+</nav>
+</section>
+<p>Model of two lookups for the same cup. The price stays fixed. Change whether the copy expires before the second lookup. The marker shows where each lookup is processed.</p>
+<details><summary>Text version</summary><h3>Keep the copy</h3><ol><li>A shopper asks for a price. · Lookup → Shop · Shop Asking · Cache Empty · Database 0 reads · The shop wants the price of a cup. It checks a nearby copy, called a cache, first.</li><li>The cache is empty. · Lookup → Cache · Shop Asking · Cache Empty · Database 0 reads · There is no saved price for this cup. The lookup continues to the database.</li><li>The database answers. · Lookup → Database · Shop Asking · Cache Empty · Database 1 read · Reading the original price costs one database read. The cup costs $7.</li><li>Save a copy for next time. · Lookup → Cache · Shop Asking · Cache $7 · Database 1 read · The shop saves the price under the item name. That way it can find the price again.</li><li>The first shopper gets an answer. · Lookup → Shop · Shop $7 · Cache $7 · Database 1 read · The shop shows $7. The nearby copy stays available for the next shopper.</li><li>Same cup. Another read? · Lookup → Shop · Shop Asking · Cache $7 · Database 1 read · A second shopper asks for the same price. Will the database have to answer again?</li><li>The cache already has the price. · Lookup → Cache · Shop Asking · Cache $7 · Database 1 read · The second lookup can use the saved price. No trip to the database is needed.</li><li>Two shoppers. Just one database read. · Lookup → Shop · Shop $7 · Cache $7 · Database 1 read · Both see $7. This works while the saved price is still valid. What if it expires?</li></ol><h3>Expire the copy</h3><ol><li>A shopper asks for a price. · Lookup → Shop · Shop Asking · Cache Empty · Database 0 reads · The shop wants the price of a cup. It checks a nearby copy, called a cache, first.</li><li>The cache is empty. · Lookup → Cache · Shop Asking · Cache Empty · Database 0 reads · There is no saved price for this cup. The lookup continues to the database.</li><li>The database answers. · Lookup → Database · Shop Asking · Cache Empty · Database 1 read · Reading the original price costs one database read. The cup costs $7.</li><li>Save a copy for next time. · Lookup → Cache · Shop Asking · Cache $7 · Database 1 read · The shop saves the price under the item name. That way it can find the price again.</li><li>The first shopper gets an answer. · Lookup → Shop · Shop $7 · Cache $7 · Database 1 read · The shop shows $7. The nearby copy stays available for the next shopper.</li><li>The saved price expires. · Lookup → Shop · Shop Asking · Cache Empty · Database 1 read · The second shopper asks for the same price. Will the database need to answer again?</li><li>An expired copy cannot answer. · Lookup → Cache · Shop Asking · Cache Empty · Database 1 read · The price has disappeared from the cache. The shop has to check the database.</li><li>Two shoppers. Two database reads. · Lookup → Database · Shop Asking · Cache Empty · Database 2 reads · The second read also returns $7. The only change was when the saved copy expired.</li></ol></details>
+<details><summary>Sources and assumptions</summary><ul><li>Illustrative model. On a miss, fetch the price and save it. On a hit, use the saved copy. Only a fetch counts as a database read.</li></ul></details>
+</main>
+<script>
+(function viewer(d, kit) {
+  const get = (id) => document.getElementById(id)
+  const small = matchMedia('(max-width:750px)')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const cn = d.lang === 'zh-CN'
+  const last = d.steps.length - 1
+  const stage = get('stage'),
+    slider = get('slider'),
+    play = get('play')
+  const baseline = d.steps
+  let pos = 0,
+    playing = false,
+    timer,
+    animation,
+    holdAtEnd = false
+  function paint(t = 1) {
+    stage.innerHTML = kit.frame(d, pos, t, small.matches)
+  }
+  function controls() {
+    play.textContent = playing
+      ? cn
+        ? '暂停'
+        : 'Pause'
+      : holdAtEnd
+        ? cn
+          ? '重播'
+          : 'Replay'
+        : cn
+          ? '播放'
+          : 'Play'
+    get('back').disabled = pos === 0
+    get('next').disabled = pos === last
+    get('next').textContent = d.steps[pos].pause ? (cn ? '揭晓' : 'Reveal') : cn ? '下一步' : 'Next'
+    slider.value = pos + 1
+    slider.setAttribute('aria-valuetext', pos + 1 + ' / ' + (last + 1) + ' · ' + d.steps[pos].label)
+    get('read').textContent = kit.describe(d, pos)
+  }
+  function halt() {
+    playing = false
+    clearTimeout(timer)
+    cancelAnimationFrame(animation)
+  }
+  function go(index, auto = false, move = false) {
+    halt()
+    const previous = pos
+    pos = Math.max(0, Math.min(last, index))
+    holdAtEnd = pos === last
+    playing = auto && !holdAtEnd && !d.steps[pos].pause
+    if (move && !reduced.matches && pos === previous + 1) {
+      const start = performance.now()
+      const run = (now) => {
+        const progress = Math.min(1, Math.max(0, (now - start) / 700))
+        paint(progress)
+        if (progress < 1) animation = requestAnimationFrame(run)
+      }
+      run(start)
+    } else paint()
+    controls()
+    if (playing) timer = setTimeout(() => go(pos + 1, true, true), d.steps[pos].seconds * 1000)
+  }
+  play.onclick = () => {
+    if (playing) {
+      halt()
+      paint()
+      controls()
+      return
+    }
+    if (holdAtEnd) return go(0, true)
+    if (d.steps[pos].pause) return go(pos + 1, true, true)
+    go(pos, true)
+  }
+  get('back').onclick = () => go(pos - 1)
+  get('next').onclick = () => go(pos + 1, false, true)
+  get('first').onclick = () => go(0)
+  slider.oninput = () => go(Number(slider.value) - 1)
+  document.addEventListener('keydown', (event) => {
+    if (event.target === slider || event.altKey || event.metaKey || event.ctrlKey) return
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault()
+      const dir = event.key === 'ArrowRight' ? 1 : -1
+      go(pos + dir, false, dir === 1)
+    }
+  })
+  if (d.comparison) {
+    const switches = [get('primary'), get('alternate')]
+    switches.forEach((button, which) => {
+      button.onclick = () => {
+        d.steps = which === 0 ? baseline : d.comparison.steps
+        switches.forEach((el, j) => el.setAttribute('aria-pressed', String(which === j)))
+        go(pos)
+      }
+    })
+  }
+  small.addEventListener('change', () => paint())
+  go(0)
+})({"lang":"en","title":"Can a copy save a database read?","note":"Model of two lookups for the same cup. The price stays fixed. Change whether the copy expires before the second lookup. The marker shows where each lookup is processed.","sources":["Illustrative model. On a miss, fetch the price and save it. On a hit, use the saved copy. Only a fetch counts as a database read."],"view":"route","stations":["Shop","Cache","Database"],"objects":["Lookup"],"steps":[{"id":"start","label":"A shopper asks for a price.","caption":"The shop wants the price of a cup. It checks a nearby copy, called a cache, first.","seconds":6,"positions":[0],"state":["Asking","Empty","0 reads"]},{"id":"miss","label":"The cache is empty.","caption":"There is no saved price for this cup. The lookup continues to the database.","seconds":6,"positions":[1],"state":["Asking","Empty","0 reads"]},{"id":"read","label":"The database answers.","caption":"Reading the original price costs one database read. The cup costs $7.","seconds":6,"positions":[2],"state":["Asking","Empty","1 read"]},{"id":"fill","label":"Save a copy for next time.","caption":"The shop saves the price under the item name. That way it can find the price again.","seconds":6,"positions":[1],"state":["Asking","$7","1 read"]},{"id":"first","label":"The first shopper gets an answer.","caption":"The shop shows $7. The nearby copy stays available for the next shopper.","seconds":6,"positions":[0],"state":["$7","$7","1 read"]},{"id":"predict","label":"Same cup. Another read?","caption":"A second shopper asks for the same price. Will the database have to answer again?","seconds":6,"positions":[0],"state":["Asking","$7","1 read"],"pause":true},{"id":"check","label":"The cache already has the price.","caption":"The second lookup can use the saved price. No trip to the database is needed.","seconds":6,"positions":[1],"state":["Asking","$7","1 read"]},{"id":"result","label":"Two shoppers. Just one database read.","caption":"Both see $7. This works while the saved price is still valid. What if it expires?","seconds":6,"positions":[0],"state":["$7","$7","1 read"]}],"poster":"check","comparison":{"labels":["Keep the copy","Expire the copy"],"steps":[{"id":"start","label":"A shopper asks for a price.","caption":"The shop wants the price of a cup. It checks a nearby copy, called a cache, first.","seconds":6,"positions":[0],"state":["Asking","Empty","0 reads"]},{"id":"miss","label":"The cache is empty.","caption":"There is no saved price for this cup. The lookup continues to the database.","seconds":6,"positions":[1],"state":["Asking","Empty","0 reads"]},{"id":"read","label":"The database answers.","caption":"Reading the original price costs one database read. The cup costs $7.","seconds":6,"positions":[2],"state":["Asking","Empty","1 read"]},{"id":"fill","label":"Save a copy for next time.","caption":"The shop saves the price under the item name. That way it can find the price again.","seconds":6,"positions":[1],"state":["Asking","$7","1 read"]},{"id":"first","label":"The first shopper gets an answer.","caption":"The shop shows $7. The nearby copy stays available for the next shopper.","seconds":6,"positions":[0],"state":["$7","$7","1 read"]},{"id":"predict","label":"The saved price expires.","caption":"The second shopper asks for the same price. Will the database need to answer again?","seconds":6,"positions":[0],"state":["Asking","Empty","1 read"],"pause":true},{"id":"check","label":"An expired copy cannot answer.","caption":"The price has disappeared from the cache. The shop has to check the database.","seconds":6,"positions":[1],"state":["Asking","Empty","1 read"]},{"id":"result","label":"Two shoppers. Two database reads.","caption":"The second read also returns $7. The only change was when the saved copy expired.","seconds":6,"positions":[2],"state":["Asking","Empty","2 reads"]}]}}, (function sceneKit() {
+  const esc = (text) =>
+    String(text)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+  const colors = ['#a6f9d0', '#ff9bb9', '#ffdc85']
+  const paper = '#f6f8ed',
+    ink = '#0a1a1b',
+    quiet = '#bbcec6',
+    grid = '#345451'
+  const font =
+    'Arial, Helvetica, DejaVu Sans, Liberation Sans, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif'
+
+  function describe(d, i) {
+    const s = d.steps[i]
+    const values = d.objects.map((object, index) => {
+      const p = s.positions[index]
+      return object + ' ' + (d.view === 'route' ? '→ ' + d.stations[p] : coords(p))
+    })
+    return [s.label, ...values, ...(s.state || []).map((v, j) => d.stations[j] + ' ' + v), s.caption].join(
+      ' · '
+    )
+  }
+  function coords([a, b, x, y]) {
+    return '(' + a + ', ' + b + ') → (' + x + ', ' + y + ')'
+  }
+  function units(text) {
+    return [...text].reduce(
+      (a, c) =>
+        a +
+        (/[iljI.,:;!' |]/.test(c)
+          ? 0.35
+          : /[A-Z]/.test(c) && !/[MW]/.test(c)
+            ? 0.8
+            : /[\da-z]/.test(c) && !/[mw]/.test(c)
+              ? 0.65
+              : /[MWmw]/.test(c)
+                ? 1
+                : 1.04),
+      0
+    )
+  }
+  function lines(text, width) {
+    const result = []
+    let buf = ''
+    for (const word of text.match(/[\x21-\x7e]+|./gu) || []) {
+      if (units(word) > width) throw Error('Shorten the word “' + word + '”')
+      if (units(buf + word) > width) {
+        result.push(buf.trimEnd())
+        buf = ''
+      }
+      buf += buf === '' ? word.trimStart() : word
+    }
+    if (buf.trim()) result.push(buf.trim())
+    if (result.length === 2) {
+      const words = text.split(' ')
+      let delta = Math.abs(units(result[0]) - units(result[1]))
+      for (let i = 1; i < words.length; i++) {
+        const left = words.slice(0, i).join(' '),
+          right = words.slice(i).join(' ')
+        const a = units(left),
+          b = units(right)
+        if (a <= width && b <= width && Math.abs(a - b) < delta) {
+          result[0] = left
+          result[1] = right
+          delta = Math.abs(a - b)
+        }
+      }
+    }
+    // Keep punctuation on the same line as its word when it fits.
+    for (let i = 1; i < result.length; i++) {
+      if (
+        /^[，。；？！、：]/.test(result[i]) &&
+        result[i - 1].length > 1 &&
+        units(result[i]) + 1.1 <= width
+      ) {
+        const previous = [...result[i - 1]]
+        result[i] = previous.pop() + result[i]
+        result[i - 1] = previous.join('')
+      }
+    }
+    return result
+  }
+  function frame(d, i, t = 1, small = false) {
+    const width = small ? 660 : 1280
+    const trim = small && d.view === 'route' ? (3 - d.objects.length) * 91 : 0
+    const height = small ? 980 - trim : 720
+    const pad = small ? 30 : 56,
+      cx = width / 2,
+      inner = width - 2 * pad
+    const s = d.steps[i],
+      before = d.steps[i - 1] || s
+    const fraction = t * t * (3 - 2 * t)
+    const mix = (a, b) => a + (b - a) * fraction
+    const svg = [
+      '<svg xmlns="http://www.w3.org/2000/svg" role="img" width="' +
+        width +
+        '" height="' +
+        height +
+        '" viewBox="0 0 ' +
+        width +
+        ' ' +
+        height +
+        '">',
+    ]
+    svg.push('<title>' + esc(d.title) + '</title><desc>' + esc(describe(d, i)) + '</desc>')
+    function box(x, y, w, h, r, fill, stroke = 'none', sw = 1.5) {
+      svg.push(
+        '<rect x="' +
+          x +
+          '" y="' +
+          y +
+          '" width="' +
+          w +
+          '" height="' +
+          h +
+          '" rx="' +
+          r +
+          '" fill="' +
+          fill +
+          '" stroke="' +
+          stroke +
+          '" stroke-width="' +
+          sw +
+          '"/>'
+      )
+    }
+    function line(a, b, x, y, c, sw = 2, dash = '') {
+      svg.push(
+        '<path d="M' +
+          a +
+          ' ' +
+          b +
+          'L' +
+          x +
+          ' ' +
+          y +
+          '" stroke="' +
+          c +
+          '" stroke-width="' +
+          sw +
+          '" stroke-linecap="round" ' +
+          (dash ? 'stroke-dasharray="' + dash + '"' : '') +
+          '/>'
+      )
+    }
+    function dot(x, y, r, fill, stroke = 'none') {
+      svg.push(
+        '<circle cx="' +
+          x +
+          '" cy="' +
+          y +
+          '" r="' +
+          r +
+          '" fill="' +
+          fill +
+          '" stroke="' +
+          stroke +
+          '" stroke-width="3"/>'
+      )
+    }
+    function text(
+      str,
+      x,
+      y,
+      size,
+      fill = paper,
+      weight = 400,
+      anchor = 'start',
+      limit = inner,
+      min = small ? 23 : 20
+    ) {
+      const px = Math.min(size, limit / Math.max(1, units(String(str))))
+      if (px < Math.min(size, min))
+        throw Error('Shorten “' + str + '” in step ' + s.id + ' to fit ' + (small ? 'mobile' : 'desktop'))
+      svg.push(
+        '<text font-family="' +
+          font +
+          '" font-weight="' +
+          weight +
+          '" font-size="' +
+          px +
+          '" x="' +
+          x +
+          '" y="' +
+          y +
+          '" fill="' +
+          fill +
+          '" text-anchor="' +
+          anchor +
+          '">' +
+          esc(str) +
+          '</text>'
+      )
+    }
+    function triangle(x, y, angle, color) {
+      svg.push(
+        '<path d="M0 0L-19 -9L-19 9Z" transform="translate(' +
+          x +
+          ' ' +
+          y +
+          ') rotate(' +
+          angle +
+          ')" fill="' +
+          color +
+          '"/>'
+      )
+    }
+    function arrow(x, y, endX, endY, color, dash) {
+      if (Math.hypot(endX - x, endY - y) < 19) {
+        line(x, y, endX, endY, color, 5)
+        return
+      }
+      const angle = Math.atan2(endY - y, endX - x)
+      line(x, y, endX - 10 * Math.cos(angle), endY - 10 * Math.sin(angle), color, 5, dash)
+      triangle(endX, endY, (angle * 180) / Math.PI, color)
+    }
+
+    box(0, 0, width, height, 0, ink)
+    for (const sign of [-1, 1]) {
+      const color = colors[(sign + 1) / 2],
+        y = 44 + sign * 10
+      svg.push(
+        '<path d="M' +
+          pad +
+          ' 44 c21 0 20 ' +
+          sign * 10 +
+          ' 42 ' +
+          sign * 10 +
+          '" fill="none" stroke="' +
+          color +
+          '" stroke-width="4"/>'
+      )
+      dot(pad + 42, y, 4, color)
+    }
+    dot(pad, 44, 5, paper)
+    text('Trace', pad + 60, 54, 29, paper, 700)
+    const counter = String(i + 1).padStart(2, '0') + ' / ' + String(d.steps.length).padStart(2, '0')
+    text(counter, width - pad, 53, 24, quiet, 700, 'end')
+    const rail = inner - 365
+    box(pad + 208, 41, rail, 5, 2.5, grid)
+    box(pad + 208, 41, (rail * (i + 1)) / d.steps.length, 5, 2.5, colors[0])
+    const heading = lines(d.title, inner / (small ? 37 : 39))
+    if (heading.length > (small ? 2 : 1))
+      throw Error('Shorten title to fit ' + (small ? 'mobile' : 'desktop'))
+    heading.forEach((v, j) =>
+      text(
+        v,
+        pad,
+        (small ? 111 : 119) + (small && heading.length === 1 ? 16 : 0) + j * 45,
+        small ? 37 : 43,
+        paper,
+        700
+      )
+    )
+    const top = small ? 191 : 161,
+      bottom = small ? 673 - trim : 495
+
+    if (d.view === 'route') {
+      const count = d.stations.length,
+        col = inner / count,
+        lane = (bottom - top - 99) / d.objects.length
+      for (let j = 0; j < count; j++) {
+        const x = pad + (j + 0.5) * col
+        box(x - col / 2 + 4, top, col - 8, bottom - top, 16, '#132d2b', grid)
+        text(d.stations[j], x, top + 42, small ? 26 : 29, paper, 700, 'middle', col - 22)
+        if (s.state) text(s.state[j], x, bottom - 22, small ? 24 : 25, quiet, 400, 'middle', col - 22)
+      }
+      d.objects.forEach((object, k) => {
+        const a = before.positions[k],
+          b = s.positions[k],
+          y = top + 55 + lane * (k + 0.5)
+        const x0 = pad + (a + 0.5) * col,
+          x1 = pad + (b + 0.5) * col,
+          x = mix(x0, x1)
+        const w = Math.min(204, col - 24),
+          h = Math.min(62, lane - 10)
+        const color = colors[k],
+          dir = Math.sign(b - a)
+        if (a !== b) {
+          dot(x0, y, 7, ink, color)
+          const stop = x1 - dir * (w / 2 + 5)
+          line(x0 + dir * 10, y, stop, y, color, 3, '7 9')
+          triangle(stop, y, dir > 0 ? 0 : 180, color)
+        }
+        box(x - w / 2, y - h / 2, w, h, h / 2, color)
+        text(object, x, y + 8, Math.min(26, h * 0.55), ink, 700, 'middle', w - 24)
+      })
+    } else {
+      const centerX = small ? cx : pad + 272,
+        centerY = small ? top + 170 : (top + bottom) / 2
+      const scale = small ? 40 : 39,
+        half = scale * 4
+      for (let j = -4; j <= 4; j++) {
+        const x = centerX + j * scale,
+          y = centerY - j * scale
+        const c = j === 0 ? quiet : grid
+        line(x, centerY - half, x, centerY + half, c, j === 0 ? 2 : 1)
+        line(centerX - half, y, centerX + half, y, c, j === 0 ? 2 : 1)
+        if (j !== 0 && j % 2 === 0) {
+          text(j, x, centerY + half + 24, 19, quiet, 400, 'middle')
+          text(j, centerX - half - 14, y + 6, 19, quiet, 400, 'end')
+        }
+      }
+      text('x', centerX + half + 23, centerY + 6, 22, quiet)
+      text('y', centerX + 12, centerY - half + 25, 22, quiet)
+      text(
+        d.lang === 'zh-CN' ? '固定网格上的起点与终点' : 'Start and end on the fixed grid',
+        width - pad,
+        small ? top + 385 : top + 42,
+        small ? 22 : 24,
+        quiet,
+        400,
+        'end'
+      )
+      d.objects.forEach((object, k) => {
+        const position = s.positions[k],
+          prev = before.positions[k]
+        const [a, b, x, y] = position.map((v, j) => mix(prev[j], v))
+        const color = colors[k]
+        const dash = ['', '14 6', '4 7'][k]
+        arrow(
+          centerX + a * scale,
+          centerY - b * scale,
+          centerX + x * scale,
+          centerY - y * scale,
+          color,
+          dash
+        )
+        dot(centerX + a * scale, centerY - b * scale, 4, color)
+        const left = small ? pad : pad + 555
+        const row = small
+          ? top + 421 + k * 41
+          : (top + bottom) / 2 + 32 + (k - (d.objects.length - 1) / 2) * 88
+        line(left, row - 8, left + 28, row - 8, color, 5, dash)
+        triangle(left + 35, row - 8, 0, color)
+        text(object, left + 54, row, small ? 24 : 27, color, 700, 'start', 225)
+        text(coords(position), width - pad, row, small ? 23 : 26, paper, 400, 'end', 300)
+      })
+    }
+    const base = small ? 723 - trim : 535
+    const lead = lines(s.label, (inner - 56) / (small ? 30 : 32))
+    const body = lines(s.caption, (inner - 56) / (small ? 25 : 26))
+    if (lead.length > (small ? 2 : 1) || body.length > (small ? 4 : 2))
+      throw Error('Shorten label or caption in step ' + s.id + ' to fit ' + (small ? 'mobile' : 'desktop'))
+    box(pad, base, inner, height - base - 28, 18, '#142f2d', grid)
+    box(pad + 1, base + 20, 5, height - base - 68, 2, colors[0])
+    lead.forEach((v, j) => text(v, pad + 26, base + 46 + j * 36, small ? 30 : 32, colors[0], 700))
+    // Keep the last baseline inside the 229-unit phone panel even with six lines.
+    const dense = small && lead.length === 2 && body.length === 4
+    const bodyTop = dense ? 119 : 92 + (lead.length - 1) * 36
+    body.forEach((v, j) =>
+      text(v, pad + 26, base + bodyTop + j * (dense ? 30 : 35), small ? 25 : 26, paper)
+    )
+    return svg.join('') + '</svg>'
+  }
+  return { frame, describe, esc }
+})())
+</script>
+</html>

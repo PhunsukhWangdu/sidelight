@@ -1,0 +1,117 @@
+{
+  "lang": "en",
+  "title": "Two likes. Why only +1?",
+  "note": "The left and right columns track private copies. The middle holds the shared count. Each colored marker is one request.",
+  "sources": [
+    "Model: two clients, successful reads and writes, no other writers. Each write replaces the full value. No atomic increment, lock or conflict detection."
+  ],
+  "view": "route",
+  "stations": [
+    "Ada",
+    "Shared",
+    "Bo"
+  ],
+  "objects": [
+    "Like A",
+    "Like B"
+  ],
+  "poster": "clash",
+  "steps": [
+    {
+      "id": "read",
+      "label": "Both read 10.",
+      "caption": "Each person gets a private copy of the same number.",
+      "seconds": 4,
+      "positions": [
+        1,
+        1
+      ],
+      "state": [
+        "10",
+        "10",
+        "10"
+      ],
+      "pause": false
+    },
+    {
+      "id": "add",
+      "label": "Both calculate 11.",
+      "caption": "Each adds one to their own copy. The shared total is still 10.",
+      "seconds": 4,
+      "positions": [
+        0,
+        2
+      ],
+      "state": [
+        "11",
+        "10",
+        "11"
+      ],
+      "pause": false
+    },
+    {
+      "id": "guess",
+      "label": "Ada saves 11. What will Bo save?",
+      "caption": "Look at Bo’s copy. Does Bo ever read the new total?",
+      "seconds": 4,
+      "positions": [
+        1,
+        2
+      ],
+      "state": [
+        "11",
+        "11",
+        "11"
+      ],
+      "pause": true
+    },
+    {
+      "id": "clash",
+      "label": "Bo saves 11 over 11.",
+      "caption": "Saving replaces the number. Both saves worked, yet the total rose only once.",
+      "seconds": 5,
+      "positions": [
+        1,
+        1
+      ],
+      "state": [
+        "11",
+        "11",
+        "11"
+      ],
+      "pause": false
+    },
+    {
+      "id": "replay",
+      "label": "Replay. Bo waits for Ada to save.",
+      "caption": "Bo now reads 11 and adds one. The new copy holds 12.",
+      "seconds": 4,
+      "positions": [
+        1,
+        2
+      ],
+      "state": [
+        "11",
+        "11",
+        "12"
+      ],
+      "pause": false
+    },
+    {
+      "id": "serial",
+      "label": "Bo saves 12. Both likes count.",
+      "caption": "Only the timing changed. The second read now sees the first save.",
+      "seconds": 4,
+      "positions": [
+        1,
+        1
+      ],
+      "state": [
+        "11",
+        "12",
+        "12"
+      ],
+      "pause": false
+    }
+  ]
+}
