@@ -75,6 +75,27 @@ test('text added before and after the rule survives uninstall',t=>{
   run('uninstall')
   assert.equal(read(cfg),'other\nbase\ntail\n')
 })
+test('later appends stay on their own line when the original had no trailing newline',t=>{
+  const {run,cfg}=fixture(t)
+  for(const eol of ['\n','\r\n']) {
+    const initial='first'+eol+'second'
+    write(cfg,initial)
+    run('install')
+    fs.appendFileSync(cfg,'third'+eol)
+    run('off')
+    assert.equal(read(cfg),initial+eol+'third'+eol)
+    run('on')
+    run('uninstall')
+    assert.equal(read(cfg),initial+eol+'third'+eol)
+  }
+})
+test('refuse to adopt an end marker inside a preference line',t=>{
+  const {cfg,reject}=fixture(t)
+  const input=marker+'\nlegacy\nkeep this <!-- skill-radar:end -->\n'
+  write(cfg,input)
+  reject('install','--adopt')
+  assert.equal(read(cfg),input)
+})
 test('user-owned skill and extra files are kept',t=>{
   const {run,md,dir}=fixture(t)
   write(md,'custom copy')

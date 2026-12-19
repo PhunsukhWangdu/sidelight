@@ -18,7 +18,7 @@ const end = '<!-- skill-radar:end -->'
 const rule = [
   begin,
   '## Skill Radar · automatic reminders',
-  'At the start of a task or a genuine change of stage, consider the skills available in this conversation. If one would clearly save work or prevent a specific mistake, mention its exact $name and the immediate benefit in one short sentence in the user’s language. Continue the requested task without waiting. If already using it, explain it once in the normal progress note.',
+  'At the start of a task or a genuine change of stage, consider the skills available in this conversation. Prefer a specific match for the project. At most once per stage, if one skill would clearly save work or prevent a specific mistake, mention its exact $name and the immediate benefit in one short sentence in the user’s language. Continue the requested task without waiting. If already using it, explain it once in the normal progress note.',
   'Skip Skill Radar itself, unavailable skills, repeated suggestions, trivial edits, strict output formats and skills already named or declined. Stay quiet if unsure. A suggestion alone never invokes another skill or authorizes extra work. Do not read other chats, scan files or record prompts to make a suggestion.',
   'If the user pauses reminders (including “暂停技能提醒”), stay quiet for this chat until explicitly resumed. Answer direct skill questions on request.',
   end
@@ -66,10 +66,16 @@ function inspect(old, action, adopt) {
   let rest = value
   if (old?.block) {
     check(value.includes(old.block), 'The managed rule was edited or removed. Restore it before retrying.')
-    rest = value.replace(old.block, '')
+    // If later text follows a rule that supplied a missing line break,
+    // keep that break between the user's two sections.
+    const i = value.indexOf(old.block)
+    const after = value.slice(i + old.block.length)
+    const separator = after && i > 0 && value[i-1] !== '\n' ? old.block.slice(0,old.block.indexOf(begin)) : ''
+    rest = value.slice(0,i) + separator + after
   } else if (adopt && !old && value.includes(begin)) {
     const i = value.indexOf(begin), j = value.indexOf(end)
-    check(j > i && (i === 0 || value[i-1] === '\n') &&
+    check(j > i && value[j-1] === '\n' && (i === 0 || value[i-1] === '\n') &&
+      /^\r?\n/.test(value.slice(i+begin.length)) &&
       !value.slice(i+begin.length).includes(begin) &&
       /^(\r?\n|$)/.test(value.slice(j+end.length)),
       'Ambiguous existing rule. No changes made.')
