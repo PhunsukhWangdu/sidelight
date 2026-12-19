@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Sketch · rollout demo source</title>
+<style id="map-css"></style>
+<style>
+:root {
+  --blue:#1645ed; --paper:#fafaf5; --lime:#e2ff54; --ink:#131829;
+  --display:"Avenir Next","PingFang SC",sans-serif;
+  --mono:Menlo,"PingFang SC",monospace;
+}
+* { box-sizing:border-box }
+body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--paper); color:var(--ink); font:600 48px/1.3 var(--display) }
+#page, #board, #end { position:absolute; inset:0; overflow:hidden }
+#wordmark, #note { position:absolute; z-index:5 }
+#wordmark { left:72px; top:45px; color:var(--blue) }
+.logo { font:900 italic 74px/1 var(--display); letter-spacing:-.045em; position:relative; display:inline-block }
+.sketch { position:absolute; left:-.03em; top:94%; width:108%; height:.26em; overflow:visible }
+#note { top:54px; right:70px; font:700 45px/1.2 var(--mono); letter-spacing:-.03em }
+#note::before { content:""; display:inline-block; width:22px; height:22px; vertical-align:2px; margin-right:16px; border:4px solid; border-radius:50% }
+#page { padding:165px 76px 0 }
+#question { margin:0 0 20px; padding-top:46px; font:800 78px/1.17 var(--display); letter-spacing:-.04em; border-top:3px solid }
+#answer { white-space:pre-line; font:500 61px/1.35 Charter,"PingFang SC",serif; text-wrap:pretty }
+:lang(zh-CN) #answer { font:500 63px/1.54 var(--display) }
+#hook { position:absolute; width:1920px; top:365px; display:grid; justify-items:center; transform:rotate(-5deg) }
+#hook b { background:var(--blue); font:900 144px/1.08 var(--display); letter-spacing:-.036em; color:var(--paper); padding:9px 50px 21px; margin-bottom:-3px }
+#hook b + b { color:var(--lime); margin-left:62px }
+#board { background:linear-gradient(to right,var(--blue) 850px,transparent 850px), radial-gradient(#2444aa25 2px, transparent 2px) 4px 4px/32px 32px,var(--paper) }
+#copy { position:absolute; left:72px; top:265px; width:729px; height:658px; color:var(--paper) }
+#kicker { font:700 57px/1.45 var(--mono); letter-spacing:-.03em; color:var(--lime) }
+#headline { margin-top:38px; font:900 128px/1.07 var(--display); letter-spacing:-.035em; white-space:pre-line }
+:lang(zh-CN) #headline { font-weight:800; font-size:139px; letter-spacing:-.035em; line-height:1.18 }
+#why { position:absolute; bottom:58px; font:700 68px/1.22 var(--display); letter-spacing:-.03em; color:var(--lime) }
+#why svg { width:98%; top:110% }
+#graph { position:absolute; inset:147px 56px 42px 905px; display:grid; align-items:center }
+#graph > div { grid-area:1/1 }
+#graph .am-lane>.am-node { padding:.4em .3em; gap:.3em }
+#graph .am-lane .am-text { text-wrap:balance }
+#graph .am-caption { font-size:.94em }
+#ring { position:absolute; overflow:visible; pointer-events:none }
+#focus { position:absolute; transform:rotate(-3deg); background:var(--lime); mix-blend-mode:multiply }
+#cursor { position:absolute; width:84px; height:100px; transform-origin:3px 5px; filter:drop-shadow(3px 6px 0 #10152b3a) }
+#end { padding-top:220px; text-align:center; color:var(--paper); background:var(--blue) }
+#end .logo { font-size:298px; transform:rotate(-4deg) }
+#end .sketch { color:var(--lime) }
+#prompt { margin-top:130px; font:700 70px/1.1 var(--mono); letter-spacing:-.045em }
+#prompt strong { color:var(--lime) }
+#url { margin-top:88px; font:600 51px/1.2 var(--mono); letter-spacing:-.04em }
+</style>
+
+<div id="page"><h1 id="question"></h1><div id="answer"></div></div>
+<div id="hook"><b></b><b></b></div>
+<div id="board">
+  <div id="copy">
+    <div id="kicker"></div>
+    <div id="headline"></div>
+    <div id="why"><span></span></div>
+  </div>
+  <div id="graph"><div></div><div></div></div>
+  <div id="focus"></div>
+  <svg id="ring" viewBox="0 0 120 116" preserveAspectRatio="none">
+    <path pathLength="1" fill="none" stroke="#131829" stroke-width="7" stroke-linecap="round" d="M94 10 C62 -4 6 10 5 62 C3 140 114 118 115 58 Q116 3 54 4"/>
+  </svg>
+  <svg id="cursor" viewBox="0 0 84 100">
+    <path d="M6 5 7 80 28 60 44 94 63 85 47 53 78 52Z" fill="#e2ff54" stroke="#131829" stroke-width="7" stroke-linejoin="round"/>
+  </svg>
+</div>
+<div id="wordmark" class="logo">Sketch</div>
+<div id="end">
+  <div class="logo">Sketch</div>
+  <div id="prompt"><strong>$answer-map</strong> <span></span></div>
+  <div id="url">github.com/PhunsukhWangdu/sidelight</div>
+</div>
+<div id="note"></div>
+<template>
+  <svg class="sketch" viewBox="0 0 300 23" preserveAspectRatio="none">
+    <path fill="currentColor" d="M4 13Q129 -4 297 3Q297 10 258 9L136 14Q216 12 272 17L270 20Q173 15 13 23Q9 18 17 16L3 18Z"/>
+  </svg>
+</template>
+<script>
+const $ = selector => document.querySelector(selector)
+const [oldMap, newMap] = $('#graph').children
+const [line1, line2] = $('#hook').children
+const tip = $('#cursor'), ring = $('#ring')
+let copy, x, y
+function setup({lang, item, maps, css}) {
+  const zh = lang === 'zh-CN'
+  document.documentElement.lang = lang
+  $('#map-css').textContent = css
+  document.querySelectorAll('.logo,#why').forEach(el => el.append($('template').content.cloneNode(true)))
+  $('#note').textContent = zh ? '模拟演示' : 'Simulated demo'
+  $('#question').textContent = item.question
+  $('#answer').textContent = item.original
+  line1.textContent = zh ? '这一大段，' : 'Too much text.'
+  line2.textContent = zh ? '到底要我决定什么？' : 'Where’s the decision?'
+  $('#prompt span').textContent = zh ? '画给我看。' : 'Draw it for me.'
+  copy = zh ? [
+    ['$answer-map','可以\n扩大试用。','刚好 1% 仍达标'],
+    ['纠正第 ③ 步','把 >\n改成 ≥','等于 1% 也要暂停'],
+    ['$answer-map','暂停\n扩大试用。','1% 已触及暂停线']
+  ] : [
+    ['$answer-map','Expand\nthe rollout.','1% is allowed.'],
+    ['Fix step ③','Change\n> to ≥','Pause at 1%, too.'],
+    ['$answer-map','Pause\nthe rollout.','1% hits the limit.']
+  ]
+  oldMap.innerHTML = maps[0]
+  newMap.innerHTML = maps[1]
+  const graph = $('#graph')
+  for (let size = 54; size >= 34; size--) {
+    graph.style.fontSize = size + 'px'
+    if (Math.max(oldMap.offsetHeight, newMap.offsetHeight) <= graph.clientHeight) break
+  }
+  const node = oldMap.querySelector('.am-node[data-id="3"]')
+  const number = node.querySelector('.am-num').getBoundingClientRect()
+  x = number.left + 9
+  y = number.bottom - 7
+  Object.assign(ring.style, {left:number.x - 17+'px', top:number.y - 16+'px', width:number.width + 34+'px', height:number.height + 32+'px'})
+  const target = node.querySelector('.am-text').firstChild
+  const range = document.createRange()
+  range.setStart(target, target.textContent.indexOf('>'))
+  range.setEnd(target, target.textContent.indexOf('%')+1)
+  const gate = range.getBoundingClientRect()
+  Object.assign($('#focus').style, {left:gate.x-6+'px', top:gate.y+9+'px', width:gate.width+12+'px', height:gate.height-19+'px'})
+  seek(0)
+  if (graph.scrollWidth > graph.clientWidth || graph.scrollHeight > graph.clientHeight || $('#answer').getBoundingClientRect().bottom > 1080)
+    throw Error('Check fonts and layout for overflow')
+  return {size:graph.style.fontSize, height:oldMap.offsetHeight, correction:item.correction}
+}
+
+const show = (el, f) => { el.style.opacity = f }
+const move = (el, x, y) => { el.style.transform = 'translate('+ x +'px,'+ y +'px)' }
+const wipe = (el, f) => { el.style.clipPath = 'inset(0 '+100*(1-f)+'% 0 0)' }
+function seek(t) {
+  function ramp(start, duration) {
+    const v = Math.min(1, Math.max(0, (t-start)/duration))
+    return v*v*(3-2*v)
+  }
+  const reveal = ramp(3.65,.52), finish = ramp(17,.52)
+  const fix = ramp(12.32,.38)
+  const mark = $('#wordmark')
+  show(mark,1-finish)
+  mark.style.color = t > 3.73 ? 'var(--paper)' : 'var(--blue)'
+  $('#note').style.color = t >= 17.45 ? 'var(--paper)' : 'var(--ink)'
+  wipe(line1,ramp(1.08,.34))
+  wipe(line2,ramp(1.27,.44))
+  wipe($('#board'),reveal)
+  wipe($('#end'),finish)
+  const [state, change] = t < 8.97 ? [0,4] : t < 12.49 ? [1,8.97] : [2,12.49]
+  const [kicker, headline, why] = copy[state]
+  $('#kicker').textContent = kicker
+  $('#headline').textContent = headline
+  $('#why span').textContent = why
+  const up = ramp(change,.31), down = ramp(state === 0 ? 8.79 : 12.28,.18) * (state !== 2)
+  move($('#copy'),0,55*(1-up-down))
+  show($('#copy'),up-down)
+  wipe($('#why svg'),ramp(change+.3,.38))
+  show(newMap,Math.min(1,fix * 2))
+  show(oldMap,Math.min(1,(1-fix) * 2))
+  show(tip,ramp(7.9,.18)-ramp(9.21,.25))
+  const p = ramp(7.9,.86), press = ramp(8.68,.1)-ramp(8.78,.12)
+  tip.style.transform = 'translate('+(x - 185*(1-p))+'px,'+(y + 290*(1-p)-75*Math.sin(p*Math.PI))+'px) scale('+(1-.26*press)+')'
+  show(ring,ramp(8.85,.03)-ramp(12.26,.16))
+  $('#ring path').style.strokeDasharray = ramp(8.85,.51) + ' 1'
+  wipe($('#focus'),ramp(9.26,.35))
+  show($('#end .logo'),ramp(17.28,.35))
+  wipe($('#end .sketch'),ramp(17.48,.35))
+  show($('#prompt'),ramp(17.64,.29))
+  show($('#url'),ramp(17.82,.31))
+}
+</script>
+</html>

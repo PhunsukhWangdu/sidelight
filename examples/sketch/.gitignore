@@ -1,0 +1,8 @@
+# Keep draft copy, pilot sheets and local bundles off the public branch.
+/patches/
+/launch/
+/pilot/
+/dist/
+/media/proof/
+__pycache__/
+.DS_Store

@@ -1,0 +1,420 @@
+{
+  "radar": {
+    "en": {
+      "question": "If I turn off Radar, do I save the space used by all those skills?",
+      "original": "A local Codex CLI debug input listed 120 skills. Their name and path lines occupied about 2,734 tokens, including about 19 for Radar’s own line. These lines list available skills. They do not contain the full instructions for each one. A separate, isolated comparison listed 113 skills. The lists matched character for character with reminders on and off. Enabling reminders added about 207 tokens, including the wrapper around the rules. Both observations estimate the length of a new chat input using o200k_base. They use different samples and cannot predict a fixed bill.",
+      "correction": "⑤ I just want quiet in this chat. I’m not trying to save context.",
+      "before": {
+        "conclusion": "Turning reminders off leaves the skill list in place.",
+        "map": {
+          "lang": "en",
+          "nodes": [
+            {
+              "id": 1,
+              "text": "Codex loads the skill list"
+            },
+            {
+              "id": 2,
+              "text": "Reminders on?",
+              "kind": "decision"
+            }
+          ],
+          "branches": [
+            {
+              "label": "Yes",
+              "nodes": [
+                {
+                  "id": 3,
+                  "text": "Load the reminder rules too"
+                }
+              ]
+            },
+            {
+              "label": "No",
+              "nodes": [
+                {
+                  "id": 4,
+                  "text": "Keep the list without the rules"
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "id": 5,
+              "text": "To shorten the list, check which skills are available.",
+              "kind": "action"
+            }
+          ]
+        },
+        "evidence": {
+          "5": "The list was identical in the on/off comparison. To shorten it, check which skills are available separately."
+        }
+      },
+      "after": {
+        "conclusion": "Turning reminders off leaves the skill list in place.",
+        "map": {
+          "lang": "en",
+          "nodes": [
+            {
+              "id": 1,
+              "text": "Codex loads the skill list"
+            },
+            {
+              "id": 2,
+              "text": "Reminders on?",
+              "kind": "decision"
+            }
+          ],
+          "branches": [
+            {
+              "label": "Yes",
+              "nodes": [
+                {
+                  "id": 3,
+                  "text": "Load the reminder rules too"
+                }
+              ]
+            },
+            {
+              "label": "No",
+              "nodes": [
+                {
+                  "id": 4,
+                  "text": "Keep the list without the rules"
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "id": 5,
+              "text": "Say “Pause skill reminders” in this chat.",
+              "kind": "action"
+            }
+          ]
+        },
+        "delta": "⑤ changes the action for this chat. The list still stays."
+      },
+      "evidence": [
+        "The 120-skill input counted names and paths only. Radar’s ≈19 tokens are part of the ≈2,734 total.",
+        "The on/off comparison held the 113-skill list constant.",
+        "In the 113-skill comparison the rules and wrapper added ≈207 tokens. Both runs used o200k_base to estimate new-chat input, with no fixed billing inference.",
+        "The same 113 names and paths appeared with reminders off.",
+        "A chat-level pause applies only here. It changes no global settings."
+      ]
+    },
+    "zh-CN": {
+      "question": "关掉 Radar，会不会把一百多个技能占的上下文也省掉？",
+      "original": "一份本机 Codex CLI 调试输入列出 120 个技能。名称和路径行合计约 2,734 tokens，其中 Radar 自己那行约 19 tokens。这里列出的是可用技能，没有载入每个技能的完整正文。另一次隔离对照有 113 个技能，打开和关闭自动提醒时清单逐字相同。开启提醒多约 207 tokens，包含规则包装。两次都用 o200k_base 估算新对话输入长度，样本不同，不能混算或据此推算固定账单。",
+      "correction": "⑤ 我的目的只是这回别打扰我，不是省上下文。",
+      "before": {
+        "conclusion": "关掉提醒后，技能清单仍然在。",
+        "map": {
+          "lang": "zh-CN",
+          "nodes": [
+            {
+              "id": 1,
+              "text": "Codex 载入可用技能清单"
+            },
+            {
+              "id": 2,
+              "text": "开启自动提醒？",
+              "kind": "decision"
+            }
+          ],
+          "branches": [
+            {
+              "label": "是",
+              "nodes": [
+                {
+                  "id": 3,
+                  "text": "额外载入提醒规则"
+                }
+              ]
+            },
+            {
+              "label": "否",
+              "nodes": [
+                {
+                  "id": 4,
+                  "text": "保留清单，不加提醒规则"
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "id": 5,
+              "text": "想缩减清单，另查可用技能设置",
+              "kind": "action"
+            }
+          ]
+        },
+        "evidence": {
+          "5": "开关对照里清单没变。要缩短清单，需要另外检查哪些技能可用。"
+        }
+      },
+      "after": {
+        "conclusion": "关掉提醒后，技能清单仍然在。",
+        "map": {
+          "lang": "zh-CN",
+          "nodes": [
+            {
+              "id": 1,
+              "text": "Codex 载入可用技能清单"
+            },
+            {
+              "id": 2,
+              "text": "开启自动提醒？",
+              "kind": "decision"
+            }
+          ],
+          "branches": [
+            {
+              "label": "是",
+              "nodes": [
+                {
+                  "id": 3,
+                  "text": "额外载入提醒规则"
+                }
+              ]
+            },
+            {
+              "label": "否",
+              "nodes": [
+                {
+                  "id": 4,
+                  "text": "保留清单，不加提醒规则"
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "id": 5,
+              "text": "在当前对话说「暂停技能提醒」",
+              "kind": "action"
+            }
+          ]
+        },
+        "delta": "⑤ 改为只暂停本次提醒，清单仍在的结论没变。"
+      },
+      "evidence": [
+        "120 个技能那次只统计名称和路径，Radar 约 19 tokens 已包含在约 2,734 tokens 内。",
+        "113 个技能那次只改变提醒开关，清单逐字相同。",
+        "113 个技能那次，提醒规则及包装多约 207 tokens。两次都用 o200k_base 估算新对话输入，不能据此推算固定账单。",
+        "关闭提醒后仍出现相同的 113 条清单记录。",
+        "“暂停技能提醒”只作用于当前对话，全局配置不变。"
+      ]
+    }
+  },
+  "rollout": {
+    "en": {
+      "question": "Can we expand the export rollout?",
+      "original": "The export feature has been running with a small group. For this review we count completed export attempts, so a person who exports several times can contribute more than one attempt. The latest trial had 200 attempts. Of those, 198 succeeded and 2 failed. The team uses a single rule for expanding the rollout. Pause only if the failure rate exceeds 1%. Otherwise, expand the rollout. Both failures count toward the rate, which is the number of failed attempts divided by all attempts in this trial.",
+      "correction": "③ Pause at 1% too. Change > to ≥.",
+      "before": {
+        "conclusion": "Expand the rollout. Exactly 1% is allowed.",
+        "map": {
+          "lang": "en",
+          "nodes": [
+            {
+              "id": 1,
+              "text": "2 of 200 exports failed"
+            },
+            {
+              "id": 2,
+              "text": "Failure rate = 1%"
+            },
+            {
+              "id": 3,
+              "text": "Failure rate > 1%?",
+              "kind": "decision"
+            }
+          ],
+          "branches": [
+            {
+              "label": "Yes",
+              "nodes": [
+                {
+                  "id": 4,
+                  "text": "Pause the rollout"
+                }
+              ]
+            },
+            {
+              "label": "No",
+              "nodes": [
+                {
+                  "id": 5,
+                  "text": "Expand the rollout"
+                }
+              ]
+            }
+          ],
+          "selected": 1
+        },
+        "evidence": {
+          "3": "“Pause only if the failure rate exceeds 1%” excludes equality."
+        }
+      },
+      "after": {
+        "conclusion": "Pause the rollout. Exactly 1% now triggers a stop.",
+        "map": {
+          "lang": "en",
+          "nodes": [
+            {
+              "id": 1,
+              "text": "2 of 200 exports failed"
+            },
+            {
+              "id": 2,
+              "text": "Failure rate = 1%"
+            },
+            {
+              "id": 3,
+              "text": "Failure rate ≥ 1%?",
+              "kind": "decision"
+            }
+          ],
+          "branches": [
+            {
+              "label": "Yes",
+              "nodes": [
+                {
+                  "id": 4,
+                  "text": "Pause the rollout"
+                }
+              ]
+            },
+            {
+              "label": "No",
+              "nodes": [
+                {
+                  "id": 5,
+                  "text": "Expand the rollout"
+                }
+              ]
+            }
+          ],
+          "selected": 0
+        },
+        "delta": "③ now includes equality, so the decision moves from ⑤ to ④.",
+        "evidence": {
+          "5": "Expansion now requires a rate below 1%. The trial does not qualify."
+        }
+      },
+      "evidence": [
+        "198 successes + 2 failures = 200 attempts. Each export counts separately.",
+        "2 ÷ 200 = 0.01 = 1%.",
+        "“Exceeds 1%” excludes equality. The correction adds it.",
+        "Take this path if the pause condition holds.",
+        "The original rule allows expansion at exactly 1%."
+      ]
+    },
+    "zh-CN": {
+      "question": "导出功能可以扩大试用吗？",
+      "original": "导出功能已经面向小范围用户开放，团队正在讨论是否扩大试用。这里采用导出次数作为统计口径，一个人多次导出会计为多次。本轮共完成 200 次导出，成功 198 次，失败 2 次。是否扩大试用只看本轮失败率。按原定规则，只有失败率超过 1% 才暂停扩大试用，其余情况均可扩大。本轮两次失败都计入分子，分母是本轮全部导出次数。",
+      "correction": "③ 等于 1% 也要暂停，把 > 改成 ≥。",
+      "before": {
+        "conclusion": "可以扩大试用，刚好 1% 仍达标。",
+        "map": {
+          "lang": "zh-CN",
+          "nodes": [
+            {
+              "id": 1,
+              "text": "200 次导出中有 2 次失败"
+            },
+            {
+              "id": 2,
+              "text": "失败率为 1%"
+            },
+            {
+              "id": 3,
+              "text": "失败率 > 1%？",
+              "kind": "decision"
+            }
+          ],
+          "branches": [
+            {
+              "label": "是",
+              "nodes": [
+                {
+                  "id": 4,
+                  "text": "暂停扩大试用"
+                }
+              ]
+            },
+            {
+              "label": "否",
+              "nodes": [
+                {
+                  "id": 5,
+                  "text": "扩大试用"
+                }
+              ]
+            }
+          ],
+          "selected": 1
+        },
+        "evidence": {
+          "3": "原文“只有失败率超过 1% 才暂停”不含等号。"
+        }
+      },
+      "after": {
+        "conclusion": "暂停扩大试用，1% 已触及暂停线。",
+        "map": {
+          "lang": "zh-CN",
+          "nodes": [
+            {
+              "id": 1,
+              "text": "200 次导出中有 2 次失败"
+            },
+            {
+              "id": 2,
+              "text": "失败率为 1%"
+            },
+            {
+              "id": 3,
+              "text": "失败率 ≥ 1%？",
+              "kind": "decision"
+            }
+          ],
+          "branches": [
+            {
+              "label": "是",
+              "nodes": [
+                {
+                  "id": 4,
+                  "text": "暂停扩大试用"
+                }
+              ]
+            },
+            {
+              "label": "否",
+              "nodes": [
+                {
+                  "id": 5,
+                  "text": "扩大试用"
+                }
+              ]
+            }
+          ],
+          "selected": 0
+        },
+        "delta": "③ 计入等号，结论从⑤扩大试用变为④暂停。",
+        "evidence": {
+          "5": "现在只有低于 1% 才能扩大试用，本次不符合。"
+        }
+      },
+      "evidence": [
+        "198 次成功加 2 次失败，共 200 次。按导出次数统计。",
+        "2 ÷ 200 = 0.01 = 1%。",
+        "原文“超过 1%”不含等号，纠正后包含等号。",
+        "满足暂停条件时走这条路。",
+        "按原规则，恰好 1% 可以扩大试用。"
+      ]
+    }
+  }
+}

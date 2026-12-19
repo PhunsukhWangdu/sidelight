@@ -1,6 +1,6 @@
 ![Sidelight · 侧光](assets/header.svg)
 
-[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[体验七段笔记写成的文章](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)　·　[本地安装 Weave](docs/weave/README.zh-CN.md#安装)
+[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Sketch](#sketch)　·　[体验七段笔记写成的文章](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)　·　[本地安装 Weave](docs/weave/README.zh-CN.md#安装)
 
 ## Skill Radar
 
@@ -88,6 +88,12 @@ $weave-notes 新建主题「提醒的开销」，收下这条问题，先别写�
 ```
 
 主题默认保存在 `~/.weave-notes/`。安装器只添加 Weave，保留已有技能和提醒规则。
+
+## Sketch
+
+**这一大段，到底要我决定什么？** 用 `$answer-map` 看一句结论和一张编号图。把③的“超过 1%”改成“达到 1%”，看看为什么“扩大试用”变成了“暂停”。
+
+[改一下③](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/rollout)　·　[看 Radar 案例](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/radar)　·　[安装与用法](examples/sketch/README.zh-CN.md)　·　[21 秒中文视频](https://github.com/PhunsukhWangdu/sidelight/raw/refs/heads/main/examples/sketch/media/sketch.zh-CN.mp4)
 
 ## Sidelight 的其他技能
 

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Compare a long answer with one numbered decision map. Change step ③ and see which conclusion follows.">
+<title>Sketch · Sidelight</title>
+<style id="renderer">
+.am{--ink:#142044;--line:#1645ed;--paper:#fff;--note:#e2ff54;--pale:#edf2ff;--edge:.115em;
+ width:100%;color:var(--ink);font:600 1em/1.32 "Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;
+ overflow-wrap:anywhere;text-align:left}
+.am *,.am *::before,.am *::after{box-sizing:border-box}
+.am-stack{display:flex;align-items:center;flex-direction:column;width:100%}
+.am-node{display:flex;align-items:center;gap:.56em;max-width:100%;width:fit-content;
+ font:inherit;color:inherit;text-align:inherit;background:var(--paper);border:var(--edge) solid var(--ink);
+ padding:.53em .8em;border-radius:.48em;position:relative}
+.am-num{display:grid;place-items:center;background:var(--ink);color:var(--paper);border-radius:50%;width:1.65em;height:1.65em;
+ flex:none;font:bold .92em/1 "Avenir Next","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+.am-text{min-width:0;white-space:pre-wrap;text-wrap:balance}
+.am-decision{border-radius:2em;background:var(--pale);border-color:var(--line)}
+.am-decision .am-num{background:var(--line)}
+.am-action,.am-selected .am-node{background:var(--note);color:#101b38;border-color:#101b38}
+.am-action .am-num,.am-selected .am-num{color:white;background:#101b38}
+.am-fault{border-style:double;border-width:.27em;border-radius:0}
+.am-unknown{border-style:dashed}
+.am-edge{position:relative;display:flex;align-items:center;justify-content:center;
+ min-height:1.32em;width:100%;padding:.35em 0 .62em}
+.am-edge::before{content:"";position:absolute;top:0;bottom:.28em;left:50%;border-left:var(--edge) solid var(--line);transform:translateX(-50%)}
+.am-edge::after{content:"";position:absolute;bottom:.02em;border:.3em solid transparent;
+ border-top:.42em solid var(--line);border-bottom:none}
+.am-edge.am-dashed::before{border-left-style:dashed}
+.am-caption{font-size:.86em;line-height:1.24;padding:.12em .5em;border-radius:.25em;text-align:center;
+ color:var(--line);background:var(--pale);z-index:1}
+.am-selected .am-caption{background:var(--note);color:#101b38;font-weight:750}
+.am-split{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));position:relative}
+.am-lane{position:relative;display:flex;align-items:center;flex-direction:column;padding-inline:.32em}
+.am-lane>.am-node{width:100%;justify-content:center;padding-inline:.56em;gap:.45em}
+.am-lane>.am-tail{border-left:var(--edge) solid var(--line);min-height:.68em;flex:1}
+.am-fork{padding-top:.66em}
+.am-fork::before{content:"";height:.66em;position:absolute;top:0;left:50%;border-left:var(--edge) solid var(--line)}
+.am-fork .am-lane::before,.am-join::after{content:"";position:absolute;top:0;left:50%;width:50%;border-top:var(--edge) solid var(--line)}
+.am-fork .am-lane+.am-lane::before{left:0}
+.am-join::after{top:100%;left:25%}
+.am-compare .am-caption{margin-bottom:.5em}
+@media(prefers-color-scheme:dark){
+ .am{--ink:#f2f5ff;--line:#b2c5ff;--paper:#18223c;--pale:#25345d}
+}</style>
+<style>
+:root{--bg:#fafaf5;--ink:#111a31;--muted:#485169;--blue:#1645ed;--link:#113fdd;--rule:#bac1cd;--accent:#e2ff54;--slab:#fff;--hair:#ffffff65;--mono:Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Avenir Next","PingFang SC","Microsoft YaHei",sans-serif}
+main,header,footer{width:min(1200px,93%);margin:auto}
+a,button{color:inherit;font:inherit;text-underline-offset:4px}
+button,summary{cursor:pointer}
+button{padding:0;border:0;background:none}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:4px}
+.board :focus-visible{outline-color:#ffef63}
+header,nav,.intro,.brand,.switch,.label,.bar,.response,footer,.meta{display:flex;align-items:center}
+header,footer,.intro,.bar,.response{justify-content:space-between;gap:16px}
+header{height:74px;border-bottom:1px solid var(--rule)}
+.brand{gap:9px;font-size:30px;letter-spacing:-1.05px;font-weight:800;font-style:italic;line-height:1}
+.brand svg{width:42px;color:var(--link);transform:rotate(-6deg)}
+nav{gap:24px;font-size:15px;font-weight:650}
+nav a{text-decoration:none}
+nav a:hover,footer a:hover{color:var(--link);text-decoration:underline}
+.language{border-bottom:1px solid}
+.intro{padding:24px 0;align-items:flex-end}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(35px,4.4vw,64px);line-height:1.04;letter-spacing:-.042em;font-weight:700;text-wrap:balance}
+h1 em{display:block;color:var(--link);font:italic 1.06em/1.04 Georgia,"Songti SC",serif;letter-spacing:-.048em}
+:lang(zh-CN) h1{font-size:clamp(32px,4.2vw,58px);letter-spacing:-.04em}
+:lang(zh-CN) h1 em{display:inline;font-weight:800;font-style:normal;font-family:inherit}
+.switch{flex:none;border-bottom:1px solid var(--rule);gap:20px}
+.switch button{line-height:1.4;padding:10px 2px;font-size:15px;color:var(--muted);font-weight:650;border-bottom:3px solid transparent}
+.switch button[aria-pressed=true]{color:var(--link);border-color:currentColor}
+.switch small,.label,.meta{font-family:var(--mono);font-size:12px;letter-spacing:.07em}
+.switch small{margin-right:.5em;font-weight:500}
+.spread{display:grid;grid-template-columns:43% 57%;border-radius:18px;overflow:hidden;box-shadow:0 9px 28px #08153b0c}
+.source{padding:26px clamp(22px,2.55vw,42px) 30px;border:1px solid var(--rule);border-right:0;border-radius:18px 0 0 18px;background:var(--slab);min-width:0}
+.bar{flex-wrap:wrap;min-height:26px}
+.label{gap:9px;text-transform:uppercase;font-weight:700}
+.source .bar{color:var(--muted)}
+.label:before{content:"";display:block;width:21px;height:2px;background:currentColor}
+h2{font-size:clamp(22px,2.05vw,30px);line-height:1.21;letter-spacing:-.022em;font-weight:700;text-wrap:balance}
+.source h2{margin:24px 0 18px}
+.source p{font-size:clamp(16px,1.23vw,18px);line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+:lang(zh-CN) .source p{line-height:1.85;letter-spacing:.02em}
+.source summary{list-style:none}
+.source summary::-webkit-details-marker{display:none}
+.source summary:after{content:"+";font:500 22px/1 var(--mono)}
+.source[open] summary:after{content:"−"}
+.prompt{margin-top:24px;padding-top:18px;border-top:1px dashed var(--rule);font-weight:650;font-size:16px}
+.prompt code{font:700 .96em var(--mono);color:var(--link)}
+.board{min-width:0;padding:26px clamp(20px,2.5vw,40px) 22px;background-color:var(--blue);color:white;
+ background-image:radial-gradient(#ffffff26 1px,transparent 1.1px);background-size:17px 17px;display:flex;flex-direction:column}
+.board .label{color:var(--accent)}
+.badge{border:1px solid var(--hair);padding:3px 9px;border-radius:100px;font-size:12px;color:white}
+.board h2{margin:15px 0 16px}
+#diagram{margin:auto;width:min(100%,30em);font-size:clamp(16px,1.29vw,19px)}
+.board .am{--line:#dee8ff;--pale:#eef2ff;--paper:#fff;--ink:#101c3f}
+.board .am-decision .am-num{background:#173dbc}
+.board .am-caption{color:#10308b}
+.board .am-selected .am-caption{color:#121e40}
+.board .am-node{border:2px solid transparent;box-shadow:0 2px 1px #09257145;transition:transform .18s}
+.board .am-node:hover{transform:translateY(-2px)}
+.board .am-node[aria-pressed=true]{outline:.16em solid var(--accent);outline-offset:.15em}
+.board .am-action,.board .am-selected .am-node{background:var(--accent)}
+#reason{margin:15px 0 0;padding:9px 13px;font-size:15px;color:#132152;background:#fafaf5;border-left:5px solid var(--accent)}
+#hint{font-size:13px;text-align:center;margin-top:12px;color:#f1f5ff}
+.response{margin-top:16px;padding-top:16px;border-top:1px solid var(--hair);font-weight:600;line-height:1.4}
+#change{background:var(--accent);color:#101c3f;flex:none;padding:12px 18px;border-radius:8px;font-weight:700}
+#change:hover{background:white}
+#change[aria-pressed=true]{background:none;border:1px solid currentColor;color:white}
+#change[aria-pressed=true]:hover{background:#09257170}
+footer{padding:22px 0 26px;color:var(--muted);font-size:14px}
+footer .meta{gap:12px;letter-spacing:0}
+footer a{font-weight:600}
+footer .get{color:var(--link);font-weight:700;text-decoration:underline}
+#setup{width:min(1200px,93%);margin:0 auto 2em;font-size:16px;padding:1.3em;background:var(--slab);border-left:4px solid var(--link);overflow-wrap:anywhere}
+#setup code{display:block;margin:.75em 0;font:600 .95em/1.5 var(--mono);color:var(--link)}
+@media(prefers-color-scheme:dark){
+ :root{--bg:#0f1424;--slab:#191f32;--ink:#f6f7fb;--muted:#c0c9dc;--link:#acc2ff;--rule:#47516b;--blue:#143ecf}
+}
+@media(min-width:901px){
+ .spread:has(.source:not([open])){grid-template-columns:1fr}
+ .source:not([open]){border:1px solid var(--rule);border-radius:18px 18px 0 0;padding-block:12px}
+}
+@media(max-width:900px){
+ .intro{flex-wrap:wrap;align-items:center;padding:20px 0}
+ .spread{grid-template-columns:1fr;overflow:visible;box-shadow:none}
+ .source{border:1px solid var(--rule);border-radius:14px 14px 0 0;padding:15px 22px}
+ .source[open]{padding-bottom:22px}
+ .board{border-radius:0 0 14px 14px;padding:20px 22px}
+ .source h2{margin:14px 0}
+ #diagram{font-size:17px}
+}
+@media(max-width:600px){
+ main,header,footer{width:94%}
+ header{height:59px}
+ .brand{font-size:24px;gap:4px}
+ .brand svg{width:33px}
+ nav{font-size:14px;gap:14px}
+ .intro{display:block;padding:20px 4px 12px}
+ h1{font-size:clamp(30px,8.55vw,46px)}
+ h1 em,:lang(zh-CN) h1 em{display:block}
+ .switch{margin-top:12px;gap:16px}
+ .switch button{font-size:14px}
+ .bar{gap:8px}
+ .label{font-size:11px;letter-spacing:.055em}
+ .source{padding:10px 14px}
+ .board{padding:14px 12px 18px}
+ .board h2{font-size:21px}
+ #diagram{font-size:clamp(14px,4.1vw,17px)}
+ .response{flex-wrap:wrap;gap:10px;font-size:15px}
+ #change{width:100%;padding:11px}
+ footer{flex-wrap:wrap;gap:10px;padding:18px 5px}
+ footer .meta{flex-wrap:wrap;gap:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #diagram.updated{animation:arrive .3s ease-out}
+ @keyframes arrive{from{transform:translateY(5px);opacity:.75}}
+}
+@media(prefers-reduced-motion:reduce){.board .am-node{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 46 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9C13 2 27 2 36 5L8 20L39 14L12 31Q21 29 40 31M33 24L41 31L32 37"/></svg>Sketch</div>
+  <nav><button class="language" id="language" lang="zh-CN">中文</button><a href="https://github.com/PhunsukhWangdu/sidelight">☆ Sidelight ↗</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <h1><span id="lead"></span> <em id="punch"></em></h1>
+    <div class="switch">
+      <button id="rollout"><small>01</small><span></span></button>
+      <button id="radar"><small>02</small><span>Radar</span></button>
+    </div>
+  </div>
+  <div class="spread">
+    <details class="source" open>
+      <summary class="bar"><span class="label" id="original"></span></summary>
+      <h2 id="question"></h2>
+      <p id="long"></p>
+      <div class="prompt"><code>$answer-map</code> <span id="prompt"></span></div>
+    </details>
+    <section class="board" aria-labelledby="verdict">
+      <div class="bar"><span class="label" id="status"></span><span class="badge" id="badge"></span></div>
+      <h2 id="verdict" aria-live="polite"></h2>
+      <div id="diagram"></div>
+      <p id="hint"></p>
+      <p id="reason" hidden aria-live="polite"></p>
+      <div class="response">
+        <p id="feedback" aria-live="polite"></p>
+        <button id="change"></button>
+      </div>
+    </section>
+  </div>
+  <noscript>Enable JavaScript for this offline demo. 请启用 JavaScript 查看本地演示。</noscript>
+</main>
+<footer>
+  <div class="meta"><a href="https://github.com/PhunsukhWangdu">PhunsukhWangdu</a> / <span id="scope"></span></div>
+  <button class="get" id="get" aria-expanded="false" aria-controls="setup"></button>
+</footer>
+<aside id="setup" hidden>
+  <p id="install"></p>
+  <code>node examples/sketch/install.cjs .</code>
+  <p id="invoke"></p>
+</aside>
+<script id="cases" type="application/json">{"radar":{"en":{"question":"If I turn off Radar, do I save the space used by all those skills?","original":"A local Codex CLI debug input listed 120 skills. Their name and path lines occupied about 2,734 tokens, including about 19 for Radar’s own line. These lines list available skills. They do not contain the full instructions for each one. A separate, isolated comparison listed 113 skills. The lists matched character for character with reminders on and off. Enabling reminders added about 207 tokens, including the wrapper around the rules. Both observations estimate the length of a new chat input using o200k_base. They use different samples and cannot predict a fixed bill.","correction":"⑤ I just want quiet in this chat. I’m not trying to save context.","before":{"conclusion":"Turning reminders off leaves the skill list in place.","evidence":{"5":"The list was identical in the on/off comparison. To shorten it, check which skills are available separately."},"diagram":"\u003cdiv class=\"am\" lang=\"en\">\u003cdiv class=\"am-stack\">\u003cbutton class=\"am-node am-step\" data-id=\"1\">\u003cspan class=\"am-num\">1\u003c/span>\u003cspan class=\"am-text\">Codex loads the skill list\u003c/span>\u003c/button>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-decision\" data-id=\"2\">\u003cspan class=\"am-num\">2\u003c/span>\u003cspan class=\"am-text\">◇ Reminders on?\u003c/span>\u003c/button>\u003cdiv class=\"am-split am-fork am-join\">\u003cdiv class=\"am-lane\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">Yes\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"3\">\u003cspan class=\"am-num\">3\u003c/span>\u003cspan class=\"am-text\">Load the reminder rules too\u003c/span>\u003c/button>\u003cdiv class=\"am-tail\">\u003c/div>\u003c/div>\u003cdiv class=\"am-lane\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">No\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"4\">\u003cspan class=\"am-num\">4\u003c/span>\u003cspan class=\"am-text\">Keep the list without the rules\u003c/span>\u003c/button>\u003cdiv class=\"am-tail\">\u003c/div>\u003c/div>\u003c/div>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-action\" data-id=\"5\">\u003cspan class=\"am-num\">5\u003c/span>\u003cspan class=\"am-text\">→ To shorten the list, check which skills are available.\u003c/span>\u003c/button>\u003c/div>\u003c/div>"},"after":{"conclusion":"Turning reminders off leaves the skill list in place.","delta":"⑤ changes the action for this chat. The list still stays.","diagram":"\u003cdiv class=\"am\" lang=\"en\">\u003cdiv class=\"am-stack\">\u003cbutton class=\"am-node am-step\" data-id=\"1\">\u003cspan class=\"am-num\">1\u003c/span>\u003cspan class=\"am-text\">Codex loads the skill list\u003c/span>\u003c/button>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-decision\" data-id=\"2\">\u003cspan class=\"am-num\">2\u003c/span>\u003cspan class=\"am-text\">◇ Reminders on?\u003c/span>\u003c/button>\u003cdiv class=\"am-split am-fork am-join\">\u003cdiv class=\"am-lane\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">Yes\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"3\">\u003cspan class=\"am-num\">3\u003c/span>\u003cspan class=\"am-text\">Load the reminder rules too\u003c/span>\u003c/button>\u003cdiv class=\"am-tail\">\u003c/div>\u003c/div>\u003cdiv class=\"am-lane\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">No\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"4\">\u003cspan class=\"am-num\">4\u003c/span>\u003cspan class=\"am-text\">Keep the list without the rules\u003c/span>\u003c/button>\u003cdiv class=\"am-tail\">\u003c/div>\u003c/div>\u003c/div>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-action\" data-id=\"5\">\u003cspan class=\"am-num\">5\u003c/span>\u003cspan class=\"am-text\">→ Say “Pause skill reminders” in this chat.\u003c/span>\u003c/button>\u003c/div>\u003c/div>"},"evidence":["The 120-skill input counted names and paths only. Radar’s ≈19 tokens are part of the ≈2,734 total.","The on/off comparison held the 113-skill list constant.","In the 113-skill comparison the rules and wrapper added ≈207 tokens. Both runs used o200k_base to estimate new-chat input, with no fixed billing inference.","The same 113 names and paths appeared with reminders off.","A chat-level pause applies only here. It changes no global settings."]},"zh-CN":{"question":"关掉 Radar，会不会把一百多个技能占的上下文也省掉？","original":"一份本机 Codex CLI 调试输入列出 120 个技能。名称和路径行合计约 2,734 tokens，其中 Radar 自己那行约 19 tokens。这里列出的是可用技能，没有载入每个技能的完整正文。另一次隔离对照有 113 个技能，打开和关闭自动提醒时清单逐字相同。开启提醒多约 207 tokens，包含规则包装。两次都用 o200k_base 估算新对话输入长度，样本不同，不能混算或据此推算固定账单。","correction":"⑤ 我的目的只是这回别打扰我，不是省上下文。","before":{"conclusion":"关掉提醒后，技能清单仍然在。","evidence":{"5":"开关对照里清单没变。要缩短清单，需要另外检查哪些技能可用。"},"diagram":"\u003cdiv class=\"am\" lang=\"zh-CN\">\u003cdiv class=\"am-stack\">\u003cbutton class=\"am-node am-step\" data-id=\"1\">\u003cspan class=\"am-num\">1\u003c/span>\u003cspan class=\"am-text\">Codex 载入可用技能清单\u003c/span>\u003c/button>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-decision\" data-id=\"2\">\u003cspan class=\"am-num\">2\u003c/span>\u003cspan class=\"am-text\">◇ 开启自动提醒？\u003c/span>\u003c/button>\u003cdiv class=\"am-split am-fork am-join\">\u003cdiv class=\"am-lane\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">是\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"3\">\u003cspan class=\"am-num\">3\u003c/span>\u003cspan class=\"am-text\">额外载入提醒规则\u003c/span>\u003c/button>\u003cdiv class=\"am-tail\">\u003c/div>\u003c/div>\u003cdiv class=\"am-lane\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">否\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"4\">\u003cspan class=\"am-num\">4\u003c/span>\u003cspan class=\"am-text\">保留清单，不加提醒规则\u003c/span>\u003c/button>\u003cdiv class=\"am-tail\">\u003c/div>\u003c/div>\u003c/div>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-action\" data-id=\"5\">\u003cspan class=\"am-num\">5\u003c/span>\u003cspan class=\"am-text\">→ 想缩减清单，另查可用技能设置\u003c/span>\u003c/button>\u003c/div>\u003c/div>"},"after":{"conclusion":"关掉提醒后，技能清单仍然在。","delta":"⑤ 改为只暂停本次提醒，清单仍在的结论没变。","diagram":"\u003cdiv class=\"am\" lang=\"zh-CN\">\u003cdiv class=\"am-stack\">\u003cbutton class=\"am-node am-step\" data-id=\"1\">\u003cspan class=\"am-num\">1\u003c/span>\u003cspan class=\"am-text\">Codex 载入可用技能清单\u003c/span>\u003c/button>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-decision\" data-id=\"2\">\u003cspan class=\"am-num\">2\u003c/span>\u003cspan class=\"am-text\">◇ 开启自动提醒？\u003c/span>\u003c/button>\u003cdiv class=\"am-split am-fork am-join\">\u003cdiv class=\"am-lane\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">是\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"3\">\u003cspan class=\"am-num\">3\u003c/span>\u003cspan class=\"am-text\">额外载入提醒规则\u003c/span>\u003c/button>\u003cdiv class=\"am-tail\">\u003c/div>\u003c/div>\u003cdiv class=\"am-lane\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">否\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"4\">\u003cspan class=\"am-num\">4\u003c/span>\u003cspan class=\"am-text\">保留清单，不加提醒规则\u003c/span>\u003c/button>\u003cdiv class=\"am-tail\">\u003c/div>\u003c/div>\u003c/div>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-action\" data-id=\"5\">\u003cspan class=\"am-num\">5\u003c/span>\u003cspan class=\"am-text\">→ 在当前对话说「暂停技能提醒」\u003c/span>\u003c/button>\u003c/div>\u003c/div>"},"evidence":["120 个技能那次只统计名称和路径，Radar 约 19 tokens 已包含在约 2,734 tokens 内。","113 个技能那次只改变提醒开关，清单逐字相同。","113 个技能那次，提醒规则及包装多约 207 tokens。两次都用 o200k_base 估算新对话输入，不能据此推算固定账单。","关闭提醒后仍出现相同的 113 条清单记录。","“暂停技能提醒”只作用于当前对话，全局配置不变。"]}},"rollout":{"en":{"question":"Can we expand the export rollout?","original":"The export feature has been running with a small group. For this review we count completed export attempts, so a person who exports several times can contribute more than one attempt. The latest trial had 200 attempts. Of those, 198 succeeded and 2 failed. The team uses a single rule for expanding the rollout. Pause only if the failure rate exceeds 1%. Otherwise, expand the rollout. Both failures count toward the rate, which is the number of failed attempts divided by all attempts in this trial.","correction":"③ Pause at 1% too. Change > to ≥.","before":{"conclusion":"Expand the rollout. Exactly 1% is allowed.","evidence":{"3":"“Pause only if the failure rate exceeds 1%” excludes equality."},"diagram":"\u003cdiv class=\"am\" lang=\"en\">\u003cdiv class=\"am-stack\">\u003cbutton class=\"am-node am-step\" data-id=\"1\">\u003cspan class=\"am-num\">1\u003c/span>\u003cspan class=\"am-text\">2 of 200 exports failed\u003c/span>\u003c/button>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"2\">\u003cspan class=\"am-num\">2\u003c/span>\u003cspan class=\"am-text\">Failure rate = 1%\u003c/span>\u003c/button>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-decision\" data-id=\"3\">\u003cspan class=\"am-num\">3\u003c/span>\u003cspan class=\"am-text\">◇ Failure rate &gt; 1%?\u003c/span>\u003c/button>\u003cdiv class=\"am-split am-fork\">\u003cdiv class=\"am-lane\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">Yes\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"4\">\u003cspan class=\"am-num\">4\u003c/span>\u003cspan class=\"am-text\">Pause the rollout\u003c/span>\u003c/button>\u003c/div>\u003cdiv class=\"am-lane am-selected\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">✓ No\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"5\">\u003cspan class=\"am-num\">5\u003c/span>\u003cspan class=\"am-text\">Expand the rollout\u003c/span>\u003c/button>\u003c/div>\u003c/div>\u003c/div>\u003c/div>"},"after":{"conclusion":"Pause the rollout. Exactly 1% now triggers a stop.","delta":"③ now includes equality, so the decision moves from ⑤ to ④.","evidence":{"5":"Expansion now requires a rate below 1%. The trial does not qualify."},"diagram":"\u003cdiv class=\"am\" lang=\"en\">\u003cdiv class=\"am-stack\">\u003cbutton class=\"am-node am-step\" data-id=\"1\">\u003cspan class=\"am-num\">1\u003c/span>\u003cspan class=\"am-text\">2 of 200 exports failed\u003c/span>\u003c/button>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"2\">\u003cspan class=\"am-num\">2\u003c/span>\u003cspan class=\"am-text\">Failure rate = 1%\u003c/span>\u003c/button>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-decision\" data-id=\"3\">\u003cspan class=\"am-num\">3\u003c/span>\u003cspan class=\"am-text\">◇ Failure rate ≥ 1%?\u003c/span>\u003c/button>\u003cdiv class=\"am-split am-fork\">\u003cdiv class=\"am-lane am-selected\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">✓ Yes\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"4\">\u003cspan class=\"am-num\">4\u003c/span>\u003cspan class=\"am-text\">Pause the rollout\u003c/span>\u003c/button>\u003c/div>\u003cdiv class=\"am-lane\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">No\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"5\">\u003cspan class=\"am-num\">5\u003c/span>\u003cspan class=\"am-text\">Expand the rollout\u003c/span>\u003c/button>\u003c/div>\u003c/div>\u003c/div>\u003c/div>"},"evidence":["198 successes + 2 failures = 200 attempts. Each export counts separately.","2 ÷ 200 = 0.01 = 1%.","“Exceeds 1%” excludes equality. The correction adds it.","Take this path if the pause condition holds.","The original rule allows expansion at exactly 1%."]},"zh-CN":{"question":"导出功能可以扩大试用吗？","original":"导出功能已经面向小范围用户开放，团队正在讨论是否扩大试用。这里采用导出次数作为统计口径，一个人多次导出会计为多次。本轮共完成 200 次导出，成功 198 次，失败 2 次。是否扩大试用只看本轮失败率。按原定规则，只有失败率超过 1% 才暂停扩大试用，其余情况均可扩大。本轮两次失败都计入分子，分母是本轮全部导出次数。","correction":"③ 等于 1% 也要暂停，把 > 改成 ≥。","before":{"conclusion":"可以扩大试用，刚好 1% 仍达标。","evidence":{"3":"原文“只有失败率超过 1% 才暂停”不含等号。"},"diagram":"\u003cdiv class=\"am\" lang=\"zh-CN\">\u003cdiv class=\"am-stack\">\u003cbutton class=\"am-node am-step\" data-id=\"1\">\u003cspan class=\"am-num\">1\u003c/span>\u003cspan class=\"am-text\">200 次导出中有 2 次失败\u003c/span>\u003c/button>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"2\">\u003cspan class=\"am-num\">2\u003c/span>\u003cspan class=\"am-text\">失败率为 1%\u003c/span>\u003c/button>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-decision\" data-id=\"3\">\u003cspan class=\"am-num\">3\u003c/span>\u003cspan class=\"am-text\">◇ 失败率 &gt; 1%？\u003c/span>\u003c/button>\u003cdiv class=\"am-split am-fork\">\u003cdiv class=\"am-lane\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">是\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"4\">\u003cspan class=\"am-num\">4\u003c/span>\u003cspan class=\"am-text\">暂停扩大试用\u003c/span>\u003c/button>\u003c/div>\u003cdiv class=\"am-lane am-selected\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">✓ 否\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"5\">\u003cspan class=\"am-num\">5\u003c/span>\u003cspan class=\"am-text\">扩大试用\u003c/span>\u003c/button>\u003c/div>\u003c/div>\u003c/div>\u003c/div>"},"after":{"conclusion":"暂停扩大试用，1% 已触及暂停线。","delta":"③ 计入等号，结论从⑤扩大试用变为④暂停。","evidence":{"5":"现在只有低于 1% 才能扩大试用，本次不符合。"},"diagram":"\u003cdiv class=\"am\" lang=\"zh-CN\">\u003cdiv class=\"am-stack\">\u003cbutton class=\"am-node am-step\" data-id=\"1\">\u003cspan class=\"am-num\">1\u003c/span>\u003cspan class=\"am-text\">200 次导出中有 2 次失败\u003c/span>\u003c/button>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"2\">\u003cspan class=\"am-num\">2\u003c/span>\u003cspan class=\"am-text\">失败率为 1%\u003c/span>\u003c/button>\u003cdiv class=\"am-edge\">\u003c/div>\u003cbutton class=\"am-node am-decision\" data-id=\"3\">\u003cspan class=\"am-num\">3\u003c/span>\u003cspan class=\"am-text\">◇ 失败率 ≥ 1%？\u003c/span>\u003c/button>\u003cdiv class=\"am-split am-fork\">\u003cdiv class=\"am-lane am-selected\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">✓ 是\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"4\">\u003cspan class=\"am-num\">4\u003c/span>\u003cspan class=\"am-text\">暂停扩大试用\u003c/span>\u003c/button>\u003c/div>\u003cdiv class=\"am-lane\">\u003cdiv class=\"am-edge\">\u003cspan class=\"am-caption\">否\u003c/span>\u003c/div>\u003cbutton class=\"am-node am-step\" data-id=\"5\">\u003cspan class=\"am-num\">5\u003c/span>\u003cspan class=\"am-text\">扩大试用\u003c/span>\u003c/button>\u003c/div>\u003c/div>\u003c/div>\u003c/div>"},"evidence":["198 次成功加 2 次失败，共 200 次。按导出次数统计。","2 ÷ 200 = 0.01 = 1%。","原文“超过 1%”不含等号，纠正后包含等号。","满足暂停条件时走这条路。","按原规则，恰好 1% 可以扩大试用。"]}}}</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('cases').textContent);
+const $=id=>document.getElementById(id);
+const narrow=matchMedia('(max-width:900px)');
+const source=document.querySelector('details');
+const words={
+ en:{lead:'Too much text.',punch:'Where’s the decision?',original:'Original answer',prompt:'Show me the decision in one diagram.',
+ language:'中文',rollout:'Export rollout',badge:'Simulated interaction',status:'Sketch',updated:'Updated map',
+ hint:'Select any step to see the evidence.',fix:'Correct',undo:'Undo',get:'Use Sketch in Codex ↓',
+ install:'From the root of a Sidelight checkout containing Sketch, use Node.js 18+ to install into that project. Replace the dot with another project path if needed.',
+ invoke:'Start a new chat in the target project. Try “$answer-map Show me the decision in the last answer.”',
+ radar:'Two local observations',example:'Illustrative rollout',why:'Evidence for step'},
+ 'zh-CN':{lead:'这一大段，',punch:'到底要我决定什么？',original:'原回答',prompt:'说人话，画给我看。',
+ language:'English',rollout:'扩大试用',badge:'模拟交互',status:'Sketch 简图',updated:'纠正后的简图',
+ hint:'点一个节点，单独看它的依据。',fix:'纠正',undo:'撤回纠正',get:'在 Codex 试用 ↓',
+ install:'在包含 Sketch 的 Sidelight 仓库根目录，用 Node.js 18 或以上版本运行。默认装到当前项目，换项目时把末尾的点改成目标项目路径。',
+ invoke:'在目标项目新开对话，试试“$answer-map 把刚才的回答画成一张图”。',
+ radar:'两次本机观测',example:'虚构的导出案例',why:'查看依据'}
+};
+let locale,example,changed;
+function write(id,s){$(id).textContent=s}
+function draw(){
+ const c=data[example][locale],w=words[locale],state=changed?c.after:c.before;
+ write('verdict',state.conclusion);
+ write('status',changed?w.updated:w.status);
+ write('feedback',changed?state.delta:'“'+c.correction+'”');
+ write('change',changed?'↶ '+w.undo:w.fix+(example==='radar'?' ⑤':' ③')+' →');
+ $('change').setAttribute('aria-pressed',String(changed));
+ // Only pre-rendered HTML from the escaping renderer goes into this slot.
+ $('diagram').innerHTML=state.diagram;
+ $('diagram').classList.toggle('updated',changed);
+ for(const node of $('diagram').querySelectorAll('button')){
+   node.setAttribute('aria-pressed','false');
+   node.setAttribute('aria-controls','reason');
+   node.title=w.why+' '+node.dataset.id;
+ }
+ $('hint').hidden=false;
+ $('reason').hidden=true;
+}
+function openExample(){
+ const parts=location.hash.slice(1).split('/');
+ locale=parts[0]==='zh-CN'?'zh-CN':'en';
+ example=parts[1]==='radar'?'radar':'rollout';
+ changed=parts[2]==='after';
+ const w=words[locale],c=data[example][locale];
+ document.documentElement.lang=locale;
+ document.title='Sketch · '+c.question;
+ for(const key of ['lead','punch','original','language','prompt','hint','badge','get','install','invoke'])write(key,w[key]);
+ $('language').lang=locale==='en'?'zh-CN':'en';
+ $('rollout').querySelector('span').textContent=w.rollout;
+ for(const id of ['rollout','radar'])$(id).setAttribute('aria-pressed',String(example===id));
+ write('question',c.question);
+ write('long',c.original);
+ write('scope',example==='radar'?w.radar:w.example);
+ draw();
+}
+function route(lang,id,after=false){
+ const hash='#'+lang+'/'+id+(after?'/after':'');
+ if(location.hash!==hash)location.hash=hash;
+}
+source.open=!narrow.matches;
+narrow.addEventListener('change',()=>{source.open=!narrow.matches});
+$('language').onclick=()=>route(locale==='en'?'zh-CN':'en',example,changed);
+for(const id of ['rollout','radar'])$(id).onclick=()=>route(locale,id);
+$('change').onclick=()=>route(locale,example,!changed);
+$('get').onclick=()=>{
+ $('setup').hidden=!$('setup').hidden;
+ $('get').setAttribute('aria-expanded',String(!$('setup').hidden));
+ if(!$('setup').hidden)$('setup').scrollIntoView({block:'nearest'});
+};
+$('diagram').onclick=event=>{
+ const target=event.target.closest('.am-node');
+ if(!target)return;
+ const expanded=target.getAttribute('aria-pressed')==='true';
+ for(const n of $('diagram').querySelectorAll('button'))n.setAttribute('aria-pressed',String(n===target&&!expanded));
+ const id=Number(target.dataset.id);
+ const content=data[example][locale];
+ write('reason',String.fromCodePoint(0x245f+id)+' '+(content[changed?'after':'before'].evidence?.[id]||content.evidence[id-1]));
+ $('reason').hidden=expanded;
+ $('hint').hidden=!expanded;
+};
+addEventListener('hashchange',openExample);
+openExample();
+</script>
+</body>
+</html>

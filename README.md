@@ -1,6 +1,6 @@
-![Sidelight · Skill Radar and Weave](assets/header.svg)
+![Sidelight · Skill Radar, Weave and Sketch](assets/header.svg)
 
-[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Explore the seven-note example](https://phunsukhwangdu.github.io/sidelight/weave/)　·　[Install Weave locally](docs/weave/README.md#install)
+[Skill Radar](#skill-radar)　·　[Weave](#weave)　·　[Sketch](#sketch)　·　[Explore the seven-note example](https://phunsukhwangdu.github.io/sidelight/weave/)　·　[Install Weave locally](docs/weave/README.md#install)
 
 ## Skill Radar
 
@@ -86,6 +86,14 @@ $weave-notes Start a topic called “Reminder overhead.” Save this question fo
 ```
 
 Weave keeps topic files under `~/.weave-notes/` by default. The installer leaves existing skills and reminder rules alone.
+
+## Sketch
+
+**Too much text. Where’s the decision?** Ask `$answer-map` for one sentence and a numbered diagram. Change step ③ from “above 1%” to “at least 1%” and watch the recommendation flip.
+
+[Try the correction](https://phunsukhwangdu.github.io/sidelight/sketch/)　·　[Install Sketch](examples/sketch/README.md#install)　·　[Does turning off Radar save context?](examples/sketch/README.md#change-one-step)　·　[中文](examples/sketch/README.zh-CN.md)
+
+[![Sketch changes a rollout decision from expand to pause after a correction to step 3. Simulated interaction.](examples/sketch/media/sketch.gif)](https://phunsukhwangdu.github.io/sidelight/sketch/)
 
 ## More from Sidelight
 

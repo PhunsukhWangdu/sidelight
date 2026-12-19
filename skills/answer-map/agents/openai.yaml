@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sketch"
+  short_description: "See the decision and correct one numbered step"
+  default_prompt: "Use $answer-map to show the conclusion, the decision and the step I should check."
