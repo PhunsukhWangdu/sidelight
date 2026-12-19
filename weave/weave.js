@@ -3,6 +3,23 @@
 const chinese = document.documentElement.lang === 'zh-CN'
 const label = (en, zh) => chinese ? zh : en
 
+// Both versions of the last sentence are part of this simulated example.
+const revise = document.getElementById('revise')
+const route = document.getElementById('route')
+const firstVersion = route.textContent
+const correction = document.getElementById('correction-note')
+const revisionStatus = document.getElementById('revision-status')
+revise.addEventListener('click', () => {
+  const apply = correction.hidden
+  correction.hidden = !apply
+  route.textContent = apply ? route.dataset.revised : firstVersion
+  route.classList.toggle('revised', apply)
+  revise.setAttribute('aria-expanded', String(apply))
+  revise.textContent = apply ? label('Show original', '查看初稿') : label('Add a correction', '补一条更正')
+  revisionStatus.textContent = apply ? label('Only the last sentence changed.', '只改了最后一句。') : label('See which sentence changes.', '看看哪一句会变。')
+  if (apply && correction.getBoundingClientRect().bottom > window.innerHeight) correction.scrollIntoView({ block: 'nearest' })
+})
+
 const evidence = document.getElementById('evidence')
 for (const link of document.querySelectorAll('[data-notes]')) {
   link.setAttribute('aria-haspopup', 'dialog')
