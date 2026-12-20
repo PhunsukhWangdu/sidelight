@@ -2,43 +2,46 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Primer · Write for beginners</title>
+<title>Primer · A Codex skill for writing beginner’s guides · Sidelight</title>
+<meta name="description" content="Give Primer a question or a draft and tell it who’s reading. It uses familiar examples to show how the idea works and when the answer changes.">
 <link rel="stylesheet" href="primer.css">
 <script defer src="demo.js"></script>
 <header class="mast wrap">
   <div class="wordmark"><svg class="mark" viewBox="0 0 54 48" aria-hidden="true">
 <path fill="currentColor" d="M2 10 25 15 25 45 2 38ZM28 15 52 10 52 38 28 45Z"/>
 <path fill="#94e5c4" d="M8 4 23 11 23 39 8 32ZM31 11 46 4 46 32 31 39Z"/>
-<path fill="currentColor" d="M12 0 25 9 25 39 12 29Z"/></svg>Primer</div><a class="byline" href="https://phunsukhwangdu.github.io/sidelight/">Sidelight</a>
-  <nav><a href="#read">Article</a><a href="#film">Watch</a><a href="#try">Install</a><a class="lang" href="zh-CN.html" lang="zh-CN">中文</a></nav>
+<path fill="currentColor" d="M12 0 25 9 25 39 12 29Z"/></svg>Primer</div><a class="byline" href="https://github.com/PhunsukhWangdu/sidelight">Sidelight ↗</a>
+  <nav><a href="#read">Sample article</a><a href="#try">Install</a><a class="lang" href="zh-CN.html" lang="zh-CN">中文</a><a class="star" href="https://github.com/PhunsukhWangdu/sidelight"><span aria-hidden="true">☆</span>Star on GitHub ↗</a></nav>
 </header>
 <main>
 <section class="wrap hero">
   <div class="pitch">
-    <p class="label">A writing skill for Codex</p>
-    <h1>Write for<br><em>beginners.</em></h1>
-    <p class="lead">Primer turns technical ideas into articles that start with a familiar example and build up to the underlying rule.</p>
-    <p class="promise">Try an example about repeated actions. Which button could make an email unread again if you tap it twice?</p>
-    <a href="#read" class="jump">Read the full piece <span>↓</span></a>
+    <p class="label">A writing skill for Codex · $write-primer</p>
+    <h1>Turn a technical<br>draft into a<br><em>beginner’s guide.</em></h1>
+    <p class="lead">Give Primer a question or a draft and tell it who’s reading. It uses familiar examples to show how the idea works and when the answer changes.</p>
+    <div class="actions"><a href="#try" class="jump">Install Primer ↓</a>
+    <a href="https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/write-primer">View skill on GitHub ↗</a></div>
   </div>
-  <section class="sheet" aria-label="Interactive example">
-    <div class="folio"><span class="issue"></span><span>Synthetic example</span><button id="reset"><svg width="19" height="19" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v6h6M3.3 9a8 8 0 1 1 1 7"/></svg>Reset</button></div>
-    <h2 id="task"></h2>
-    <p id="assume"></p>
-    <div id="steps"></div>
-    <div class="verdict" aria-live="polite" aria-atomic="true"><p id="hint"></p><button id="next" hidden></button></div>
-    <noscript>The buttons need JavaScript. The article below works without it.</noscript>
-  </section>
+  <div class="manuscript">
+    <div class="folio"><span>Draft excerpt</span><a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/examples/primer/articles/before.md">Full fictional draft ↗</a></div>
+    <blockquote>An operation f is idempotent if f(f(x)) = f(x) for every state x in its domain.</blockquote>
+    <p class="brief"><code>$write-primer</code> Rewrite this draft about idempotence for someone who uses email but has never written code.</p>
+    <div class="label">Rewritten opening</div>
+    <h2>Could a second tap mark your email unread again?</h2>
+    <p>You tap a button to mark an email as read, but your phone freezes before the blue dot disappears. You’re about to tap again when you hesitate. If the first tap worked, could the second one undo it?</p>
+    <a href="#read">Read the full article ↓</a>
+  </div>
 </section>
 <section class="paper" id="read"><div class="wrap spread">
-  <aside><div class="label">Before the edit</div>
-    <blockquote>An operation f is idempotent if f(f(x)) = f(x) for every state x in its domain.</blockquote>
-    <small>Synthetic draft · excerpt</small>
-    <div class="side-note">What does the second f do? Watch the blue dot.</div>
+  <aside><div class="label">One change worth a look</div>
+    <blockquote>“The system automatically swallows the second request.”</blockquote>
+    <small>Unverified claim in the draft</small>
+    <div class="side-note">A dot on a screen can’t tell you how many requests ran. Watch what happens to a colleague’s phone when both taps go through.</div>
+    <a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/examples/primer/articles/before.md">Compare with the draft ↗</a>
   </aside>
-  <article><p class="label">The article  /  01</p><h2>What happens if you tap “Mark as read” twice?</h2>
-  <p>You tap an unread message on your phone to mark it as read. The screen freezes. The blue dot is still there. Your finger hovers over the button. If the first tap went through, could tapping again bring the dot back?</p>
-<p>Make a prediction. Imagine two buttons, <strong>Mark as read</strong> and <strong>Toggle read status</strong>. Which one could undo your work?</p>
+  <article><p class="label">Sample article</p><h2>Could a second tap mark your email unread again?</h2>
+  <p>You tap a button to mark an email as read, but your phone freezes before the blue dot disappears. You’re about to tap again when you hesitate. If the first tap worked, could the second one undo it?</p>
+<p>That depends on the button. Imagine your inbox offers two choices, <strong>Mark as read</strong> and <strong>Toggle read status</strong>. Which would you feel comfortable tapping again?</p>
 <h3>Rewind the same message</h3>
 <p>Start each trial with the same unread message. Assume both taps go through, each sends the same instruction, and nobody changes the message in between. For now, watch just the blue dot that means unread.</p>
 <p>Tap <strong>Mark as read</strong>. The dot disappears. Tap again. The instruction is still “Leave this message read.” It already is. The dot stays gone.</p>
@@ -57,25 +60,46 @@
 <p><strong>Add 5</strong> gives you <strong>25, 30</strong>. Both routes finish at 30, but the comparison that matters is between taps one and two on the same button. Just one pair like 25 and 30 rules out idempotence. Getting 100 twice only tells you that you hit the ceiling.</p>
 <p>Back at the frozen screen, ask what that button actually does. If the first tap worked and you do it again, who else might notice?</p></details>
   <p class="source">This inbox is a simplified model. For the HTTP definition only, see <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2">RFC 9110 §9.2.2</a>.</p>
+  <div class="actions"><a class="jump" href="#try">Try Primer in Codex ↓</a><a href="https://github.com/PhunsukhWangdu/sidelight">Sidelight on GitHub ↗</a></div>
   </article>
 </div></section>
+<section class="wrap practice" id="practice">
+  <div class="pitch">
+    <p class="label">Reader exercise</p>
+    <h2>Does the idea travel?</h2>
+    <p>The article goes from an inbox to a volume control. Try both here to see why one repeated result can fool you.</p>
+    <p class="source">We built this exercise and the <a href="#film">24-second film</a> for this page. Primer itself writes the article.</p>
+  </div>
+  <section class="sheet" aria-label="Interactive exercise">
+    <div class="folio"><span class="issue"></span><span>Fictional inbox and volume controls</span><button id="reset"><svg width="19" height="19" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v6h6M3.3 9a8 8 0 1 1 1 7"/></svg>Reset</button></div>
+    <h2 id="task"></h2>
+    <p id="assume"></p>
+    <div id="steps"></div>
+    <div class="verdict" aria-live="polite" aria-atomic="true"><p id="hint"></p><button id="next" hidden></button></div>
+  </section>
+</section>
 <section id="film" class="screen"><div class="wrap reel">
   <div><p class="label">Short film  /  24 sec</p><h2>From a formula<br>to a finger tap.</h2>
     <p>Pause at the volume controls. Write down two numbers for each button.</p>
     <a href="media/primer.mp4">Open video ↗</a></div>
-  <video controls playsinline preload="none" poster="media/poster.jpg" width="1920" height="1080" aria-label="Primer demonstration">
+  <video controls playsinline preload="none" poster="media/poster.jpg" width="1920" height="1080" aria-label="Animation of the article example">
     <source src="media/primer.mp4" type="video/mp4">
     <track kind="captions" src="media/primer.vtt" srclang="en" label="English">
   </video>
 </div></section>
 <section id="try" class="wrap install"><p class="label">Sidelight &nbsp; / &nbsp; $write-primer</p>
-  <h2>Bring a question of your own.</h2>
-  <p>1. Download and unzip Sidelight. Open a terminal in sidelight-main. With Node.js 18+, install Primer once for all your projects.</p>
-  <pre>node bin/skill.cjs install write-primer</pre>
-  <p>2. Start a new Codex chat. Paste this question.</p>
-  <pre>$write-primer Two buses carry 10 and 30 people. Everyone rides the whole route. Why do the two buses average 20 riders, while the average rider reports 25 people on board including themselves?</pre>
-  <p><a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/examples/primer/README.md">Project-only install and removal ↗</a>　·　<a href="https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip">Download Sidelight ↓</a></p>
-  <p class="status">Public preview · Fictional inputs · No reader study yet · No license selected</p>
+  <h2>Install Primer for Codex</h2>
+  <p>1. <a href="https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip">Download Sidelight</a> and unzip it. Open a terminal in <code>sidelight-main</code> and run this once with Node.js 18 or later.</p>
+  <div class="snippet"><pre>node bin/skill.cjs install write-primer</pre><button class="copy" hidden>Copy</button></div>
+  <p>2. Open a new Codex chat. Paste this request, then add your draft.</p>
+  <div class="snippet"><pre>$write-primer Rewrite the draft below for someone new to the subject. Use an everyday example and explain when the conclusion would change.</pre><button class="copy" hidden>Copy</button></div>
+  <p><a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/examples/primer/README.md#install">Installation options and removal ↗</a></p>
 </section>
 </main>
+<footer><div class="wrap">
+  <div><a href="https://github.com/PhunsukhWangdu/sidelight">PhunsukhWangdu / sidelight ↗</a>
+  <p>If Primer helped you explain something, give Sidelight a ★ on GitHub.</p></div>
+  <a class="star" href="https://github.com/PhunsukhWangdu/sidelight"><span aria-hidden="true">☆</span>Star on GitHub ↗</a>
+</div><div class="wrap status"><span>Public preview · Fictional inputs · No reader study yet · No license selected</span>
+  <a href="../index.html">All Sidelight skills ↗</a></div></footer>
 </html>

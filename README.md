@@ -94,9 +94,9 @@ Seven notes include an early guess, two measurements and a correction. [Read the
 
 Primer turns a difficult topic or a technical draft into a beginner’s guide with examples and a question to check understanding.
 
-[Explore Primer](https://phunsukhwangdu.github.io/sidelight/primer/) · [Install](examples/primer/README.md#install) · [Read the rewrite](examples/primer/articles/read.md)
+[See the draft and rewrite](https://phunsukhwangdu.github.io/sidelight/primer/) · [Install](examples/primer/README.md#install) · [Read the rewrite](examples/primer/articles/read.md)
 
-[![Primer · Explaining repeated actions with familiar controls](docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/)
+[![Primer · Animation of the example in the rewritten article](docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/)
 
 ## Folio
 

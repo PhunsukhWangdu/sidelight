@@ -6,8 +6,8 @@ body {height:1080px;overflow:hidden;background-image:radial-gradient(#d5cfdd 1.1
 nav {font:28px var(--mono);gap:25px}
 nav strong {background:var(--mint);padding:9px 18px;font-weight:500}
 nav:lang(zh-CN) {font-family:var(--sans)}
-.hero {display:block;padding:0}
-.pitch,.paper,.screen,.install,.verdict,.folio {display:none}
+.practice.ready {display:block;padding:0}
+.hero,footer,.pitch,.paper,.screen,.install,.verdict,.folio {display:none}
 .sheet,#quote {position:fixed;top:173px;left:194px;width:1510px;height:677px;font-size:34px;padding:1.15em 1.5em 0 2.05em;box-shadow:10px 12px 0 -2px var(--paper),10px 12px,20px 24px 0 -2px #c8ecd9,20px 24px,26px 38px 46px -22px #29114338;border:2px solid var(--ink)}
 .sheet h2 {margin:0 0 .12em;font-size:2.03em;font-weight:bold}
 #assume {margin-bottom:.95em;font-size:.97em}

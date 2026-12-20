@@ -6,6 +6,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3] / 'docs/primer'
+REPO = 'https://github.com/PhunsukhWangdu/sidelight'
 
 
 def check_media(stem):
@@ -27,6 +28,18 @@ def exercise(page, zh, width):
     page.set_viewport_size({'width':width,'height':850})
     page.goto((ROOT / ('zh-CN.html' if zh else 'index.html')).as_uri())
     page.wait_for_load_state('networkidle')
+    for selector in ('nav .star', 'article a[href^="https://github.com"]', 'footer .star'):
+        link = page.locator(selector)
+        assert link.is_visible() and link.get_attribute('href') == REPO
+    assert page.locator('nav .star').bounding_box()['y'] < 100
+    assert '$write-primer' in page.locator('.brief').inner_text()
+    assert page.locator('.manuscript h2+p').inner_text() == page.locator('article h2+p').inner_text()
+    page.locator('.hero .jump').click()
+    assert page.url.endswith('#try')
+    assert page.locator('#try pre').first.inner_text() == 'node bin/skill.cjs install write-primer'
+    assert page.locator('#try pre').last.inner_text().startswith('$write-primer ')
+    page.locator('.manuscript a[href="#read"]').click()
+    assert page.url.endswith('#read')
     assert page.locator('article details p').first.is_hidden()
     page.locator('summary').click()
     assert '30' in page.locator('article details p').first.inner_text()

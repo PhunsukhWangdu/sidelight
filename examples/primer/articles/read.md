@@ -1,8 +1,8 @@
-# What happens if you tap “Mark as read” twice?
+# Could a second tap mark your email unread again?
 
-You tap an unread message on your phone to mark it as read. The screen freezes. The blue dot is still there. Your finger hovers over the button. If the first tap went through, could tapping again bring the dot back?
+You tap a button to mark an email as read, but your phone freezes before the blue dot disappears. You’re about to tap again when you hesitate. If the first tap worked, could the second one undo it?
 
-Make a prediction. Imagine two buttons, **Mark as read** and **Toggle read status**. Which one could undo your work?
+That depends on the button. Imagine your inbox offers two choices, **Mark as read** and **Toggle read status**. Which would you feel comfortable tapping again?
 
 ## Rewind the same message
 

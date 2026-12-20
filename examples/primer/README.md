@@ -2,13 +2,13 @@
 
 Primer turns a difficult topic or a technical draft into a beginner’s guide with examples and a question to check understanding.
 
-**Example** · What happens when you tap an email button twice?
+**In Codex** · Attach your draft and name the audience.
 
-[Try both buttons](https://phunsukhwangdu.github.io/sidelight/primer/)　·　[Read the article](articles/read.md)　·　[Watch 24 seconds](https://phunsukhwangdu.github.io/sidelight/primer/#film)　·　[中文](README.zh-CN.md)
+> `$write-primer` Rewrite this draft about idempotence for someone who uses email but has never written code.
+
+[See the draft and rewrite](https://phunsukhwangdu.github.io/sidelight/primer/) · [Read the article](articles/read.md) · [Install](#install) · [中文](README.zh-CN.md)
 
 [![Primer starts with an equation, compares two buttons on the same unread message, then asks you to predict two volume changes. Synthetic example.](../../docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/)
-
-`$write-primer` is a standalone writing skill for Codex. Bring a question or a specialist draft. Pick a reader. The test comes after the article ends. **Can the reader work out a new case and say when the answer changes?**
 
 ## One edit that matters
 
@@ -24,6 +24,8 @@ The [synthetic draft](articles/before.md) says a lit elevator button proves the 
 The interface is hypothetical. [RFC 9110 §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) covers HTTP methods. It does not establish how a particular inbox handles a retry.
 
 ## Install
+
+[See a rewrite](https://phunsukhwangdu.github.io/sidelight/primer/) · [Star Sidelight on GitHub](https://github.com/PhunsukhWangdu/sidelight)
 
 For all your projects, [download Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip), unzip it and open a terminal in `sidelight-main`. A current clone works too. With Node.js 18+ run this once.
 

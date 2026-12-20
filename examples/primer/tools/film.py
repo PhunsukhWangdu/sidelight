@@ -67,8 +67,9 @@ def capture(browser, zh, tmp):
         quote.id = 'quote'
         const text = document.querySelector('blockquote').cloneNode(true)
         text.innerHTML = text.innerHTML.replace('f(f(x)) = f(x)', '<mark>f(f(x)) = f(x)</mark>')
-        quote.append(document.querySelector('aside .label').cloneNode(true), text,
-                     document.querySelector('aside small').cloneNode(true))
+        const label = document.querySelector('.manuscript .folio span').cloneNode(true)
+        label.className = 'label'
+        quote.append(label, text)
         document.body.append(quote)
         document.querySelector('nav').innerHTML = pick('Synthetic example', '合成示例') + '<strong>$write-primer</strong>'
         const cap = document.createElement('div')

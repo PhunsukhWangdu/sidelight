@@ -2,13 +2,13 @@
 
 Primer 把复杂概念或专业稿件写成新手也能看懂的文章，用熟悉的例子讲清原理，再用新问题检验理解。
 
-**示例** · 同一个邮件按钮，连点两次会怎样？
+**在 Codex 里试试** · 附上草稿，说清楚你想写给谁看。
 
-[点两个按钮试试](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)　·　[读独立成稿](articles/read.zh-CN.md)　·　[看 24 秒短片](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film)　·　[English](README.md)
+> `$write-primer` 把这段讲幂等性的草稿写成科普文章，读者会用邮箱，没写过代码。
+
+[看原稿和成稿对照](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html) · [读独立成稿](articles/read.zh-CN.md) · [安装](#安装) · [English](README.md)
 
 [![从公式到邮件按钮，再换音量题。合成示例。](../../docs/primer/media/primer.zh-CN.gif)](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)
-
-`$write-primer` 是一项能单独使用的 Codex 写作技能。给它一句困惑、一份专业草稿，或者一个要做的决定。读完一遍，换一道题，读者能自己判断吗？哪条条件一改，答案也要跟着变？
 
 ## 看一次实际改稿
 
@@ -19,6 +19,8 @@ Primer 把复杂概念或专业稿件写成新手也能看懂的文章，用熟�
 [编辑说明与事实来源](articles/notes.zh-CN.md)　·　[只看问题](field/questions.zh-CN.md)　·　[参考答案与回改位置](tests/key.zh-CN.md)　·　[午餐预订，哪一分钟会出错？](https://phunsukhwangdu.github.io/sidelight/folio/samples/noon.zh-CN.html)　·　[公交车上的平均数](articles/bus.zh-CN.md)
 
 ## 安装
+
+[查看改写示例](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html) · [去 GitHub 给 Sidelight 加星](https://github.com/PhunsukhWangdu/sidelight)
 
 想在各个项目里使用，[下载 Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip)，解压后在终端进入 `sidelight-main`。已有最新仓库副本时，直接在根目录操作。用 Node.js 18 或更高版本运行一次。
 
