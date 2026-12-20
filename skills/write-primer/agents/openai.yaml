@@ -1,4 +1,4 @@
 interface:
   display_name: "Primer"
   short_description: "Turn notes and drafts into an article readers can follow"
-  default_prompt: "Use $write-primer to turn my material into a clear article for the intended reader. Preserve the facts and explain how the ideas connect."
+  default_prompt: "Use $write-primer to turn my material into a clear article for the intended reader. Explain the key ideas in my sources, how they work and how they connect."

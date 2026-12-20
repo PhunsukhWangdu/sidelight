@@ -1,10 +1,11 @@
-# Reviewing a draft
+# Reviewing the article
 
-Use these prompts privately. Deliver questions to readers only when asked for an exercise or review plan.
+Use the original assignment and sources as the baseline. A title and conclusion can agree while the whole draft answers a narrower question.
 
-- Read just the title and opening. Describe the expected article in one sentence. Compare that expectation with the main takeaway. If an anecdote has displaced the subject, restore the subject before refining the anecdote.
-- Trace each key action to its source and actor. Could someone unfamiliar with the people tell why they matter, who tried the method and where the writer starts drawing conclusions?
-- Read consecutive paragraphs without headings. Mark the first place you had to infer a missing fact, motive or change of scene. Repair that passage using the original material.
-- Remove a question, clever contrast or invented example. Keep it only if readers lose a useful explanation. For a guide, walk through the instructions. For a general claim, change one condition and check whether the conclusion survives.
+- **Coverage.** Summarize the actual lesson of each section in plain language. Compare those lessons with what would be lost if each original contribution disappeared. Restore important omissions using the source. Compress repeated lessons before adding length.
+- **Explanation.** Could a reader describe how the method changes an outcome and where it stops working? If the reader can only name the tool, supply the missing mechanism. If a second method sounds identical, explain the consequential difference or combine them.
+- **Focus.** In a technical overview, read the first and last paragraphs, then the joins. What subject do they keep returning to? If they follow a secondary example, rebuild them around the relationship between ideas even if every method appears somewhere in the body. In a case study, check instead that the evidence supports the conclusions drawn from events.
+- **Attribution.** Can the reader distinguish the people involved, their relevant work, the demonstrated result and the writer’s interpretation?
+- **Flow.** Locate the first place the reader has to guess why a paragraph follows. Restore the missing premise. Check whether a different example is necessary only after that repair.
 
-For a comparison, use the same reading task on both versions and note changes in audience or inputs. Separate self-review, simulations and observed feedback. Record who saw what and what remains untested. One response can locate a problem without establishing its frequency. Keep private feedback out of public examples.
+For comparisons, hold the brief, audience and input materials steady where possible. Separate self-review, model simulations and observed reader feedback. Identify who saw what and what remains untested. One response can locate a problem without establishing its frequency. Keep private feedback private. Provide exercises only when requested.
