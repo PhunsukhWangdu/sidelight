@@ -2,7 +2,7 @@
 
 [中文](README.zh-CN.md) · [Sidelight](../../README.md)
 
-**Does “by noon” include 12:00?** Ask [Paired Cases](#paired-cases) to expose a wrong decision with two examples. If a teammate cannot even run the example, use [First Run Review](#first-run-review) to find the first broken instruction.
+[Paired Cases](#paired-cases) tests a rule by changing one input at a time. [First Run Review](#first-run-review) follows a quickstart to find the first step a newcomer cannot complete.
 
 Both work independently. For either one, use Codex and Node.js 18+. [Download Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip), extract it and open the `sidelight-main` folder in your terminal. A current clone works too.
 

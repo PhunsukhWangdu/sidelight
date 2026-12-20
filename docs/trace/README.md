@@ -1,6 +1,8 @@
 # Trace · Show the step that changes the answer
 
-**Two people like the same post. How could the counter go from 10 to 11?** Ask Codex for a diagram, a playable explanation or a walkthrough you can pause and replay. Trace follows one example far enough to see where the outcome changes.
+Trace explains how a technical concept works with a diagram, a short video or an interactive walkthrough.
+
+**Example** · Two people like the same post. Why does the count go from 10 to 11?
 
 [Try the two likes](https://phunsukhwangdu.github.io/sidelight/trace/likes-en.html) · [25-second silent clip](https://phunsukhwangdu.github.io/sidelight/trace/likes-en.mp4) · [Editable SVG](likes-en.svg) · [Install](#install) · [中文](README.zh-CN.md)
 

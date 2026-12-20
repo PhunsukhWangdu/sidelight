@@ -1,8 +1,8 @@
 # Folio
 
-[简体中文](README.zh-CN.md) · [Read the finished article](https://phunsukhwangdu.github.io/sidelight/folio/read.html) · [Compare three editions](https://phunsukhwangdu.github.io/sidelight/folio/#compare) · [Get the sample ZIP](https://phunsukhwangdu.github.io/sidelight/folio/samples/mail.en.zip)
+Folio formats a finished article for mobile, GitHub and WeChat, adding diagrams while preserving your wording.
 
-**Put the picture where the question starts.** In this synthetic example, both buttons mark an unread email as read. Tap again. Only one undoes the first click. What happens if each click sends a notification?
+[简体中文](README.zh-CN.md) · [Read the finished article](https://phunsukhwangdu.github.io/sidelight/folio/read.html) · [Compare three editions](https://phunsukhwangdu.github.io/sidelight/folio/#compare) · [Get the sample ZIP](https://phunsukhwangdu.github.io/sidelight/folio/samples/mail.en.zip)
 
 [![Watch a draft turn into an illustrated mobile article. Synthetic example.](media/folio.gif)](https://phunsukhwangdu.github.io/sidelight/folio/#demo)
 

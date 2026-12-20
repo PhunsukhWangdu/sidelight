@@ -2,7 +2,7 @@
 
 [English](README.md) · [返回 Sidelight](../../README.zh-CN.md)
 
-**中午 12 点整下单，今天还能取餐吗？** 用 [Paired Cases](#paired-cases) 找出程序判断错的那一分钟。如果同事照着教程连例子都跑不起来，用 [First Run Review](#first-run-review) 找到第一处卡点。
+[Paired Cases](#paired-cases) 用两个只差一个条件的例子验证规则。[First Run Review](#first-run-review) 按新手视角试跑安装教程，找出第一处卡点。
 
 两个技能可以单独用。准备好 Codex 和 Node.js 18 或更高版本。[下载 Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip)，解压后在终端进入 `sidelight-main` 文件夹。已有最新仓库副本时直接在根目录操作。
 

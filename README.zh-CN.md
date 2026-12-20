@@ -1,21 +1,26 @@
 ![Sidelight · Codex skills](assets/header.svg)
 
-**按你想解决的问题选一个 Codex 技能。每个都能单独用。**
+Sidelight 收录了 8 个可单独安装的 Codex 技能，帮你找到合适的技能、梳理决策、讲解原理、写作排版和检查发布前的问题。
 
 [双语体验馆](https://phunsukhwangdu.github.io/sidelight/zh-CN.html) · [English](README.md) · [同一个例子，不同工具怎么用](examples/checks/README.zh-CN.md#one-minute) · [反馈问题](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
 
-| 要解决的问题 | 先看例子 | 拿到什么 | 安装 |
-| --- | --- | --- | --- |
-| 技能装了一堆，想不起该用哪个。 | **[Skill Radar](https://phunsukhwangdu.github.io/sidelight/assets/skill-radar.zh-CN.mp4)** | 任务变化时，提醒一句哪个技能有用。 | [`skill-radar`](#安装一次) |
-| AI 回答太长，到底怎么选？ | **[Sketch](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/rollout)** | 一句结论加一张可纠正的判断图。 | [`answer-map`](examples/sketch/README.zh-CN.md#安装) |
-| 一个原理想了半天还是没懂。 | **[Trace](https://phunsukhwangdu.github.io/sidelight/trace/zh-CN.html)** | 生成讲解图、动画或逐步演示。 | [`trace-concept`](docs/trace/README.zh-CN.md#安装) |
-| 资料散在几天的笔记和对话里。 | **[Weave](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)** | 分次收集笔记，整理成可追溯的初稿。 | [`weave-notes`](docs/weave/README.zh-CN.md#安装) |
-| 文章写得太专业，新手看不懂。 | **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)** | 从生活例子讲起，用新问题检验理解。 | [`write-primer`](examples/primer/README.zh-CN.md#安装) |
-| 稿子写完了，想排版和配图。 | **[Folio](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html)** | 给成稿排版，把图放在最需要的段落。 | [`layout-article`](docs/folio/README.zh-CN.md#安装) |
+| 技能 | 主要功能 | 安装 |
+| --- | --- | --- |
+| **[Skill Radar](https://phunsukhwangdu.github.io/sidelight/radar/zh-CN.html)** | 根据当前任务，提醒你一个已安装且用得上的技能，用一句话说明理由。普通小改动保持安静。 | [`skill-radar`](#安装一次) |
+| **[Sketch](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/rollout)** | 把冗长的 AI 回答浓缩成一句建议和一张带编号的决策图。想改哪一步，直接说编号。 | [`answer-map`](examples/sketch/README.zh-CN.md#安装) |
+| **[Trace](https://phunsukhwangdu.github.io/sidelight/trace/zh-CN.html)** | 把复杂的技术原理拆成几个步骤，生成讲解图、短视频或能暂停回放的互动演示。 | [`trace-concept`](docs/trace/README.zh-CN.md#安装) |
+| **[Weave](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)** | 按主题整理你主动保存的笔记和聊天片段，写成一篇能逐条核对来源的文章。 | [`weave-notes`](docs/weave/README.zh-CN.md#安装) |
+| **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)** | 把复杂概念或专业稿件写成新手也能看懂的文章，用熟悉的例子讲清原理，再用新问题检验理解。 | [`write-primer`](examples/primer/README.zh-CN.md#安装) |
+| **[Folio](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html)** | 为成稿排版，在难懂的段落配图，保留原文措辞，输出适合手机、GitHub 和微信公众号的版本。 | [`layout-article`](docs/folio/README.zh-CN.md#安装) |
+
+## 另外两个轻量检查工具
+
+- [Paired Cases](examples/checks/README.zh-CN.md#paired-cases) · 只改一个条件，用两个例子检查规则写对没有。
+- [First Run Review](examples/checks/README.zh-CN.md#first-run-review) · 按新手路线走一遍，找出第一处会卡住的步骤。
 
 ## 只安装你需要的技能
 
-准备 Git 和近期的 Node.js 长期支持版。以在所有 Codex 项目里使用 Trace 为例，在没有 `sidelight` 子目录的位置运行。
+**Skill Radar** 请用[专用安装命令](#安装一次)。其他技能请先准备 Git 和近期的 Node.js 长期支持版。以在所有 Codex 项目里使用 Trace 为例，在没有 `sidelight` 子目录的位置运行。
 
 ```sh
 git clone --depth 1 https://github.com/PhunsukhWangdu/sidelight.git
@@ -23,7 +28,7 @@ cd sidelight
 node bin/skill.cjs install trace-concept
 ```
 
-已有最新版仓库时，只需在根目录运行最后一行。换工具时把 `trace-concept` 换成表格最后一列中的名字。**新开 Codex 对话**，在名字前加 `$` 即可使用。
+已有最新版仓库时，只需在根目录运行最后一行。表内除 Radar 外的技能都可这样安装，把 `trace-concept` 换成表格最后一列中的名字。**新开 Codex 对话**，在名字前加 `$` 即可使用。
 
 ```text
 $trace-concept 两人同时点赞，为什么 10 个赞可能只变成 11 个？给我一张图和一个离线回放。
@@ -35,21 +40,74 @@ $trace-concept 两人同时点赞，为什么 10 个赞可能只变成 11 个？
 
 ## Skill Radar
 
-**装了很多技能，轮到要用却想不起名字？** 给 Codex 装一次，换项目也能用。任务进入新阶段时，Radar 会从当前对话里可用的技能中挑一个，用一句话说清楚为什么现在值得用。普通小改动就保持安静。
+Skill Radar 根据当前任务，提醒你一个已安装且用得上的技能，用一句话说明理由。普通小改动保持安静。
 
-[English](README.md)　·　[下载 15 秒中文演示](https://github.com/PhunsukhWangdu/sidelight/raw/refs/heads/main/assets/skill-radar.zh-CN.mp4)　·　[阅读技能指令](skills/skill-radar/SKILL.md)　·　[反馈体验](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
+[了解 Skill Radar](https://phunsukhwangdu.github.io/sidelight/radar/zh-CN.html) · [安装](#安装一次) · [关闭、恢复和卸载](#关闭恢复和卸载)
 
-> **你**　“连点两次支付，就会生成两笔订单。每次都能复现。”
->
-> **Radar**　“用 `$tdd` 先写个测试，验证双击只能生成一笔订单，再改支付逻辑。”
->
-> **你**　“把这个测试的名字改清楚。”
->
-> *继续改名，不再提醒。*
+[![Skill Radar · 复现问题时提醒，改名时保持安静](assets/skill-radar.gif)](https://phunsukhwangdu.github.io/sidelight/radar/zh-CN.html)
 
-视频中两个项目的加载结果来自 Codex 实测。对话是示例，假设当前已安装 `$tdd`。
+*两个项目的加载结果来自 Codex 实测。对话是已安装 $tdd 时的示例。*
+
+## Sketch
+
+Sketch 把冗长的 AI 回答浓缩成一句建议和一张带编号的决策图。想改哪一步，直接说编号。
+
+[了解 Sketch](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/rollout) · [安装](examples/sketch/README.zh-CN.md#安装)
+
+[![Sketch · 改动一个条件，查看决策变化](examples/sketch/media/sketch.gif)](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/rollout)
+
+## Trace
+
+Trace 把复杂的技术原理拆成几个步骤，生成讲解图、短视频或能暂停回放的互动演示。
+
+[了解 Trace](https://phunsukhwangdu.github.io/sidelight/trace/zh-CN.html) · [安装](docs/trace/README.zh-CN.md#安装) · [English video](https://phunsukhwangdu.github.io/sidelight/trace/media/lesson-en.mp4) · [中文视频](https://phunsukhwangdu.github.io/sidelight/trace/media/lesson-zh.mp4)
+
+[![Trace · 对比两种内存配置的逐步回放](docs/trace/media/trace.gif)](https://phunsukhwangdu.github.io/sidelight/trace/zh-CN.html)
+
+## Weave
+
+Weave 按主题整理你主动保存的笔记和聊天片段，写成一篇能逐条核对来源的文章。
+
+[了解 Weave](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html) · [安装](docs/weave/README.zh-CN.md#安装)
+
+[![Weave · 对照笔记核对成稿](assets/weave/weave.gif)](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)
+
+<details>
+<summary>试一句提示词</summary>
+
+```text
+$weave-notes 请根据下面三条笔记，给第一次带娃去湖边的家长写一段出行建议。南门离地铁站最近。南门到湖边要下三段台阶。走东门多花五分钟，一路都是平路。
+```
+
+笔记默认保存在 `~/.weave-notes/`。安装器只添加 Weave，保留已有技能和提醒规则。
+
+</details>
+
+<details>
+<summary>完整案例 · 把七段笔记写成一篇关于 Codex 技能提醒的新手指南</summary>
+
+[读成稿](examples/weave/article.md)　·　[看每句话的依据](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html#example)　·　[24 秒中文视频](assets/weave/weave.zh-CN.mp4)
+</details>
+
+## Primer
+
+Primer 把复杂概念或专业稿件写成新手也能看懂的文章，用熟悉的例子讲清原理，再用新问题检验理解。
+
+[了解 Primer](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html) · [安装](examples/primer/README.zh-CN.md#安装) · [读改写后的文章](examples/primer/articles/read.zh-CN.md)
+
+[![Primer · 用日常操作讲清重复请求](docs/primer/media/primer.zh-CN.gif)](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)
+
+## Folio
+
+Folio 为成稿排版，在难懂的段落配图，保留原文措辞，输出适合手机、GitHub 和微信公众号的版本。
+
+[了解 Folio](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html) · [安装](docs/folio/README.zh-CN.md#安装) · [对比排版](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html#compare)
+
+[![Folio · 把成稿排成带插图的手机版文章](docs/folio/media/folio.gif)](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html)
 
 ## 安装一次
+
+为所有 Codex 项目开启 **Skill Radar** 提醒。
 
 需要 Node.js 18 以上版本（含 18）、npm 和 Git。在任意目录执行下面这条命令。[安装器](bin/skill-radar.cjs)没有额外的运行时依赖。
 
@@ -105,58 +163,5 @@ RADAR_TEST_CODEX=1 node --test test/lifecycle.test.cjs
 
 集成测试会在两个临时项目里依次检查安装、关闭、恢复和卸载后，Codex 实际加载了哪些规则和技能。测试不会调用模型，具体提醒措辞会随对话变化。
 </details>
-
-## Trace
-
-**为什么多给一格内存，可能反而多缺一次页？** 最后一次读取前停下来猜结果，再切换规则验证。用 `$trace-concept` 把你想学的原理做成图、动画或可回放的演示。
-
-[动手改一次读取](https://phunsukhwangdu.github.io/sidelight/trace/zh-CN.html) · [安装 Trace](docs/trace/README.zh-CN.md#安装) · [English film](https://phunsukhwangdu.github.io/sidelight/trace/media/lesson-en.mp4) · [中文讲解](https://phunsukhwangdu.github.io/sidelight/trace/media/lesson-zh.mp4)
-
-[![Trace · FIFO · 3 vs 4](docs/trace/media/trace.gif)](https://phunsukhwangdu.github.io/sidelight/trace/zh-CN.html)
-
-## Weave
-
-**把几天里陆续记下的材料写成一篇文章。** 今天在 Codex 里贴一段聊天，明天再补一条亲身经历。等想写了，告诉 Weave 文章要给谁看。换个对话，报上主题名还能接着写，也可以只改其中一段。
-
-[看三条笔记怎么写成游园攻略](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html#start)　·　[安装 Weave](docs/weave/README.zh-CN.md#安装)　·　[使用指南](docs/weave/README.zh-CN.md)
-
-安装后，新开一个 Codex 对话试试。
-
-```text
-$weave-notes 请根据下面三条笔记，给第一次带娃去湖边的家长写一段出行建议。南门离地铁站最近。南门到湖边要下三段台阶。走东门多花五分钟，一路都是平路。
-```
-
-笔记默认保存在 `~/.weave-notes/`。安装器只添加 Weave，保留已有技能和提醒规则。
-
-<details>
-<summary>完整案例 · 把七段笔记写成一篇关于 Codex 技能提醒的新手指南</summary>
-
-[读成稿](examples/weave/article.md)　·　[看每句话的依据](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html#example)　·　[24 秒中文视频](assets/weave/weave.zh-CN.mp4)
-</details>
-
-## Sketch
-
-**这一大段，到底要我决定什么？** 用 `$answer-map` 看一句结论和一张编号图。把③的“超过 1%”改成“达到 1%”，看看为什么“扩大试用”变成了“暂停”。
-
-[改一下③](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/rollout)　·　[看 Radar 案例](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/radar)　·　[安装与用法](examples/sketch/README.zh-CN.md)　·　[21 秒中文视频](https://github.com/PhunsukhWangdu/sidelight/raw/refs/heads/main/examples/sketch/media/sketch.zh-CN.mp4)
-
-## Primer
-
-**收件箱卡住了。再点一下，未读的小蓝点会回来吗？** 用 `$write-primer` 把专业草稿写成给外行读的文章。读完一遍，换成调音量，你能自己判断第二下会发生什么吗？
-
-[试试两个按钮](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)　·　[读成稿](examples/primer/articles/read.zh-CN.md)　·　[改写前后](examples/primer/articles/notes.zh-CN.md)　·　[安装 Primer](examples/primer/README.zh-CN.md#安装)
-
-[![从合成定义到两次点击，再换一道音量题。](docs/primer/media/primer.zh-CN.gif)](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)
-
-## Folio
-
-**读到哪儿容易卡住，图就画在哪儿。** 把写好的稿子交给 `$layout-article`。切换同一篇文章的三个版本，原话都在。多一张图，就看清了第二次点击的区别。
-
-[读成稿](https://phunsukhwangdu.github.io/sidelight/folio/read.zh-CN.html)　·　[前后对比](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html#compare)　·　[安装 Folio](docs/folio/README.zh-CN.md#安装)　·　[22 秒中文演示](https://phunsukhwangdu.github.io/sidelight/folio/media/folio.zh-CN.mp4)
-
-## 另外两个轻量检查工具
-
-- [Paired Cases](examples/checks/README.zh-CN.md#paired-cases) · 只改一个条件，用两个例子检查规则写对没有。
-- [First Run Review](examples/checks/README.zh-CN.md#first-run-review) · 按新手路线走一遍，找出第一处会卡住的步骤。
 
 公开预览，暂未选择许可证。欢迎[用脱敏小例子反馈问题](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)。

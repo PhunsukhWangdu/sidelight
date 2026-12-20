@@ -1,6 +1,8 @@
 # Trace · 看清结果从哪一步开始不同
 
-**两个人同时点赞，为什么点赞数可能只从 10 变成 11？** 在 Codex 里问一个技术问题，Trace 可以给你一张原理图、一段讲解视频，或一份能暂停、回看、改条件的演示。
+Trace 把复杂的技术原理拆成几个步骤，生成讲解图、短视频或能暂停回放的互动演示。
+
+**示例** · 两个人同时点赞，为什么点赞数可能只从 10 变成 11？
 
 [亲手试试两次点赞](https://phunsukhwangdu.github.io/sidelight/trace/likes-zh.html) · [25 秒无声短片](https://phunsukhwangdu.github.io/sidelight/trace/likes-zh.mp4) · [可编辑 SVG](likes-zh.svg) · [安装](#安装) · [English](README.md)
 

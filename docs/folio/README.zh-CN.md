@@ -1,8 +1,8 @@
 # Folio
 
-[English](README.md) · [读图文成稿](https://phunsukhwangdu.github.io/sidelight/folio/read.zh-CN.html) · [切换同稿三个版本](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html#compare) · [下载中文样例 ZIP](https://phunsukhwangdu.github.io/sidelight/folio/samples/mail.zip)
+Folio 为成稿排版，在难懂的段落配图，保留原文措辞，输出适合手机、GitHub 和微信公众号的版本。
 
-**读到哪儿容易卡住，图就画在哪儿。** 这篇合成案例从一封未读邮件开始。两个按钮点一下，邮件都变成已读。再点一次，哪个会变回去？如果每次点击还会发通知呢？
+[English](README.md) · [读图文成稿](https://phunsukhwangdu.github.io/sidelight/folio/read.zh-CN.html) · [切换同稿三个版本](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html#compare) · [下载中文样例 ZIP](https://phunsukhwangdu.github.io/sidelight/folio/samples/mail.zip)
 
 [![看一篇原稿如何变成适合手机阅读的图文成稿，合成案例。](media/cover.zh-CN.png)](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html#demo)
 

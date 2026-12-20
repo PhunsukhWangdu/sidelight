@@ -41,14 +41,14 @@ def build(zh):
     title, body = article('read').split('\n\n', 1)
     question, answer = body.split('\n---\n')
     dense = article('before').split('\n\n')[1].split('。' if zh else '. ')[0] + t('.', '。')
-    concept = t('What if you <br>tap <em>twice?</em>', '再点一下，<br>会<em>怎样？</em>')
+    concept = t('Write for<br><em>beginners.</em>', '写给<em>新手</em><br>也能看懂。')
     mark_name = f'<div class="wordmark">{mark}Primer</div>'
     sample = t('Synthetic example', '合成示例')
     html = f'''<!doctype html>
 <html lang="{lang}">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Primer · {t('What if you tap twice?', '再点一下，会怎样？')}</title>
+<title>Primer · {t('Write for beginners', '把难懂的概念写成入门文章')}</title>
 <link rel="stylesheet" href="primer.css">
 <script defer src="demo.js"></script>
 <header class="mast wrap">
@@ -60,8 +60,8 @@ def build(zh):
   <div class="pitch">
     <p class="label">{t('A writing skill for Codex','为普通读者写作的 Codex 技能')}</p>
     <h1>{concept}</h1>
-    <p class="lead">{t('Your inbox freezes. If the first tap went through, which button could bring the blue dot back?', '收件箱卡住了。要是第一下已经成功，再点哪个按钮，会把未读的小蓝点点回来？')}</p>
-    <p class="promise">{t('Primer turns a difficult idea into an article. The test comes one example later. Can you work it out on your own?', 'Primer 把难懂的概念写成一篇文章。读完一遍，换一道题，你能自己判断吗？')}</p>
+    <p class="lead">{t('Primer turns technical ideas into articles that start with a familiar example and build up to the underlying rule.', 'Primer 从读者熟悉的情境讲起，一步步引出原理，把专业内容写成入门文章。')}</p>
+    <p class="promise">{t('Try an example about repeated actions. Which button could make an email unread again if you tap it twice?', '试读这篇讲重复操作的文章。连点两次，哪个按钮会让邮件变回未读？')}</p>
     <a href="#read" class="jump">{t('Read the full piece','读完整篇文章')} <span>↓</span></a>
   </div>
   <section class="sheet" aria-label="{t('Interactive example','互动示例')}">

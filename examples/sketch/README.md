@@ -1,6 +1,6 @@
 # Sketch
 
-**Too much text. Where’s the decision?** Ask `$answer-map` for a one-sentence answer and a numbered diagram. Correct a step to see what changes.
+Sketch condenses a long AI answer into a recommendation and a numbered diagram you can correct step by step.
 
 **[Skill source](../../skills/answer-map) · [Install guide](#install)** · [Try the interactive demo](https://phunsukhwangdu.github.io/sidelight/sketch/) · [Try a correction](#change-one-step) · [中文指南](README.zh-CN.md) · [21-second video](https://github.com/PhunsukhWangdu/sidelight/raw/refs/heads/main/examples/sketch/media/sketch.en.mp4)
 

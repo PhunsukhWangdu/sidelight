@@ -22,5 +22,6 @@ for(const file of tracked){
       .replaceAll('../../examples/weave/','https://github.com/PhunsukhWangdu/sidelight/blob/main/examples/weave/')
   }
   if(/^docs\/[^/]+\.html$/.test(file))body=body.toString().replaceAll('../assets/skill-radar','assets/skill-radar')
+  if(file.startsWith('docs/radar/') && file.endsWith('.html')) body=body.toString().replaceAll('../../assets/skill-radar','../assets/skill-radar')
   fs.writeFileSync(to,body)
 }

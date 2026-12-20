@@ -72,7 +72,7 @@ function build(zh, read) {
     return i === 3 ? paragraph + '\n  ' + figure : paragraph;
   }).join('\n  ');
 
-  const title = read ? blocks[0].slice(2) : t('Put the picture where the question starts.', '读到哪儿容易卡住，图就画在哪儿。');
+  const title = read ? blocks[0].slice(2) : t('Article layout and illustration', '文章排版与配图');
   const intro = t(
     'Folio lays out your draft for mobile, keeps your words intact and draws the figures that help readers follow along.',
     'Folio 保留你的原话，把文章排成适合手机阅读的版式。遇到容易混淆的地方，它会画张图帮读者看明白。'
@@ -109,7 +109,7 @@ function build(zh, read) {
     <div class="spread">
       <section class="pitch">
         <p class="stamp">${t('A Codex skill for writers', '给写作者的 Codex 技能')}</p>
-        <h1>${t('Put the <em>picture</em><br>where the<br>question starts.', '读到哪儿<br>容易卡住，<br><em>图</em>就画在哪儿。')}</h1>
+        <h1>${t('Lay out and<br><em>illustrate</em><br>your article.', '为文章排版，<br>给难点<em>配图</em>。')}</h1>
         <p class="intro">${intro}</p>
         <div class="links">
           <a class="primary" href="${reader}">${t('Read the article', '打开图文成稿')} →</a>

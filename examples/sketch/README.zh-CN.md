@@ -1,6 +1,6 @@
 # Sketch
 
-**这一大段，到底要我决定什么？** 用 `$answer-map` 看一句结论和一张编号图。哪里有问题，直接指着编号改。
+Sketch 把冗长的 AI 回答浓缩成一句建议和一张带编号的决策图。想改哪一步，直接说编号。
 
 **[技能源码](../../skills/answer-map) · [安装指南](#安装)** · [在线改图](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/radar) · [English](README.md) · [21 秒中文演示](https://github.com/PhunsukhWangdu/sidelight/raw/refs/heads/main/examples/sketch/media/sketch.zh-CN.mp4)
 

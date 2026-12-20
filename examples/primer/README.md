@@ -1,6 +1,8 @@
 # Primer
 
-**Your inbox freezes. If the first tap worked, could the second bring the blue dot back?**
+Primer turns a difficult topic or a technical draft into a beginner’s guide with examples and a question to check understanding.
+
+**Example** · What happens when you tap an email button twice?
 
 [Try both buttons](https://phunsukhwangdu.github.io/sidelight/primer/)　·　[Read the article](articles/read.md)　·　[Watch 24 seconds](https://phunsukhwangdu.github.io/sidelight/primer/#film)　·　[中文](README.zh-CN.md)
 

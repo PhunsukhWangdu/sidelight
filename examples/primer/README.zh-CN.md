@@ -1,6 +1,8 @@
 # Primer
 
-**收件箱卡住了。要是第一下已经成功，再点一下，会把未读的小蓝点点回来吗？**
+Primer 把复杂概念或专业稿件写成新手也能看懂的文章，用熟悉的例子讲清原理，再用新问题检验理解。
+
+**示例** · 同一个邮件按钮，连点两次会怎样？
 
 [点两个按钮试试](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)　·　[读独立成稿](articles/read.zh-CN.md)　·　[看 24 秒短片](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film)　·　[English](README.md)
 
