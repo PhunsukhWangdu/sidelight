@@ -1,19 +1,6 @@
 'use strict'
 const zh = document.documentElement.lang === 'zh-CN'
 const pick = (en, cn) => zh ? cn : en
-const choices = document.querySelector('.choices')
-const buttons = choices.querySelectorAll('button')
-choices.hidden = false
-for (const button of buttons) {
-  button.onclick = () => {
-    for (const item of buttons) {
-      const selected = item === button
-      item.setAttribute('aria-pressed', String(selected))
-      document.getElementById(item.getAttribute('aria-controls')).hidden = !selected
-    }
-  }
-}
-
 for (const button of document.querySelectorAll('.copy')) {
   if (!navigator.clipboard?.writeText) continue
   button.hidden = false
@@ -33,16 +20,6 @@ for (const button of document.querySelectorAll('.copy')) {
     }
     setTimeout(() => { button.textContent = label }, 2200)
   }
-}
-
-const sample = document.querySelector('#read')
-function showSample() {
-  if (location.hash === '#read' || location.hash === '#texts') sample.open = true
-}
-showSample()
-window.addEventListener('hashchange', showSample)
-for (const link of document.querySelectorAll('a[href="#read"]')) {
-  link.addEventListener('click', () => { sample.open = true })
 }
 
 const video = document.querySelector('#film video')
