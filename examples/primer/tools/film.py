@@ -1,34 +1,125 @@
-"""Capture the two interactive pages, score the taps and export video, captions and loops."""
+"""Render a 30-second, illustrated Codex workflow from the same draft as the site."""
+from html import escape
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from io import BytesIO
+import re
 import subprocess
 import wave
 
 import numpy as np
 from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
+from sample import Example, MARK, REPO, SITE
 
-ROOT = Path(__file__).resolve().parents[3] / 'docs/primer'
-MEDIA = ROOT / 'media'
-FPS, LENGTH, RATE = 24, 24, 48000
-# Click order is shared by the on-screen pointer, the live DOM and the score.
-CLICKS = [(3.85, 0), (5.35, 0), (7.45, 1), (9.05, 1), (12.6, 2), (18.9, 0)]
+MEDIA = SITE / 'media'
+FPS, LENGTH, RATE = 24, 30, 48000
 CUES = [
-    (0, 'What does the second f actually do?', '第二个 f 到底做了什么？'),
-    (3, 'Same unread message. Watch the blue dot.', '同一封未读邮件，盯住小蓝点。'),
-    (5, 'Mark it as read again. The dot stays gone.', '再设一次已读，蓝点没回来。'),
-    (7, 'Rewind. This time, flip the current state.', '回到未读。这回，每点一下就翻转一次。'),
-    (9, 'The second tap brings the dot back.', '第二下，蓝点又回来了。'),
-    (10.7, 'Only “Mark as read” is idempotent for this flag.', '只看标记，“设为已读”是幂等的。'),
-    (12.6, 'Volume starts at 20. Which button is idempotent?', '音量从 20 开始。哪个按钮幂等？'),
-    (15.7, 'Predict both numbers for each button.', '先想一想，每一行会填哪两个数？'),
-    (18.9, 'Set to 30 always gives 30. Add 5 gives 25, then 30.', '设为 30，始终是 30。增加 5，先到 25，再到 30。'),
-    (21.7, 'Compare taps one and two on the same button.', '要比的是同一个按钮的两次结果。'),
+    (0, 'Start with a draft that assumes too much.', '这段话，第一次写纪要的人能看懂吗？'),
+    (4.5, 'Attach the draft in Codex. Tell Primer who will read it and why.', '在 Codex 附上草稿，告诉 Primer 写给谁、读完要会做什么。'),
+    (10.5, 'Read the new opening. A colleague needs an answer.', '看改写后的开头。销售在等你的答复。'),
+    (16, 'Compare the titles. What would make you keep reading?', '对照两个标题。哪个更让你想读下去？'),
+    (20.5, 'The abstract advice becomes three questions you can use.', '再看结尾。抽象的核验要求，变成了三个能直接问的问题。'),
+    (26, 'Find the install guide and star Sidelight on GitHub.', '去 GitHub 查看安装方法。喜欢 Primer，欢迎给 Sidelight 加星。'),
 ]
 
 
 def stamp(t):
     return f'00:00:{t:06.3f}'
+
+
+def scenes(sample):
+    t = sample.t
+    draft, article = sample.draft, sample.article
+    def card(label, title, text):
+        return f'<aside><div class="file">{label}</div><h2>{escape(title)}</h2><p>{escape(text)}</p></aside>'
+    def spread(label, headline, paper):
+        return f'<section><small>{label}</small><h1>{headline}</h1></section>{paper}'
+    yield spread('01 &nbsp; / &nbsp; '+t('The draft','原稿'),
+                 t('Who’s this<br>draft <em>for?</em>', '这篇草稿<br>写给<em>谁看？</em>'),
+                 card(t('Draft excerpt','草稿节选'), draft[0], draft[1]))
+    yield f'''<div class="composer"><div class="file">{t('New chat in Codex','新建 Codex 对话')}</div>
+        <div class="badge">+ &nbsp; meeting-draft{sample.ext}.md</div>
+        <p><code>$write-primer</code> <span class="type">{escape(sample.request)}</span></p>
+        <div class="row">{t('Draft attached','已附上原稿')}<div class="send">↑</div></div></div>'''
+    yield spread('02 &nbsp; / &nbsp; '+t('The article','成稿节选'),
+                 t('Give readers<br>a <em>reason</em><br>to care.', '让读者<br>有理由<br><em>读下去。</em>'),
+                 card(t('Primer  /  Opening','Primer  /  文章开头'), article[0], article[1]))
+    for k in (0, 2):
+        name, i, j, _ = sample.edits[k]
+        result = re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>', escape(article[j]))
+        if k == 2:
+            result = '<strong>'+result.split('<strong>')[1].split('</strong>')[0]+'</strong>'
+        yield f'''<div class="edit"><div class="body">
+          <section><div class="file">{t('Draft','原稿')} &nbsp; / &nbsp; {name}</div><p>{escape(draft[i])}</p></section>
+          <aside><div class="file">Primer &nbsp; / &nbsp; {name}</div>
+          <h2 class="{'long' if k else ''}">{result}</h2></aside></div></div>'''
+    yield f'''<div class="end">{MARK}<h1>{t('Install from the Sidelight folder.', '在 Sidelight 目录安装 Primer。')}</h1>
+           <code>node bin/skill.cjs install write-primer</code><p>{REPO.removeprefix('https://')} ↗</p></div>'''
+
+
+def capture(browser, sample):
+    page = browser.new_page(viewport={'width':1920, 'height':1080})
+    style = Path(__file__).with_name('film.css').read_text()
+    frames = {}
+    for k, content in enumerate(scenes(sample)):
+        start, *captions = CUES[k]
+        page.set_content(f'''<!doctype html><html lang="{sample.lang}"><style>{style}</style>
+        <header><b>{MARK}Primer</b><nav>{sample.t('Illustrative example','示例演示')}<i>$write-primer</i></nav></header>
+        <main>{content}</main><footer>{captions[sample.zh]}</footer></html>''')
+        page.evaluate("document.fonts.ready")
+        assert page.evaluate("""() => [...document.querySelectorAll('main *,footer')].every(el=>{
+          const r=el.getBoundingClientRect()
+          return r.x>=0 && r.right<=1920 && (el.tagName==='FOOTER' ? el.scrollHeight<=142 : r.top>=154 && r.bottom<=935)
+        })"""), (sample.lang,k)
+        # Measure each word or glyph on its final line for incremental typing.
+        selector = '.type' if k == 1 else ('aside h2' if k in (0,2,3,4) else 'code')
+        rects = page.locator(selector).evaluate("""el=>{
+          const range=document.createRange()
+          range.selectNodeContents(el)
+          return [...range.getClientRects()].map(r=>[r.left,r.top,r.width,r.height])
+        }""")
+        image = Image.open(BytesIO(page.screenshot())).convert('RGB')
+        send = page.locator('.send').bounding_box() if k == 1 else None
+        frames[start] = image, rects, send
+    page.close()
+    return frames
+
+
+def animate(frames, t):
+    start = max(v for v in frames if v<=t)
+    base, rects, send = frames[start]
+    age = t-start
+    img = base.copy()
+    draw = ImageDraw.Draw(img)
+    if start == 4.5:
+        progress = min(1,max(0,(age-.35)/2.65))
+        left = progress*sum(r[2] for r in rects)
+        for x,y,w,h in rects:
+            if left < w:
+                edge = round(x+max(0,left))
+                draw.rectangle((edge,round(y),round(x+w)+2,round(y+h)),fill='#fffdf6')
+                if left>=0:
+                    draw.line((edge,y,edge,y+h),fill='#321c4b',width=4)
+            left -= w
+        if 5.05<age<5.75:
+            r = 47+int((age-5.05)*33)
+            x = send['x'] + send['width']/2
+            y = send['y'] + send['height']/2
+            draw.ellipse((x-r,y-r,x+r,y+r),outline='#378969',width=4)
+    elif start in (0,10.5,16):
+        x,y,w,h = rects[-1]
+        width = int(w*min(1,max(0,(age-.45)/1.1)))
+        if width:
+            draw.line((x,y+h+3,x+width,y+h-3),fill='#429574',width=8)
+    if start and age<.38:
+        prev = frames[max(v for v in frames if v<start)][0]
+        edge = round(1920*(1-age/.38)**3)
+        if edge:
+            img.paste(prev.crop((0,0,edge,1080)),(0,0))
+            draw.rectangle((edge,0,edge+14,1080),fill='#98e6c3')
+    draw.rectangle((0,0,round(1920*t/LENGTH),7),fill='#42a684')
+    return img
 
 
 def sound(path):
@@ -41,101 +132,25 @@ def sound(path):
         x = 2 * np.pi * freq * t
         y = (np.sin(x) + .21*np.sin(2.005*x) + .09*np.sin(3*x)) * envelope * amp
         out[i:i+len(t)] += y[:,None]*np.array([1-pan, 1+pan])
-    for t, notes in [(0,[196,294,370]), (3,[220,330,392]), (6,[247,370,440]),
-                     (9,[196,294,392]), (12.6,[147,220,330]), (15.7,[165,247,294]),
-                     (18.9,[196,294,370]), (21.7,[147,294,440])]:
-        for j, f in enumerate(notes):
-            note(t + .14*j, f, 2.25, .115, 1.65, (j-1)*.2)
-    for j, (t, _) in enumerate(CLICKS):
-        note(t, 1100, .075, .27, 54)
-        note(t+.029, 520, .09, .15, 40)
-        note(t+.09, [587,587,587,392,494,784][j], .8, .14, 5, .12)
-    for i in range(3):
-        note(16.1 + i*.88, 988, .25, .055, 19)
+    chords = [(196,294,370), (220,330,392), (247,370,440), (196,294,392),
+              (147,220,330), (165,247,294), (196,294,370), (147,294,440)]
+    for i in range(15):
+        for j, f in enumerate(chords[i%8]):
+            note(2*i+.14*j, f, 2.25, .105, 1.65, (j-1)*.2)
+    for t, *_ in CUES:
+        note(t+.38, 784, 1.2, .09, 4)
+    for i in range(14):
+        note(4.9+i*.19, 610+i%4*75, .08, .036, 44)
     out[-RATE:] *= np.linspace(1,0,RATE)[:,None]
     with wave.open(str(path),'wb') as file:
         file.setparams((2,2,RATE,0,'NONE',''))
         file.writeframes((out*32500).clip(-32767,32767).astype('<i2').tobytes())
 
 
-def capture(browser, zh, tmp):
-    page = browser.new_page(viewport={'width':1920,'height':1080}, reduced_motion='reduce')
-    page.goto((ROOT / ('zh-CN.html' if zh else 'index.html')).as_uri())
-    page.add_style_tag(path=Path(__file__).with_name('film.css'))
-    page.evaluate('''() => {
-        const quote = document.createElement('div')
-        quote.id = 'quote'
-        const text = document.querySelector('blockquote').cloneNode(true)
-        text.innerHTML = text.innerHTML.replace('f(f(x)) = f(x)', '<mark>f(f(x)) = f(x)</mark>')
-        const label = document.querySelector('.manuscript .folio span').cloneNode(true)
-        label.className = 'label'
-        quote.append(label, text)
-        document.body.append(quote)
-        document.querySelector('nav').innerHTML = pick('Synthetic example', '合成示例') + '<strong>$write-primer</strong>'
-        const cap = document.createElement('div')
-        cap.id = 'caption'
-        document.body.append(cap)
-    }''')
-    frames, positions = {}, []
-    for t in sorted({a for a,*_ in CUES} | {a for a,_ in CLICKS}):
-        page.locator('#quote').evaluate('(el,hide) => el.hidden=hide', t>=3)
-        for tick,row in CLICKS:
-            if t != tick:
-                continue
-            node = page.locator('#next') if row==2 else page.locator('.line button').nth(row)
-            if row==2:
-                node.evaluate('el => el.click()')
-                positions.append(None)
-            else:
-                box = node.bounding_box()
-                positions.append((int(box['x']+box['width']*.86),int(box['y']+box['height']*.64)))
-                node.click()
-            page.mouse.move(0,0)
-        caption = [cue[1+zh] for cue in CUES if cue[0]<=t][-1]
-        page.locator('#caption').evaluate('(el,s) => el.textContent=s', caption)
-        assert page.evaluate('''() => ['#caption', '#quote', '.sheet'].every(s => {
-          const e=document.querySelector(s)
-          return e.scrollHeight<=e.clientHeight && e.scrollWidth<=e.clientWidth
-        })'''), (zh,t)
-        path = tmp / f'{t}.png'
-        page.screenshot(path=path)
-        frames[t] = Image.open(path).convert('RGB')
-    page.close()
-    return frames, positions
-
-
-def overlay(t, frame, positions):
-    # Paint at 2x for antialiased pointer and ripple edges.
-    layer = Image.new('RGBA',(420,420))
-    pen = ImageDraw.Draw(layer)
-    for (click,_), pos in zip(CLICKS,positions):
-        dt = t - click
-        if not pos or not -.47 <= dt < .51:
-            continue
-        ease = min(1, (.5 - abs(dt))*4)
-        x,y = pos[0]+int(30*(1-ease)**2),pos[1]+int(55*(1-ease)**2)
-        if 0 <= dt < .44:
-            r = int(34+dt*315)
-            pen.ellipse((190-r,190-r,190+r,190+r),outline=(46,201,151,int(255*(1-dt/.44))),width=11)
-        scale = 1.72 if -.025 <= dt <= .09 else 2
-        coords = [(190+int(a*scale),190+int(b*scale)) for a,b in
-                  [(0,0),(4,55),(16,41),(30,67),(42,61),(28,36),(48,35),(0,0)]]
-        pen.polygon(coords,fill=(165,245,213,int(255*ease)))
-        pen.line(coords,fill=(37,16,61,int(255*ease)),width=7,joint='curve')
-        ink = layer.resize((210,210),Image.Resampling.LANCZOS)
-        frame.paste(ink,(x-95,y-95),ink)
-    draw = ImageDraw.Draw(frame)
-    draw.rectangle((0,0,round(1920*t/LENGTH),8),fill='#321c4b')
-    if 15.7 <= t < 18.9:
-        half = int(450*(18.9-t)/3.2)
-        draw.rectangle((960-half,1045,960+half,1052),fill='#98e6c3')
-    return frame
-
-
 def export(browser, zh, tmp):
     stem = 'primer.zh-CN' if zh else 'primer'
-    frames, pos = capture(browser,zh,tmp)
-    frames[9.05].save(MEDIA / ('poster' + ('.zh-CN' if zh else '') + '.jpg'),quality=92)
+    frames = capture(browser,Example(zh))
+    frames[10.5][0].save(MEDIA / ('poster' + ('.zh-CN' if zh else '') + '.jpg'),quality=92)
     lines = ['WEBVTT\n']
     for i,cue in enumerate(CUES):
         end = CUES[i+1][0] if i+1 < len(CUES) else LENGTH
@@ -145,26 +160,19 @@ def export(browser, zh, tmp):
     mp4 = MEDIA / f'{stem}.mp4'
     cmd = ['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080',
            '-r',str(FPS),'-i','-','-i',str(tmp/'sound.wav'),'-i',str(vtt),
-           '-map','0:v','-map','1:a','-map','2:s','-c:v','libx264','-crf','17','-preset','veryfast',
-           '-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-c:s','mov_text','-metadata:s:s:0',
+           '-map','0:v','-map','1:a','-map','2:s','-c:v','libx264','-crf','19','-preset','veryfast',
+           '-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-c:s','mov_text','-metadata:s:s:0',
            'language='+('zho' if zh else 'eng'),'-movflags','+faststart',str(mp4)]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as stream:
         for i in range(FPS*LENGTH):
             t = i/FPS
-            k = max(k for k in frames if k<=t)
-            img = frames[k].copy()
-            if k in (3,12.6) and t-k < .29:
-                prev = frames[max(v for v in frames if v<k)]
-                shift = int(1920*(1-(t-k)/.29)**3)
-                img.paste(prev.crop((1920-shift,0,1920,1080)),(0,0))
-                img.paste(frames[k],(shift,0))
-            stream.stdin.write(overlay(t,img,pos).tobytes())
+            stream.stdin.write(animate(frames,t).tobytes())
         stream.stdin.close()
         if stream.wait():
             raise RuntimeError("FFmpeg failed")
-    # Palette after scaling. The loop keeps the full thinking interval.
+    # Palette after scaling. The loop keeps the full product workflow.
     subprocess.run(['ffmpeg','-loglevel','error','-y','-i',str(mp4),'-filter_complex',
-        'fps=8,scale=832:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=100[p];[b][p]paletteuse=dither=none:diff_mode=rectangle',
+        'fps=6,scale=880:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=100[p];[b][p]paletteuse=dither=none:diff_mode=rectangle',
         '-loop','0',str(MEDIA / f'{stem}.gif')],check=True)
 
 

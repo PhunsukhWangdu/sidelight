@@ -2,26 +2,13 @@
 
 Primer turns a difficult topic or a technical draft into a beginner’s guide with examples and a question to check understanding.
 
-**In Codex** · Attach your draft and name the audience.
+[Watch the 30s demo](https://phunsukhwangdu.github.io/sidelight/primer/#film) · [Draft](articles/meeting-draft.md) · [Full article](articles/meeting.md) · [Install](#install) · [中文](README.zh-CN.md)
 
-> `$write-primer` Rewrite this draft about idempotence for someone who uses email but has never written code.
+> `$write-primer` Rewrite this draft for someone sharing AI meeting notes for the first time. Show what to check before hitting send.
 
-[See the draft and rewrite](https://phunsukhwangdu.github.io/sidelight/primer/) · [Read the article](articles/read.md) · [Install](#install) · [中文](README.zh-CN.md)
+[![Primer · Attach a draft in Codex, name the reader and compare the rewrite](../../docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/#film)
 
-[![Primer starts with an equation, compares two buttons on the same unread message, then asks you to predict two volume changes. Synthetic example.](../../docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/)
-
-## One edit that matters
-
-The [synthetic draft](articles/before.md) says a lit elevator button proves the system swallowed a duplicate request. A light tells you very little about how many requests ran. The [rewrite](articles/read.md) lets both taps go through. A single dot disappears, yet a colleague gets two notifications. Now the reader has a reason to ask which effects count.
-
-| Try it | Look for |
-| --- | --- |
-| [Predict the next tap](https://phunsukhwangdu.github.io/sidelight/primer/#read) | Could two buttons end at 30 and still behave differently? |
-| [Test a lunch deadline](https://phunsukhwangdu.github.io/sidelight/folio/samples/noon.html) | Which minute makes the sign and the app disagree? |
-| [Switch to bus passengers](articles/bus.zh-CN.md) · Chinese | Who gets a vote in an average? Try the restaurant puzzle. |
-| [Inspect the evidence](../../skills/write-primer/references/methods.md) · Chinese | Separate research, standards, writing exercises and editorial choices. |
-
-The interface is hypothetical. [RFC 9110 §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) covers HTTP methods. It does not establish how a particular inbox handles a retry.
+The fictional draft opens with “Semantic fidelity in AI-generated meeting summaries.” Primer gives the reader a colleague waiting for a launch date. At the end, the reader has three questions to ask before sending the next summary.
 
 ## Install
 
@@ -45,16 +32,26 @@ Skip the command above. From the Sidelight root, run `node examples/primer/tools
 Start a **new Codex chat** in the project and try one message at a time.
 
 ```text
-$write-primer Two buses carry 10 and 30 people. Everyone rides the entire route. Why does the average bus carry 20 people, while the average rider counts 25 people on board including themselves? Explain it to a child and give them a new case to solve.
+$write-primer Rewrite this draft for someone sharing AI meeting notes for the first time. Show what to check before hitting send.
+
+Semantic fidelity in AI-generated meeting summaries
+
+Compression can omit preconditions and alter the level of commitment. Verify key conclusions against the original statements before distribution.
+
+For example, someone said, “If the tests pass on Thursday, we could let two customers try it on Friday.” The AI notes say, “Launch on Friday.” Nobody approved the plan.
+
+Review the date, scope and decision status. Flag unresolved items.
 ```
 
-Look for two votes in the calculation by bus and forty votes in the riders’ calculation. Ask what happens when both buses have 20 riders.
+Read the result as a new colleague. Is it clear that Friday was a proposal? Which words would you check against the transcript? The exact wording can vary.
 
 ```text
 $write-primer Rewrite this guide for a first-time user. Keep paragraph three verbatim. Give each step a visible check. [Paste your draft.]
 ```
 
 By default you get an article and necessary sources. Ask for a test, a second audience or a new example where you got stuck. Check claims before publishing. A fluent explanation can still miss a condition.
+
+More examples · [Technical rewrite](articles/read.md) · [Averages on a bus](articles/bus.zh-CN.md) (Chinese)
 
 ## What was checked
 

@@ -1,29 +1,46 @@
-/* 1920 × 1080 camera view. The sheet, example and buttons are the live page. */
-body {height:1080px;overflow:hidden;background-image:radial-gradient(#d5cfdd 1.15px, transparent 1.2px);background-size:26px 26px}
-.mast {height:124px;width:1690px;padding:0;max-width:none;border-width:2px}
-.wordmark {font-size:64px}
-.byline {font-size:26px;padding-left:32px;margin-left:32px}
-nav {font:28px var(--mono);gap:25px}
-nav strong {background:var(--mint);padding:9px 18px;font-weight:500}
-nav:lang(zh-CN) {font-family:var(--sans)}
-.practice.ready {display:block;padding:0}
-.hero,footer,.pitch,.paper,.screen,.install,.verdict,.folio {display:none}
-.sheet,#quote {position:fixed;top:173px;left:194px;width:1510px;height:677px;font-size:34px;padding:1.15em 1.5em 0 2.05em;box-shadow:10px 12px 0 -2px var(--paper),10px 12px,20px 24px 0 -2px #c8ecd9,20px 24px,26px 38px 46px -22px #29114338;border:2px solid var(--ink)}
-.sheet h2 {margin:0 0 .12em;font-size:2.03em;font-weight:bold}
-#assume {margin-bottom:.95em;font-size:.97em}
-.headers {font-size:.83em;margin-top:.8em}
-.line {min-height:5.35em;border-width:2px}
-.line button {font-size:1.03em;box-shadow:0 5px 0 #160a26;border-radius:7px}
-.line button[aria-disabled=true] {box-shadow:none}
-.value {font-size:1.06em}
-.value svg {width:2.43em}
-.value.last:after {border-width:5px;width:184%;right:8%}
-#quote {display:flex;justify-content:center;flex-direction:column;background:var(--paper);padding:60px 96px}
-#quote blockquote {margin:38px 0;font:64px/1.42 var(--serif);letter-spacing:-.02em;text-wrap:balance}
-#quote .label {font-size:28px}
-#quote .label:before {width:24px;height:24px}
-#quote mark {position:relative;background:linear-gradient(transparent 61%, var(--mint) 61% 95%,transparent 95%);color:inherit;white-space:nowrap}
-#quote small {font-size:34px;color:var(--dim)}
-#caption {position:fixed;bottom:0;left:0;width:100%;height:154px;border-top:2px solid;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:600 45px/1.18 var(--sans)}
-#caption:lang(zh-CN) {font-size:49px;letter-spacing:.04em}
-[hidden] {display:none!important}
+* {box-sizing:border-box}
+:root {--ink:#321c4b;--milk:#fffdf6;--mint:#98e6c3;--muted:#63536f;--rule:#cfc5d2;--book:Georgia,"Songti SC",serif;--sans:"Avenir Next","PingFang SC",sans-serif}
+body {margin:0;width:1920px;height:1080px;background:#f4f0e7 radial-gradient(#b6a9c44d 1.6px,transparent 1.8px) 0 0/30px 30px;color:var(--ink);font:40px/1.4 var(--sans)}
+header,nav,main,.file,.body,.composer,.badge,footer,.row {display:flex;align-items:center}
+header {margin:0 108px;height:154px;justify-content:space-between;border-bottom:2px solid}
+header b {display:flex;align-items:center;gap:18px;font:bold 74px var(--book);letter-spacing:-4px}
+.mark {width:81px}
+nav {gap:32px;font-size:33px;font-weight:600}
+nav i {background:var(--ink);color:var(--milk);font:32px Menlo;padding:9px 24px}
+main {height:784px;padding:0 115px;gap:75px}
+section {width:588px;flex:none}
+small {display:block;font:600 33px var(--sans);letter-spacing:1px;margin-bottom:24px}
+h1,h2,p {margin:0}
+h1,h2 {font:normal 92px/1.07 var(--book);letter-spacing:-3px;text-wrap:balance}
+h1:lang(zh-CN),h2:lang(zh-CN){font-weight:700;line-height:1.24}
+h1:lang(zh-CN) {font-size:96px}
+em, strong {font-style:normal;background:linear-gradient(transparent 65%,var(--mint) 65% 94%,transparent 94%)}
+aside,.composer {background:var(--milk);border:2px solid;box-shadow:9px 10px var(--milk),11px 12px,20px 22px var(--mint),22px 24px,16px 32px 35px -14px #29114333}
+aside {width:100%;padding:49px 60px 53px 83px;position:relative}
+aside:before {content:"";position:absolute;inset:0 auto 0 0;width:24px;background:repeating-linear-gradient(140deg,transparent 0 10px,var(--ink) 10px 12px);border-right:2px solid}
+h2 {font-size:58px;line-height:1.12;letter-spacing:-1.5px}
+p {font:44px/1.37 var(--book);margin-top:26px}
+p:lang(zh-CN) {line-height:1.56}
+.file {gap:19px;border-bottom:2px solid var(--rule);padding-bottom:20px;margin-bottom:32px;font-weight:600;font-size:34px}
+.file:before {content:"";display:block;width:24px;height:24px;border:2px solid;background:var(--mint);transform:rotate(-9deg)}
+.composer {display:block;padding:55px 70px;width:1450px;margin:auto;border-radius:28px}
+.badge {font:34px Menlo;background:#e9e3ed;width:fit-content;padding:13px 24px;border-radius:12px}
+.composer p {font:500 49px/1.45 var(--sans);margin:36px 0 28px}
+code {font:bold 45px Menlo;background:var(--mint);padding:4px 10px;color:var(--ink)}
+.row {justify-content:space-between;color:var(--muted);font-size:33px}
+.send {color:var(--milk);background:var(--ink);border-radius:50%;font:60px/86px var(--sans);width:86px;text-align:center}
+.edit {width:100%;padding:0 43px}
+.edit .body {gap:76px}
+.edit section {width:575px}
+.edit aside {width:auto;flex:1}
+.edit p {font:49px/1.35 var(--book);margin:0;color:var(--muted)}
+.edit h2 {font-size:62px;line-height:1.28}
+.edit h2.long {font:47px/1.4 var(--book)}
+.edit .file {font-size:35px}
+.edit section .file:before {background:#f5c3af}
+.end {width:100%;text-align:center}
+.end h1 {font-size:99px;margin:40px auto}
+.end code {font-size:47px}
+.end p {font:44px Menlo;letter-spacing:-1px;margin:70px 0 0}
+.end .mark {width:135px}
+footer {position:absolute;bottom:0;width:100%;height:142px;justify-content:center;background:var(--ink);color:var(--milk);font-weight:600;font-size:44px;text-align:center}

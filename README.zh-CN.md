@@ -93,9 +93,9 @@ $weave-notes 请根据下面三条笔记，给第一次带娃去湖边的家长�
 
 Primer 把复杂概念或专业稿件写成新手也能看懂的文章，用熟悉的例子讲清原理，再用新问题检验理解。
 
-[看原稿和成稿对照](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html) · [安装](examples/primer/README.zh-CN.md#安装) · [读改写后的文章](examples/primer/articles/read.zh-CN.md)
+[看原稿和成稿对照](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html) · [看 30 秒改稿演示](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film) · [安装](examples/primer/README.zh-CN.md#安装) · [读改写后的文章](examples/primer/articles/meeting.zh-CN.md)
 
-[![Primer · 改写成稿中的例子动画](docs/primer/media/primer.zh-CN.gif)](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)
+[![Primer · 在 Codex 中附上草稿，指定读者，对照改写效果](docs/primer/media/primer.zh-CN.gif)](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film)
 
 ## Folio
 

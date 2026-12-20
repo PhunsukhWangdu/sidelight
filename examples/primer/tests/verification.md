@@ -19,7 +19,17 @@ uv run --with playwright --with pillow --with numpy python examples/primer/tools
 uv run --with playwright --with pillow python examples/primer/tools/check.py
 ```
 
-The first command reads the articles and creates the two pages in `docs/primer/`. The film tool uses the real page buttons, captures their states with a larger print layout, then adds a pointer, timing, captions and original synthesized notes and clicks. It overwrites the demo media. No recorded voices or licensed tracks are included. For tests only, run the last command.
+The page builder and film renderer share the fictional draft, request, article and comparison passages in [sample.py](../tools/sample.py). The 30-second film illustrates a Codex conversation with a draft attached. It includes the request, article excerpt, two edits, install command and repository. Chrome renders the typography, then the film tool adds motion, original synthesized music, captions and the looping preview. It overwrites both sets of media. The film is an illustration. No model or screen recording is used in the build.
+
+For the current product page, the last command checks the three comparisons, first-run prompt with its draft, installation command, GitHub paths, language switch, media streams and playback. Clipboard checks use an in-memory replacement. These checks cover UI behavior. They cannot show whether a visitor understands the product.
+
+## First Run Review · Primer
+
+Start with an unconfigured Codex home and the repository root after extraction. With Node.js 18+ available, run `node bin/skill.cjs install write-primer` and look for `Installed Primer`. In a new chat a visitor should have everything needed to try the example without writing a draft of their own.
+
+The previous copy button gave a request referring to a draft the visitor still had to supply. This was a gap in the sample path, not an installer error. Compare each copied example with the corresponding full draft, including the condition on Thursday’s tests. Verify that the article preserves the difference between a proposal and an approved launch. Model wording varies.
+
+A first-run walkthrough of the install path alone can pass even when the video advertises the wrong thing. Separately watch the film without the page. Identify the input, the skill invocation, the returned text and the next action. Treat any claim about comprehension as unverified until someone tries it.
 
 ## Observed in the first release
 
