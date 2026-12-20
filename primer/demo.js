@@ -109,3 +109,22 @@ next.onclick = () => {
 }
 $('#reset').onclick = () => start(false)
 start(false)
+$('#practice').classList.add('ready')
+
+for (const button of document.querySelectorAll('.copy')) {
+  if (!navigator.clipboard?.writeText) continue
+  button.hidden = false
+  const label = button.textContent
+  button.setAttribute('aria-live', 'polite')
+  button.onclick = async () => {
+    const snippet = button.previousElementSibling
+    try {
+      await navigator.clipboard.writeText(snippet.textContent)
+      button.textContent = pick('Copied', '已复制')
+    } catch {
+      window.getSelection().selectAllChildren(snippet)
+      button.textContent = pick('Selected', '已选中')
+    }
+    setTimeout(() => { button.textContent = label }, 2200)
+  }
+}

@@ -21,31 +21,47 @@ a:hover,summary:hover {text-decoration-thickness:2px}
 nav {margin-left:auto;gap:clamp(15px,3vw,43px);font:600 15px var(--sans)}
 nav a {text-decoration:none}
 nav a:hover {text-decoration:underline}
+.star,.jump {display:inline-flex;align-items:center;gap:.4em;font:600 15px/1.3 var(--sans);padding:.8em 1.05em;text-decoration:none;border:1.5px solid var(--ink);border-radius:4px;white-space:nowrap}
+.star {background:var(--mint);color:var(--ink)}
+.star span {font-size:1.4em;line-height:.8}
+.jump {background:var(--ink);color:var(--paper)}
+.star:hover,.jump:hover {box-shadow:0 3px var(--ink);transform:translateY(-2px);text-decoration:none}
+.actions {display:flex;gap:1.35em;flex-wrap:wrap;align-items:center;font:600 16px var(--sans)}
 .lang {border-left:1px solid var(--rule);padding-left:1.5em}
-.hero {display:grid;grid-template-columns:.87fr 1.34fr;gap:6%;align-items:center;padding:clamp(76px,7.5vw,128px) 0}
+.hero,.practice {display:grid;grid-template-columns:1fr 1.15fr;gap:6%;align-items:center;padding:clamp(52px,5.5vw,88px) 0}
+.practice {display:none;grid-template-columns:.87fr 1.34fr}
+.practice.ready {display:grid}
 .label,.folio,.headers {font:500 13px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.hero .label {text-transform:none}
 .label {display:flex;align-items:center;gap:12px;margin:0}
 .label:before {content:"";height:11px;width:11px;background:var(--mint);border:1px solid var(--ink);transform:rotate(-6deg)}
 h1,h2,h3,blockquote {font-family:var(--serif);font-weight:400;line-height:1.09;margin:0;letter-spacing:-.045em}
-h1 {font-size:clamp(60px,6.6vw,99px);margin:.34em 0;line-height:.99}
+h1 {font-size:clamp(44px,5vw,72px);margin:.34em 0;line-height:.99}
 em {position:relative;z-index:0;white-space:nowrap}
 em:after {content:"";position:absolute;inset:68% -3% 2% -2%;background:var(--mint);clip-path:polygon(2% 10%,99% 0%,96% 81%,0 99%);z-index:-1;transform:rotate(-2deg)}
-.lead {font:clamp(21px,1.9vw,28px)/1.35 var(--serif);letter-spacing:-.02em;margin:0 0 .85em}
-.promise {color:var(--dim);margin:0 0 1.6em;max-width:39ch}
-.jump {font-weight:600}
-.jump span {padding-left:6px}
-:lang(zh-CN) h1 {line-height:1.14;font-size:clamp(54px,5.9vw,88px);font-weight:bold;letter-spacing:-.065em}
+.lead {font:clamp(18px,1.48vw,22px)/1.55 var(--sans);margin:0 0 1.5em;max-width:40ch}
+:lang(zh-CN) h1 {line-height:1.14;font-size:clamp(44px,6vw,88px);font-weight:bold;letter-spacing:-.065em}
 :lang(zh-CN) em {font-style:normal}
 :lang(zh-CN) .lead {line-height:1.55}
 :lang(zh-CN) .label,:lang(zh-CN) .folio,:lang(zh-CN) .headers {font-family:var(--sans)}
-.sheet {
+.manuscript,.sheet {
   position:relative;isolation:isolate;font-size:clamp(14px,1.21vw,18px);
   background:var(--paper);padding:1.75em 2em 1.35em 2.5em;border:1.5px solid;
   box-shadow:5px 6px 0 -1px var(--paper),5px 6px,10px 12px 0 -1px #d5eddf,10px 12px,
              15px 26px 30px -14px #29114338;
 }
-.sheet:before {content:"";position:absolute;inset:0 auto 0 0;width:.84em;border-right:1px solid var(--ink);background:repeating-linear-gradient(130deg,transparent 0 4px,#4b3559 4px 5px)}
+.manuscript:before,.sheet:before {content:"";position:absolute;inset:0 auto 0 0;width:.84em;border-right:1px solid var(--ink);background:repeating-linear-gradient(130deg,transparent 0 4px,#4b3559 4px 5px)}
 .folio {gap:1em;padding-bottom:1em;border-bottom:1px solid var(--rule);font-size:.76em;letter-spacing:.05em}
+.manuscript {font-size:clamp(16px,1.3vw,19px);padding:1.65em 2em 1.65em 2.6em}
+.manuscript .folio {justify-content:space-between;letter-spacing:.04em}
+.manuscript a {font:600 15px var(--sans);text-transform:none;letter-spacing:0}
+.manuscript blockquote {font:1.13em/1.45 var(--serif);margin:.78em 0;color:var(--dim);text-wrap:balance}
+.brief {background:#e5f6ea;border-left:3px solid #377a64;padding:.72em .95em;font-size:.92em;margin:0 0 1.55em}
+.brief code {font:600 1em var(--mono)}
+.manuscript h2 {font-size:2em;margin:.4em 0 .3em;text-wrap:balance}
+.manuscript h2+p {font:1.12em/1.5 var(--serif);margin:0 0 .9em}
+:lang(zh-CN) .manuscript h2 {font-weight:600;line-height:1.3;font-size:1.85em}
+:lang(zh-CN) .manuscript h2+p {line-height:1.75}
 .issue {background:var(--ink);color:var(--paper);padding:.3em .6em}
 #reset {margin-left:auto;text-transform:none;font:600 1.14em var(--sans);gap:.35em;min-height:2em}
 .sheet h2 {font-size:2.32em;margin:.72em 0 .18em}
@@ -75,7 +91,7 @@ blockquote {font-size:1.45em;letter-spacing:-.02em;line-height:1.48;margin:1.4em
 small,.source,.status {color:var(--dim);font:14px/1.6 var(--sans)}
 .side-note {border-top:4px solid var(--mint);padding:1em 0;font:italic 1.18em/1.4 var(--serif);margin-top:2em}
 article {font:22px/1.68 var(--serif);max-width:32em}
-article h2,.screen h2,.install h2 {font-size:clamp(38px,4.1vw,63px);margin:.54em 0}
+article h2,.practice .pitch h2,.screen h2,.install h2 {font-size:clamp(38px,4.1vw,63px);margin:.54em 0}
 article h3 {font-size:1.46em;letter-spacing:-.03em;margin-top:1.45em}
 :lang(zh-CN) article {line-height:1.87}
 :lang(zh-CN) article h2,:lang(zh-CN) article h3,:lang(zh-CN) .screen h2 {font-weight:bold;line-height:1.28}
@@ -91,44 +107,59 @@ summary {font:600 .84em var(--sans);text-decoration:underline;text-underline-off
 video {display:block;width:100%;height:auto;background:var(--paper)}
 .install {padding-block:85px;max-width:850px}
 pre {white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-left:5px solid var(--mint);padding:1em;font:15px/1.6 var(--mono)}
-.status {margin-top:3em}
+.snippet {position:relative}
+.snippet pre {padding-right:6em}
+.copy {position:absolute;right:.8em;top:.7em;border:1px solid var(--rule);border-radius:4px;font-size:14px;padding:.3em .6em}
+.copy:hover {border-color:var(--ink)}
+footer {background:var(--paper);border-top:1px solid;padding:2.8em 0 1.6em}
+footer .wrap {display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+footer div>a {font-weight:600}
+footer p {margin:.6em 0 0}
+.status {margin-top:2em;border-top:1px solid var(--rule);padding-top:1.2em}
 @media(max-width:1030px) {
- .hero{grid-template-columns: .8fr 1.25fr;gap:4%}
- .sheet{padding:1.3em 1.15em 1em 1.9em}
+ .hero,.practice{gap:4%}
+ .manuscript,.sheet{padding:1.3em 1.15em 1em 1.9em}
  .sheet h2{font-size:2.06em}
  .wrap{width:92%}
- .pitch h1{font-size:5.9vw}
- .promise{font-size:15px}
+ .pitch h1{font-size:5vw}
 }
 @media(max-width:850px) {
- .hero,.spread,.reel{grid-template-columns:1fr;gap:40px;padding-block:48px}
+ .hero,.practice,.spread,.reel{grid-template-columns:1fr;gap:40px;padding-block:48px}
  .wrap{max-width:640px;width:89%}
- .pitch h1,.pitch:lang(zh-CN) h1{font-size:clamp(55px,11vw,82px)}
+ .pitch h1,.pitch:lang(zh-CN) h1{font-size:clamp(42px,10vw,74px)}
  .lead{max-width:38ch}
- .sheet{margin:0 8px 14px 0;font-size:16px}
- .promise{max-width:52ch}
+ .manuscript,.sheet{margin:0 8px 14px 0;font-size:16px}
  .byline{display:none}
  .mast{padding-block:20px}
  aside{padding:0}
  blockquote{margin-top:.7em}
- .side-note{display:none}
+ .side-note{margin-top:1em}
  article{font-size:20px}
+}
+@media(max-width:660px) {
+ nav a[href^="#"]{display:none}
+ .star{font-size:13px;padding:.75em .65em}
+ .lang{border:0;padding:0}
 }
 @media(max-width:540px) {
  .wrap{width:90%}
  .wordmark{font-size:29px}
  nav{gap:14px;font-size:13px}
- nav a[href="#try"]{display:none}
- .lang{padding-left:.9em}
+ .mast{padding:14px 0}
  .hero{padding-block:34px 44px;gap:26px}
- .pitch h1{font-size:14.3vw}
+ .pitch h1{font-size:11vw}
  .pitch:lang(zh-CN) h1{font-size:12.5vw}
- .lead{font-size:20px;margin-bottom:.6em}
- .promise{margin-bottom:1em}
+ .lead{font-size:16px;margin-bottom:1.2em}
+ .actions,.jump{font-size:14px}
+ .actions{gap:1em}
+ .manuscript{padding:1em 1em 1.2em 1.65em;font-size:15px}
+ .manuscript a{font-size:13px}
+ .manuscript h2,:lang(zh-CN) .manuscript h2{font-size:1.6em}
+ .manuscript .folio{gap:.3em}
+ footer .wrap{align-items:flex-start;flex-direction:column}
  .label{font-size:11px}
- .jump{font-size:15px}
  .sheet{font-size:14px;padding:1em .8em .7em 1.45em}
- .sheet:before{width:.56em}
+ .manuscript:before,.sheet:before{width:.56em}
  .sheet h2{font-size:1.85em}
  .line button{font-size:13px;min-height:3.65em}
  .headers,.line{grid-template-columns:1.52fr repeat(3,1fr)}
@@ -140,6 +171,11 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-
  article{font-size:18px}
  table{font-size:.73em}
  pre{font-size:13px}
+}
+@media(max-width:370px) {
+ .wordmark{font-size:24px}
+ nav{gap:10px}
+ .actions,.jump,.star{font-size:12px}
 }
 @media(prefers-reduced-motion:no-preference) {
  .value.last,.value:not(:nth-child(2)){animation:press .28s ease-out}

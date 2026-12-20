@@ -2,43 +2,46 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Primer · 把难懂的概念写成入门文章</title>
+<title>Primer · 把专业草稿写成入门文章的 Codex 技能 · Sidelight</title>
+<meta name="description" content="给 Primer 一个问题或一篇草稿，告诉它写给谁看。它用读者熟悉的例子讲清原理，也写明什么情况下结论会变。">
 <link rel="stylesheet" href="primer.css">
 <script defer src="demo.js"></script>
 <header class="mast wrap">
   <div class="wordmark"><svg class="mark" viewBox="0 0 54 48" aria-hidden="true">
 <path fill="currentColor" d="M2 10 25 15 25 45 2 38ZM28 15 52 10 52 38 28 45Z"/>
 <path fill="#94e5c4" d="M8 4 23 11 23 39 8 32ZM31 11 46 4 46 32 31 39Z"/>
-<path fill="currentColor" d="M12 0 25 9 25 39 12 29Z"/></svg>Primer</div><a class="byline" href="https://phunsukhwangdu.github.io/sidelight/zh-CN.html">Sidelight</a>
-  <nav><a href="#read">读原文</a><a href="#film">看短片</a><a href="#try">安装</a><a class="lang" href="index.html" lang="en">EN</a></nav>
+<path fill="currentColor" d="M12 0 25 9 25 39 12 29Z"/></svg>Primer</div><a class="byline" href="https://github.com/PhunsukhWangdu/sidelight">Sidelight ↗</a>
+  <nav><a href="#read">读成稿</a><a href="#try">安装</a><a class="lang" href="index.html" lang="en">EN</a><a class="star" href="https://github.com/PhunsukhWangdu/sidelight"><span aria-hidden="true">☆</span>去 GitHub 加星 ↗</a></nav>
 </header>
 <main>
 <section class="wrap hero">
   <div class="pitch">
-    <p class="label">为普通读者写作的 Codex 技能</p>
-    <h1>写给<em>新手</em><br>也能看懂。</h1>
-    <p class="lead">Primer 从读者熟悉的情境讲起，一步步引出原理，把专业内容写成入门文章。</p>
-    <p class="promise">试读这篇讲重复操作的文章。连点两次，哪个按钮会让邮件变回未读？</p>
-    <a href="#read" class="jump">读完整篇文章 <span>↓</span></a>
+    <p class="label">Codex 写作技能 · $write-primer</p>
+    <h1>把专业草稿<br>写成<em>入门文章</em></h1>
+    <p class="lead">给 Primer 一个问题或一篇草稿，告诉它写给谁看。它用读者熟悉的例子讲清原理，也写明什么情况下结论会变。</p>
+    <div class="actions"><a href="#try" class="jump">安装 Primer ↓</a>
+    <a href="https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/write-primer">查看技能源码 ↗</a></div>
   </div>
-  <section class="sheet" aria-label="互动示例">
-    <div class="folio"><span class="issue"></span><span>合成示例</span><button id="reset"><svg width="19" height="19" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v6h6M3.3 9a8 8 0 1 1 1 7"/></svg>重来</button></div>
-    <h2 id="task"></h2>
-    <p id="assume"></p>
-    <div id="steps"></div>
-    <div class="verdict" aria-live="polite" aria-atomic="true"><p id="hint"></p><button id="next" hidden></button></div>
-    <noscript>按钮需启用 JavaScript。下方文章可以直接阅读。</noscript>
-  </section>
+  <div class="manuscript">
+    <div class="folio"><span>技术原稿节选</span><a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/examples/primer/articles/before.zh-CN.md">查看模拟原稿 ↗</a></div>
+    <blockquote>设操作为 f，幂等性要求对定义域内任意状态 x 均满足 f(f(x)) = f(x)。</blockquote>
+    <p class="brief"><code>$write-primer</code> 把这段讲幂等性的草稿写成科普文章，读者会用邮箱，没写过代码。</p>
+    <div class="label">Primer 改写后的开头</div>
+    <h2>连点两次，邮件会变回未读吗？</h2>
+    <p>你想把一封邮件标成已读，可刚点完，手机就卡住了，代表未读的小蓝点还在。你打算再点一下，又有点犹豫。万一刚才那一下已经生效了，再点一次，会不会把邮件变回未读？</p>
+    <a href="#read">读完整篇文章 ↓</a>
+  </div>
 </section>
 <section class="paper" id="read"><div class="wrap spread">
-  <aside><div class="label">改写之前</div>
-    <blockquote>设操作为 f，幂等性要求对定义域内任意状态 x 均满足 f(f(x)) = f(x)。</blockquote>
-    <small>合成原稿节选</small>
-    <div class="side-note">第二个 f 做了什么？<br>盯住那个小蓝点。</div>
+  <aside><div class="label">原稿里有个陷阱</div>
+    <blockquote>“系统自然会吞掉第二次请求。”</blockquote>
+    <small>原稿中的推测，缺少依据</small>
+    <div class="side-note">光看蓝点，怎么知道后台执行了几次？成稿让两次点击都生效。留意同事的手机响了几声。</div>
+    <a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/examples/primer/articles/before.zh-CN.md">对照原稿 ↗</a>
   </aside>
-  <article><p class="label">改写成稿  /  01</p><h2>为什么“设为已读”可以点两次，“切换已读”却不行？</h2>
-  <p>你在手机上点了一下，想把一封未读邮件标成已读。屏幕卡住了，小蓝点还在。手指已经悬在按钮上方。要是刚才那一下其实成功了，再点一次，会把小蓝点点回来吗？</p>
-<p>先猜猜看。假想有两个按钮，一个叫“设为已读”，一个叫“切换已读”。哪个会让你白忙一场？</p>
+  <article><p class="label">示例成稿</p><h2>连点两次，邮件会变回未读吗？</h2>
+  <p>你想把一封邮件标成已读，可刚点完，手机就卡住了，代表未读的小蓝点还在。你打算再点一下，又有点犹豫。万一刚才那一下已经生效了，再点一次，会不会把邮件变回未读？</p>
+<p>这得看你点的是哪个按钮。假如邮箱里有两个按钮，一个叫“设为已读”，另一个叫“切换已读”，你会放心再点哪一个？</p>
 <h3>让同一封邮件从头来两遍</h3>
 <p>每次都从未读开始。假设两下都生效，发出的指令完全一样，中间没人改这封邮件。我们先只盯着那个代表未读的小蓝点。</p>
 <p>按“设为已读”，蓝点消失了。再按一次，要求还是“让这封邮件处于已读状态”。它已经是了，蓝点就不会回来。</p>
@@ -57,25 +60,46 @@
 <p>“增加 5”是 <strong>25、30</strong>。有意思的是，两组最后都停在 30。可要比的是同一个按钮按一次和按两次。25 和 30 不同，这一个例子就够推翻“增加 5 总是幂等”。从 100 开始得到的两个 100，只说明碰到了上限。</p>
 <p>再回到卡住的屏幕前。先想清楚，这一下到底让手机做什么？假如上一次已经成功，再照做一遍，除了眼前的小蓝点，还有谁会察觉？</p></details>
   <p class="source">文中界面为简化模型。仅核对 HTTP 定义时参见 <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2">RFC 9110 §9.2.2</a>.</p>
+  <div class="actions"><a class="jump" href="#try">在 Codex 里试用 ↓</a><a href="https://github.com/PhunsukhWangdu/sidelight">回到 GitHub 仓库 ↗</a></div>
   </article>
 </div></section>
+<section class="wrap practice" id="practice">
+  <div class="pitch">
+    <p class="label">读后练习</p>
+    <h2>换个例子，<br>还能判断吗？</h2>
+    <p>文章从邮件讲到音量。你可以在这里把文中的操作做一遍，看看为什么两次结果相同，也可能让人误判。</p>
+    <p class="source">互动练习和<a href="#film">24 秒短片</a>是为这个网页制作的。你在 Codex 里用 Primer 得到的是文章。</p>
+  </div>
+  <section class="sheet" aria-label="互动练习">
+    <div class="folio"><span class="issue"></span><span>模拟操作</span><button id="reset"><svg width="19" height="19" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v6h6M3.3 9a8 8 0 1 1 1 7"/></svg>重来</button></div>
+    <h2 id="task"></h2>
+    <p id="assume"></p>
+    <div id="steps"></div>
+    <div class="verdict" aria-live="polite" aria-atomic="true"><p id="hint"></p><button id="next" hidden></button></div>
+  </section>
+</section>
 <section id="film" class="screen"><div class="wrap reel">
   <div><p class="label">短片  /  24 秒</p><h2>从一行公式，<br>到手指一点。</h2>
     <p>看到音量按钮时，停一下。给每个按钮写下两个数。</p>
     <a href="media/primer.zh-CN.mp4">单独播放 ↗</a></div>
-  <video controls playsinline preload="none" poster="media/poster.zh-CN.jpg" width="1920" height="1080" aria-label="Primer 演示">
+  <video controls playsinline preload="none" poster="media/poster.zh-CN.jpg" width="1920" height="1080" aria-label="文章配套动画">
     <source src="media/primer.zh-CN.mp4" type="video/mp4">
     <track kind="captions" src="media/primer.zh-CN.vtt" srclang="zh-CN" label="简体中文">
   </video>
 </div></section>
 <section id="try" class="wrap install"><p class="label">Sidelight &nbsp; / &nbsp; $write-primer</p>
-  <h2>换成你自己的难题。</h2>
-  <p>1. 下载并解压 Sidelight，打开终端进入 sidelight-main 文件夹，用 Node.js 18 或更高版本给所有项目安装 Primer。</p>
-  <pre>node bin/skill.cjs install write-primer</pre>
-  <p>2. 新开一个 Codex 对话，粘贴这个问题。</p>
-  <pre>$write-primer 两班公交车分别坐了 10 人和 30 人，大家从起点坐到终点。为什么平均每班坐了 20 人，而每位乘客报告的车上人数（含自己）平均却是 25？</pre>
-  <p><a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/examples/primer/README.zh-CN.md">只给一个项目安装及移除方法 ↗</a>　·　<a href="https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip">下载 Sidelight ↓</a></p>
-  <p class="status">公开预览 · 合成素材 · 尚未真人试读 · 暂未选择许可证</p>
+  <h2>在 Codex 里安装 Primer</h2>
+  <p>1. <a href="https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip">下载 Sidelight</a> 并解压。在终端进入 <code>sidelight-main</code> 文件夹，用 Node.js 18 或更高版本运行一次这条命令。</p>
+  <div class="snippet"><pre>node bin/skill.cjs install write-primer</pre><button class="copy" hidden>复制</button></div>
+  <p>2. 新开一个 Codex 对话，粘贴这句话，再附上你的草稿。</p>
+  <div class="snippet"><pre>$write-primer 把下面这篇草稿写给第一次接触这个话题的人。用一个生活中的例子讲清原理，再说说什么情况下结论会变。</pre><button class="copy" hidden>复制</button></div>
+  <p><a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/examples/primer/README.zh-CN.md#安装">其他安装方式和卸载说明 ↗</a></p>
 </section>
 </main>
+<footer><div class="wrap">
+  <div><a href="https://github.com/PhunsukhWangdu/sidelight">PhunsukhWangdu / sidelight ↗</a>
+  <p>如果 Primer 帮你把一个难题讲清楚了，欢迎到仓库右上角点一下 Star。</p></div>
+  <a class="star" href="https://github.com/PhunsukhWangdu/sidelight"><span aria-hidden="true">☆</span>去 GitHub 加星 ↗</a>
+</div><div class="wrap status"><span>公开预览 · 合成素材 · 尚未真人试读 · 暂未选择许可证</span>
+  <a href="../zh-CN.html">浏览全部技能 ↗</a></div></footer>
 </html>
