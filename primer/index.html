@@ -2,8 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Primer · A Codex skill for writing beginner’s guides · Sidelight</title>
-<meta name="description" content="Give Primer a topic or draft and tell it who’s reading. In Codex, you get an article that uses familiar examples to explain a difficult idea.">
+<title>Primer · Turn scattered material into a clear article · Sidelight</title>
+<meta name="description" content="Give Primer your notes, chat excerpts or a rough draft. Tell it who’s reading. It finds the main question and connects the ideas in an order a newcomer can follow.">
 <link rel="stylesheet" href="primer.css">
 <script defer src="demo.js"></script>
 <header class="mast wrap">
@@ -16,17 +16,66 @@
 <main>
 <section class="wrap hero">
   <div class="pitch">
-    <p class="label">A writing skill for Codex · $write-primer</p>
-    <h1>Turn a technical<br>draft into a<br><em>beginner’s guide.</em></h1>
-    <p class="lead">Give Primer a topic or draft and tell it who’s reading. In Codex, you get an article that uses familiar examples to explain a difficult idea.</p>
-    <div class="actions"><a href="#try" class="jump">Install Primer ↓</a>
-    <a href="#film">Watch the 30s demo <span aria-hidden="true">▶</span></a></div>
+    <p class="label">AI writing skill · Primer</p>
+    <h1>Scattered notes.<br>One <em>clear article.</em></h1>
+    <p class="lead">Give Primer your notes, chat excerpts or a rough draft. Tell it who’s reading. It finds the main question and connects the ideas in an order a newcomer can follow.</p>
+    <div class="actions"><a href="#try" class="jump">Get Primer ↓</a>
+    <a href="#read">Read a sample ↓</a></div>
+  </div>
+  <div id="film">
+    <video controls playsinline preload="none" poster="media/poster.jpg" width="1920" height="1080" aria-label="How to turn scattered material into an article with Primer">
+      <source src="media/primer.mp4" type="video/mp4">
+      <track kind="captions" src="media/primer.vtt" srclang="en" label="English">
+    </video>
+    <div class="film-actions"><button class="play" hidden>▶ Watch the 30s overview</button>
+    <a href="media/primer.mp4">Open MP4 ↗</a></div>
+  </div>
+</section>
+<section class="screen"><div class="wrap reel">
+  <div><p class="label">How to use it</p>
+  <h2>Who are you writing for?</h2></div>
+  <div><p>With Primer installed, select it in your AI assistant. Paste the material you want it to use and add a request like this.</p>
+    <div class="snippet"><pre id="request">Turn these notes into an article for beginners. Start with the main question, then explain why it matters and what to do.</pre><button class="copy" data-copy="request" hidden>Copy</button></div>
+    <p>You get a complete article. If a paragraph is hard to follow, point it out and ask for a clearer explanation.</p></div>
+</div></section>
+<section id="try" class="wrap install">
+  <p class="label">Sidelight &nbsp; / &nbsp; write-primer</p>
+  <h2>Get Primer</h2>
+  <p><a href="https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip">Download Sidelight</a> and unzip it. The complete skill is in <a href="https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/write-primer"><code>skills/write-primer/</code></a>. Keep its reference files with SKILL.md.</p>
+  <details open><summary>Codex · tested installer</summary>
+    <p>Open a terminal in <code>sidelight-main</code>. Run this once with Node.js 18 or later.</p>
+    <div class="snippet"><pre id="command">node bin/skill.cjs install write-primer</pre><button class="copy" data-copy="command" hidden>Copy</button></div>
+    <p>Look for <code>Installed Primer</code>. In a new chat, type <code>$write-primer</code>, then paste your request and material or the complete sample below.</p>
+    <a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/examples/primer/README.md#install">Project install and removal ↗</a>
+  </details>
+  <details><summary>Other AI assistants · check compatibility</summary>
+    <p>If your tool supports SKILL.md folders, follow its own import instructions for the whole write-primer folder. Installation and invocation vary by tool. We have not verified other clients.</p>
+  </details>
+  <div class="actions"><a class="jump" href="#read">Try a complete sample ↓</a><a href="https://github.com/PhunsukhWangdu/sidelight">GitHub repository ↗</a></div>
+</section>
+<details class="paper" id="read">
+  <summary class="wrap">Optional writing sample · compare the draft and article</summary>
+  <div class="wrap review">
+  <div><p class="label">Sample assignment</p>
+    <h2>A guide for a new colleague</h2>
+    <p>This fictional draft is about checking AI meeting notes. The writer wants a first-time reader to know what to verify before sharing them.</p>
+    <p>Select Primer, copy the request and source material together and send them in a new chat. Compare the result below. Wording may vary.</p>
+    <button class="copy jump" data-copy="trial" hidden>Copy request + draft</button>
+    <details class="trial-text"><summary>View the complete message</summary><pre id="trial">Rewrite this draft for someone sharing AI meeting notes for the first time. Show what to check before hitting send.
+
+Semantic fidelity in AI-generated meeting summaries
+
+Compression can omit preconditions and alter the level of commitment. Verify key conclusions against the original statements before distribution.
+
+For example, someone said, “If the tests pass on Thursday, we could let two customers try it on Friday.” The AI notes say, “Launch on Friday.” Nobody approved the plan.
+
+Review the date, scope and decision status. Flag unresolved items.</pre></details>
   </div>
   <div class="manuscript">
     <div class="folio">Sample edit
       <div class="choices" role="group" aria-label="Compare a passage" hidden><button aria-controls="edit-0" aria-pressed="true">Title</button><button aria-controls="edit-1" aria-pressed="false">Opening</button><button aria-controls="edit-2" aria-pressed="false">Advice</button></div>
     </div>
-    <p class="brief"><code>$write-primer</code> Rewrite this draft for someone sharing AI meeting notes for the first time. Show what to check before hitting send.</p>
+    <p class="brief">Rewrite this draft for someone sharing AI meeting notes for the first time. Show what to check before hitting send.</p>
     <div class="pages" aria-live="polite" aria-atomic="true"><div id="edit-0" class="pair" >
         <div class="label">Draft · Title</div>
         <blockquote>Semantic fidelity in AI-generated meeting summaries</blockquote>
@@ -46,21 +95,9 @@
         <div class="rewrite">Who agreed to do it? For whom? What still has to happen first?</div>
         <p class="note">Three questions readers can use on their next draft.</p>
       </div></div>
-    <div class="actions"><a href="#read">Compare full texts ↓</a>
-      <button class="copy" hidden>Copy prompt + draft</button></div>
-  </div>
-</section>
-<section id="film" class="screen"><div class="wrap reel">
-  <div><p class="label">Product demo · 30 seconds</p>
-  <h2>From a draft<br>to a reader.</h2>
-  <p>Follow a sample request in Codex, then compare the title and advice in both versions. The film illustrates the workflow. Primer delivers the article.</p>
-  <div class="actions"><a href="#try">Try this example ↓</a><a href="media/primer.mp4">Open MP4 ↗</a></div></div>
-  <video controls playsinline preload="none" poster="media/poster.jpg" width="1920" height="1080" aria-label="How to use Primer in Codex">
-    <source src="media/primer.mp4" type="video/mp4">
-    <track kind="captions" src="media/primer.vtt" srclang="en" label="English">
-  </video>
-</div></section>
-<section class="paper" id="read"><div class="wrap spread">
+    <a href="#texts">Compare full texts ↓</a>
+  </div></div>
+  <div id="texts" class="wrap spread">
   <aside>
     <div class="label">Fictional draft</div>
     <h2>Semantic fidelity in AI-generated meeting summaries</h2><p>Compression can omit preconditions and alter the level of commitment. Verify key conclusions against the original statements before distribution.</p>
@@ -77,36 +114,15 @@
 <p>Try this instead. “Someone proposed a Friday trial for two customers if Thursday’s tests pass. The team hasn’t decided whether to go ahead.” Now sales knows to hold off on making a promise.</p>
 <p>Before you send the next summary, pick a line that might prompt someone to act. <strong>Who agreed to do it? For whom? What still has to happen first?</strong> If the transcript leaves a question open, let the reader know.</p>
 <p>Suppose a manager says, “If we can book a room, we could run a workshop next week.” Would you send a calendar invite yet? What would you ask first?</p>
-    <div class="actions"><a href="#try" class="jump">Try the prompt ↓</a><a href="https://github.com/PhunsukhWangdu/sidelight">Sidelight on GitHub ↗</a></div>
+    <div class="actions"><a href="#try" class="jump">Get Primer ↑</a><a href="https://github.com/PhunsukhWangdu/sidelight">Sidelight on GitHub ↗</a></div>
   </article>
-</div></section>
-<section id="try" class="wrap install">
-  <p class="label">Sidelight &nbsp; / &nbsp; $write-primer</p>
-  <h2>Try Primer in Codex</h2>
-  <h3>1. Install once</h3>
-  <p><a href="https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip">Download Sidelight</a> and unzip it. Open a terminal in <code>sidelight-main</code> and run this with Node.js 18 or later.</p>
-  <div class="snippet"><pre>node bin/skill.cjs install write-primer</pre><button class="copy" hidden>Copy</button></div>
-  <p>Look for <code>Installed Primer</code>. Already installed? Skip to step 2.</p>
-  <h3>2. Start a new Codex chat</h3>
-  <p>Copy this entire example into the chat and send it. The draft is included.</p>
-  <div class="snippet"><pre>$write-primer Rewrite this draft for someone sharing AI meeting notes for the first time. Show what to check before hitting send.
-
-Semantic fidelity in AI-generated meeting summaries
-
-Compression can omit preconditions and alter the level of commitment. Verify key conclusions against the original statements before distribution.
-
-For example, someone said, “If the tests pass on Thursday, we could let two customers try it on Friday.” The AI notes say, “Launch on Friday.” Nobody approved the plan.
-
-Review the date, scope and decision status. Flag unresolved items.</pre><button class="copy" hidden>Copy</button></div>
-  <h3>3. Check the article</h3>
-  <p>The wording will vary. Can a new colleague tell that Friday was only a proposal? Could they check the next set of notes themselves? To try your own topic, change the reader and replace the draft.</p>
-  <div class="actions"><a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/examples/primer/README.md#install">Install options and removal ↗</a><a href="https://github.com/PhunsukhWangdu/sidelight/tree/main/skills/write-primer">View skill on GitHub ↗</a></div>
-</section>
+  </div>
+</details>
 </main>
 <footer><div class="wrap">
   <div><a href="https://github.com/PhunsukhWangdu/sidelight">PhunsukhWangdu / sidelight ↗</a>
   <p>If Primer helped you explain something, give Sidelight a ★ on GitHub.</p></div>
   <a class="star" href="https://github.com/PhunsukhWangdu/sidelight"><span aria-hidden="true">☆</span>Star on GitHub ↗</a>
-</div><div class="wrap status"><span>Public preview · Fictional example · No reader study yet · No license selected</span>
+</div><div class="wrap status"><span>Public preview · No reader study yet · No license selected</span>
   <a href="../index.html">All Sidelight skills ↗</a></div></footer>
 </html>

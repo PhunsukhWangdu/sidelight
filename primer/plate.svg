@@ -6,10 +6,10 @@
   <g stroke-width="3">
     <path d="M62 42q64-10 170 11M62 60q82-10 141 6M62 78q64-10 170 11M62 96q45-7 114 2" />
     <path stroke="#44bd92" stroke-width="12" opacity=".65" d="M112 78q45 0 93 7"/>
-    <path d="M321 59h61v44h-61zM322 60l30 24 29-24m-60 43 22-25m39 25-22-25"/>
-    <circle cx="380" cy="57" r="10" fill="#215ac8" stroke="#fffdf6"/>
-    <path d="M402 79h40m-10-10 10 10-10 10"/>
-    <ellipse cx="477" cy="75" rx="28" ry="36" stroke="#259874" transform="rotate(11 477 75)"/>
+    <path d="M319 53q89-16 170-11" stroke-width="8"/>
+    <path d="M319 77q83-15 142-11M319 95q83-15 142-11M319 113q54-11 97-10"/>
+    <path d="M435 119l8-23 51-61 16 13-51 61z" fill="#ffcc83"/>
+    <path d="M435 119l8-23 16 13z" fill="#fffdf6"/>
+    <path d="M485 46l16 13M435 119l9-4-6-5z" fill="#321c4b"/>
   </g>
-  <text x="465" y="94" fill="#321c4b" stroke="none" font-family="Georgia,serif" font-size="54" font-style="italic">?</text>
 </svg>
