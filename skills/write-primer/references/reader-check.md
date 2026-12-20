@@ -1,15 +1,10 @@
-# Reader checks
+# Reviewing a draft
 
-Use only what serves the request. For a reader exercise, keep answers separate until the reader has tried it. Accept equivalent reasoning. For a comparison, use the same questions on both versions and note differences in audience, inputs or examples.
+Use these prompts privately. Deliver questions to readers only when asked for an exercise or review plan.
 
-| Ask | Repair |
-| --- | --- |
-| From the opening, what do you expect to find out? | If the illustration takes over, put the reader's real question back in view. |
-| Who is speaking, what have they done, and why hear them together? | Restore relevant work from the originals. Explain the connection without inventing agreement. |
-| Where did you have to guess how one thing led to another? | Repair the first missing cause or decision. Check the join without headings. |
-| What changed your mind or helped you choose? | Connect the claim to a specific observation. If the source can't support it, narrow it. |
-| What would you do in a different case? What change would reverse your answer? | Hold other facts steady. Expose the condition that changes the result. |
+- Read just the title and opening. Describe the expected article in one sentence. Compare that expectation with the main takeaway. If an anecdote has displaced the subject, restore the subject before refining the anecdote.
+- Trace each key action to its source and actor. Could someone unfamiliar with the people tell why they matter, who tried the method and where the writer starts drawing conclusions?
+- Read consecutive paragraphs without headings. Mark the first place you had to infer a missing fact, motive or change of scene. Repair that passage using the original material.
+- Remove a question, clever contrast or invented example. Keep it only if readers lose a useful explanation. For a guide, walk through the instructions. For a general claim, change one condition and check whether the conclusion survives.
 
-For example, a shop serves 2 people at a mean wait of 1 minute and 8 at a mean of 6 minutes. What was the mean per person? What if both groups were equally large? The key is who counts once. The original mean is (2 × 1 + 8 × 6) / 10 = 5 minutes. Equal groups give 3.5 minutes.
-
-Use feedback as evidence. Check reported errors against the source. For confusion, locate the first break and retry with a parallel case. Treat enthusiasm as a clue to what mattered, and new questions as potential follow-ups. Keep private comments out of public examples. Identify who reviewed each version, what they saw and what remains untested. One response can reveal a problem without measuring how common it is.
+For a comparison, use the same reading task on both versions and note changes in audience or inputs. Separate self-review, simulations and observed feedback. Record who saw what and what remains untested. One response can locate a problem without establishing its frequency. Keep private feedback out of public examples.

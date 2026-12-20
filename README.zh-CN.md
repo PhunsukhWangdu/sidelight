@@ -95,7 +95,7 @@ $weave-notes 请根据下面三条笔记，给第一次带娃去湖边的家长�
 
 Primer 把零散材料和草稿写成一篇有条理的文章，让新手也能读懂复杂概念。
 
-[了解 Primer](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html) · [看 30 秒使用演示](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film) · [安装](examples/primer/README.zh-CN.md#安装) · [读改写后的文章](examples/primer/articles/meeting.zh-CN.md)
+[了解 Primer](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html) · [看 30 秒使用演示](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film) · [安装](examples/primer/README.zh-CN.md#安装)
 
 [![Primer · 从零散材料到一篇新手也能读懂的文章](docs/primer/media/primer.zh-CN.gif)](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film)
 

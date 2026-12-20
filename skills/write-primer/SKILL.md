@@ -1,38 +1,38 @@
 ---
 name: write-primer
-description: Write or revise an article so a newcomer can explain a difficult idea, use it in a new case and recognize its limits. Use for plain-language explainers, practical guides, reasoned recommendations, narrative features and 把专业草稿写给外行. Start from one topic, question or draft. For note collection alone or a diagram alone, use a different workflow.
+description: Write or revise a clear article from a topic, scattered notes, source material or a rough draft. Use for technical explainers, profiles of people and ideas, practical guides, reasoned recommendations and 把专业材料写成外行能读懂的文章. For collecting notes or making a diagram alone, use a different workflow.
 ---
 
 # Primer
 
-Write in the user's language for the reader they name. Otherwise assume a curious adult new to the subject. Ask at most one question if the answer would materially change the piece. The following are editorial decisions, not article headings.
+Write in the user’s language for their reader. If unspecified, assume a curious newcomer. Ask one focused question only when the answer would materially change the piece. Keep editorial decisions private.
 
-## Read the originals
+## Recover the material
 
-Start with the supplied text, attachments and designated sources. On revision, reopen the passages behind the change. Recover details a previous draft lost. Preserve the author's judgment, voice and locked wording. Flag conflicts with locked text outside the piece.
+Read the supplied originals, attachments and designated sources first. On revision reopen the relevant passages. Recover details lost in earlier drafts. Respect the author’s judgment, voice and locked wording. Flag conflicts outside the piece.
 
-Separate evidence, interpretation and illustration. Respect source limits. Look outside the material only for requested research, necessary verification or a consequential gap. Cite facts near their use. Attribute unresolved differences, flag unavailable material and narrow unsupported claims. A writing model supplies craft, never subject facts or borrowed experience.
+Distinguish who proposed, chose, tried or observed each thing. Separate events from your interpretation and hypothetical extensions. Mark the transition when you reason beyond a source. Never invent experience, dialogue, agreement or certainty. Look outside the material only for requested research, necessary verification or a consequential gap. Attribute differences and narrow unsupported claims.
 
-## Find the point
+## Decide what the reader needs
 
-Privately name the reader's difficulty and what they should be able to judge in a fresh case. Choose an angle where that need meets the strongest material. Use timeliness only when it actually matters. Keep the requested subject steady when changing an example.
+Identify the subject, the reader’s difficulty and the one thing the piece should make clearer. Match the form to that purpose, even when the input has a different format. A request to polish a working document normally preserves its function.
 
-For an original explanation, what will readers gain beyond a list of facts? Find a connection, tradeoff or surprising limit. State the best answer you can defend and the detail that might change it. Keep a faithful summary within its brief. Let a real choice or observation carry the voice. Never manufacture firsthand experience, emotion or certainty.
+- For people and ideas, introduce each person through relevant work, explain why their approaches belong together and show what each contributes. Distinguish your synthesis from their claims.
+- For a technical explanation, supply the missing background and show how one thing causes another. Use a concrete example where it makes a hard step easier.
+- For a guide, give usable actions and observable results. For a recommendation, explain the evidence, tradeoff and conditions that could change it. For a personal account, preserve what the author actually experienced.
 
-## Build the argument
+Choose the strongest detail in the material. A source’s own decision or observation usually carries more weight than an invented dilemma. Omit details and tool names that add no understanding. Keep the requested subject central even if the example changes.
 
-Make the title and opening promise the same thing the ending delivers. Let a newcomer see a familiar stake and try a judgment before a technical detour. Introduce unfamiliar people through relevant, verified work in everyday terms. Show why their ideas belong together and where your interpretation begins.
+## Write a continuous article
 
-Choose the form that helps. A story can follow a decision through its consequences. A guide needs an observable result and a way to check it. A recommendation needs reasons and conditions that would reverse it. Name a concept when the reader first needs it. Explain how the example works and where the comparison stops.
+Let the title name the actual subject and promise only what the piece delivers. Give readers a reason to care and enough context to follow the opening before asking them to interpret a scene. State a useful point directly when suspense would only delay it. Questions belong where the reader genuinely needs an answer. Save quizzes, staged choices and exercises for requests that call for them.
 
-## Write through the turns
+Build paragraphs around complete thoughts. Keep a remark with its setting and consequence. Carry forward the fact that makes the next paragraph necessary. If a change of person, time or example costs the reader their place, restore the connection or cut the detour. Use headings for real turns. End with the consequence that matters to this reader.
 
-Break paragraphs when the thought changes. Keep a remark with its setting and what it changes. Rejoin a run of isolated lines when they explain one observation. Carry a detail from the previous paragraph into the next problem. If the connection vanishes without headings, supply the missing reason. Read for spoken rhythm, especially in Chinese. Cut interchangeable openings, repeated explanations and unnecessary subtitles.
+## Edit before delivery
 
-## Check the result
+Read the opening and ending together. Do they deliver the same article? Read through without headings, especially aloud in Chinese. Join clipped fragments, trim repeated setups and replace empty punchlines with the actual reason. If a passage confuses readers, locate the first missing premise before adding another example.
 
-- Read as a busy newcomer. What makes the next paragraph worth reading? What can I now explain or do? Where would I meet this problem myself? Repair weak passages without scoring them or forcing drama.
-- Test the claim on a new case. Check the title and closing verbs against the evidence. If only a possibility is known, “did they wait longer?” cannot become “how much longer?” Change one condition and check for exceptions, intervening actions and effects outside the chosen measure. Recheck numbers, denominators, units, uncertainty and key conditions against the originals in every version, including short ones.
-- Revisit actual reader feedback. Correct verified errors, repair the first missing step, and distinguish a useful follow-up from a reason to expand this piece. For “这段没懂”, try a different example.
+Check attributions, numbers, units, conditions and uncertainty against the originals, including in shortened versions. Privately try a counterexample when a claim generalizes. Revise the claim if it fails. Keep this check out of the article unless it helps explain the idea.
 
-Deliver the article and necessary sources by default. Keep editorial notes private unless requested. For a specific writing snag see [methods](references/methods.md). For evaluation, exercises or reader feedback see [reader checks](references/reader-check.md). Separate self-checks, simulations and observed responses. Never publish or recruit readers on your own.
+Deliver the article and necessary sources by default. For a writing snag see [methods](references/methods.md). For evaluation or reader feedback see [reader checks](references/reader-check.md). Never publish or recruit readers on your own.

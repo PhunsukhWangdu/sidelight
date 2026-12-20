@@ -96,7 +96,7 @@ Seven notes include an early guess, two measurements and a correction. [Read the
 
 Primer turns scattered notes and rough drafts into a clear article that walks a newcomer through a difficult idea.
 
-[Explore Primer](https://phunsukhwangdu.github.io/sidelight/primer/) · [Watch the 30s demo](https://phunsukhwangdu.github.io/sidelight/primer/#film) · [Install](examples/primer/README.md#install) · [Read the rewrite](examples/primer/articles/meeting.md)
+[Explore Primer](https://phunsukhwangdu.github.io/sidelight/primer/) · [Watch the 30s demo](https://phunsukhwangdu.github.io/sidelight/primer/#film) · [Install](examples/primer/README.md#install)
 
 [![Primer · From scattered notes to a clear article for beginners](docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/#film)
 

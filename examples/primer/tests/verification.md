@@ -19,15 +19,13 @@ uv run --with playwright --with pillow --with numpy python examples/primer/tools
 uv run --with playwright --with pillow python examples/primer/tools/check.py
 ```
 
-The 30-second film presents the workflow without a case study. It shows the incoming material, the choice of Primer, an audience-specific request, the organization of ideas and the resulting article structure. The request is shared with the page. The optional writing sample has its own complete input. Chrome renders the motion graphics. The generator adds original synthesized sound, captions and a looping preview in both languages. No recorded model output is implied.
+The 30-second film presents the workflow without a case study. It shows the incoming material, the choice of Primer, an audience-specific request, the organization of ideas and the resulting article structure. The request is shared with the page. Chrome renders the motion graphics. The generator adds original synthesized sound, captions and a looping preview in both languages. No recorded model output is implied.
 
-For the current product page, the last command checks the three comparisons, first-run prompt with its draft, installation command, GitHub paths, language switch, media streams and playback. Clipboard checks use an in-memory replacement. These checks cover UI behavior. They cannot show whether a visitor understands the product.
+For the current product page, the last command checks the writing request, in-page navigation, installation command, GitHub paths, language switch, media streams and playback. Clipboard checks use an in-memory replacement. These checks cover UI behavior. They cannot show whether a visitor understands the product.
 
 ## First Run Review · Primer
 
-Start with an unconfigured Codex home and the repository root after extraction. With Node.js 18+ available, run `node bin/skill.cjs install write-primer` and look for `Installed Primer`. In a new chat a visitor should have everything needed to try the example without writing a draft of their own.
-
-The previous copy button gave a request referring to a draft the visitor still had to supply. This was a gap in the sample path, not an installer error. Compare each copied example with the corresponding full draft, including the condition on Thursday’s tests. Verify that the article preserves the difference between a proposal and an approved launch. Model wording varies.
+Start with an unconfigured Codex home and the repository root after extraction. With Node.js 18+ available, run `node bin/skill.cjs install write-primer` and look for `Installed Primer`. In a fresh chat select Primer, paste your own material and identify the reader. Compare the finished article with that material. Check which parts are attributed, which are interpretations and whether a newcomer can follow the argument without the notes.
 
 A first-run walkthrough of the install path alone can pass even when the video advertises the wrong thing. Separately watch the film without the page. Identify the input, the skill invocation, the returned text and the next action. Treat any claim about comprehension as unverified until someone tries it.
 

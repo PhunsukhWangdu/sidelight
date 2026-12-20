@@ -11,7 +11,7 @@
 <path fill="currentColor" d="M2 10 25 15 25 45 2 38ZM28 15 52 10 52 38 28 45Z"/>
 <path fill="#94e5c4" d="M8 4 23 11 23 39 8 32ZM31 11 46 4 46 32 31 39Z"/>
 <path fill="currentColor" d="M12 0 25 9 25 39 12 29Z"/></svg>Primer</div><a class="byline" href="https://github.com/PhunsukhWangdu/sidelight">Sidelight ↗</a>
-  <nav><a href="#read">Sample article</a><a href="#try">Install</a><a class="lang" href="zh-CN.html" lang="zh-CN">中文</a><a class="star" href="https://github.com/PhunsukhWangdu/sidelight"><span aria-hidden="true">☆</span>Star on GitHub ↗</a></nav>
+  <nav><a href="#use">How to use</a><a href="#try">Install</a><a class="lang" href="zh-CN.html" lang="zh-CN">中文</a><a class="star" href="https://github.com/PhunsukhWangdu/sidelight"><span aria-hidden="true">☆</span>Star on GitHub ↗</a></nav>
 </header>
 <main>
 <section class="wrap hero">
@@ -20,7 +20,7 @@
     <h1>Scattered notes.<br>One <em>clear article.</em></h1>
     <p class="lead">Give Primer your notes, chat excerpts or a rough draft. Tell it who’s reading. It finds the main question and connects the ideas in an order a newcomer can follow.</p>
     <div class="actions"><a href="#try" class="jump">Get Primer ↓</a>
-    <a href="#read">Read a sample ↓</a></div>
+    <a href="#use">How to use it ↓</a></div>
   </div>
   <div id="film">
     <video controls playsinline preload="none" poster="media/poster.jpg" width="1920" height="1080" aria-label="How to turn scattered material into an article with Primer">
@@ -31,10 +31,10 @@
     <a href="media/primer.mp4">Open MP4 ↗</a></div>
   </div>
 </section>
-<section class="screen"><div class="wrap reel">
+<section id="use" class="screen"><div class="wrap reel">
   <div><p class="label">How to use it</p>
-  <h2>Who are you writing for?</h2></div>
-  <div><p>With Primer installed, select it in your AI assistant. Paste the material you want it to use and add a request like this.</p>
+  <h2>Add your material and name your audience</h2></div>
+  <div><p>Select Primer in your AI assistant. Paste your notes or draft. Adapt this request to your readers and what they need to understand.</p>
     <div class="snippet"><pre id="request">Turn these notes into an article for beginners. Start with the main question, then explain why it matters and what to do.</pre><button class="copy" data-copy="request" hidden>Copy</button></div>
     <p>You get a complete article. If a paragraph is hard to follow, point it out and ask for a clearer explanation.</p></div>
 </div></section>
@@ -45,79 +45,14 @@
   <details open><summary>Codex · tested installer</summary>
     <p>Open a terminal in <code>sidelight-main</code>. Run this once with Node.js 18 or later.</p>
     <div class="snippet"><pre id="command">node bin/skill.cjs install write-primer</pre><button class="copy" data-copy="command" hidden>Copy</button></div>
-    <p>Look for <code>Installed Primer</code>. In a new chat, type <code>$write-primer</code>, then paste your request and material or the complete sample below.</p>
+    <p>Look for <code>Installed Primer</code>. In a new chat, type <code>$write-primer</code>, then paste your request and material.</p>
     <a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/examples/primer/README.md#install">Project install and removal ↗</a>
   </details>
   <details><summary>Other AI assistants · check compatibility</summary>
     <p>If your tool supports SKILL.md folders, follow its own import instructions for the whole write-primer folder. Installation and invocation vary by tool. We have not verified other clients.</p>
   </details>
-  <div class="actions"><a class="jump" href="#read">Try a complete sample ↓</a><a href="https://github.com/PhunsukhWangdu/sidelight">GitHub repository ↗</a></div>
+  <div class="actions"><a class="jump" href="#use">Copy a writing request ↑</a><a href="https://github.com/PhunsukhWangdu/sidelight">GitHub repository ↗</a></div>
 </section>
-<details class="paper" id="read">
-  <summary class="wrap">Optional writing sample · compare the draft and article</summary>
-  <div class="wrap review">
-  <div><p class="label">Sample assignment</p>
-    <h2>A guide for a new colleague</h2>
-    <p>This fictional draft is about checking AI meeting notes. The writer wants a first-time reader to know what to verify before sharing them.</p>
-    <p>Select Primer, copy the request and source material together and send them in a new chat. Compare the result below. Wording may vary.</p>
-    <button class="copy jump" data-copy="trial" hidden>Copy request + draft</button>
-    <details class="trial-text"><summary>View the complete message</summary><pre id="trial">Rewrite this draft for someone sharing AI meeting notes for the first time. Show what to check before hitting send.
-
-Semantic fidelity in AI-generated meeting summaries
-
-Compression can omit preconditions and alter the level of commitment. Verify key conclusions against the original statements before distribution.
-
-For example, someone said, “If the tests pass on Thursday, we could let two customers try it on Friday.” The AI notes say, “Launch on Friday.” Nobody approved the plan.
-
-Review the date, scope and decision status. Flag unresolved items.</pre></details>
-  </div>
-  <div class="manuscript">
-    <div class="folio">Sample edit
-      <div class="choices" role="group" aria-label="Compare a passage" hidden><button aria-controls="edit-0" aria-pressed="true">Title</button><button aria-controls="edit-1" aria-pressed="false">Opening</button><button aria-controls="edit-2" aria-pressed="false">Advice</button></div>
-    </div>
-    <p class="brief">Rewrite this draft for someone sharing AI meeting notes for the first time. Show what to check before hitting send.</p>
-    <div class="pages" aria-live="polite" aria-atomic="true"><div id="edit-0" class="pair" >
-        <div class="label">Draft · Title</div>
-        <blockquote>Semantic fidelity in AI-generated meeting summaries</blockquote>
-        <div class="label">Primer rewrite</div>
-        <div class="rewrite">How did “Launch on Friday” get into the notes when nobody said yes?</div>
-        <p class="note">The new title gives readers a decision to question.</p>
-      </div><div id="edit-1" class="pair" hidden>
-        <div class="label">Draft · Opening</div>
-        <blockquote>Compression can omit preconditions and alter the level of commitment. Verify key conclusions against the original statements before distribution.</blockquote>
-        <div class="label">Primer rewrite</div>
-        <div class="rewrite">You’ve just sent your first set of AI meeting notes. A message from sales pops up. “Can I tell my customers about Friday’s launch?”</div>
-        <p class="note">A colleague is about to act. Now the reader has a reason to check the notes.</p>
-      </div><div id="edit-2" class="pair" hidden>
-        <div class="label">Draft · Advice</div>
-        <blockquote>Review the date, scope and decision status. Flag unresolved items.</blockquote>
-        <div class="label">Primer rewrite</div>
-        <div class="rewrite">Who agreed to do it? For whom? What still has to happen first?</div>
-        <p class="note">Three questions readers can use on their next draft.</p>
-      </div></div>
-    <a href="#texts">Compare full texts ↓</a>
-  </div></div>
-  <div id="texts" class="wrap spread">
-  <aside>
-    <div class="label">Fictional draft</div>
-    <h2>Semantic fidelity in AI-generated meeting summaries</h2><p>Compression can omit preconditions and alter the level of commitment. Verify key conclusions against the original statements before distribution.</p>
-<p>For example, someone said, “If the tests pass on Thursday, we could let two customers try it on Friday.” The AI notes say, “Launch on Friday.” Nobody approved the plan.</p>
-<p>Review the date, scope and decision status. Flag unresolved items.</p>
-    <a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/examples/primer/articles/meeting-draft.md">Open draft on GitHub ↗</a>
-  </aside>
-  <article><div class="label">Rewritten article</div>
-    <h2>How did “Launch on Friday” get into the notes when nobody said yes?</h2><p>You’ve just sent your first set of AI meeting notes. A message from sales pops up. “Can I tell my customers about Friday’s launch?”</p>
-<p>You remember hearing Friday, but you hesitate to give a customer a firm date. You pull up the transcript. “If the tests pass on Thursday, we could let two customers try it on Friday.”</p>
-<p>The easiest detail to check is the one the summary got right. Both versions say Friday. Look at the words around it.</p>
-<p>Drop “if” and the tests might as well have passed. Turn “two customers” into a general launch and anyone in sales could assume their clients qualify. Most important of all, somebody said “we could.” Nobody said “let’s do it.” The notes made that decision for the team.</p>
-<p>Even if you fix the line to read “Two customers will try it on Friday,” sales still has a good reason to ask which two to call. A sentence that sounds like a decision sets people to work.</p>
-<p>Try this instead. “Someone proposed a Friday trial for two customers if Thursday’s tests pass. The team hasn’t decided whether to go ahead.” Now sales knows to hold off on making a promise.</p>
-<p>Before you send the next summary, pick a line that might prompt someone to act. <strong>Who agreed to do it? For whom? What still has to happen first?</strong> If the transcript leaves a question open, let the reader know.</p>
-<p>Suppose a manager says, “If we can book a room, we could run a workshop next week.” Would you send a calendar invite yet? What would you ask first?</p>
-    <div class="actions"><a href="#try" class="jump">Get Primer ↑</a><a href="https://github.com/PhunsukhWangdu/sidelight">Sidelight on GitHub ↗</a></div>
-  </article>
-  </div>
-</details>
 </main>
 <footer><div class="wrap">
   <div><a href="https://github.com/PhunsukhWangdu/sidelight">PhunsukhWangdu / sidelight ↗</a>

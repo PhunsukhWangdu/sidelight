@@ -2,7 +2,7 @@
 
 Primer turns scattered notes and rough drafts into a clear article that walks a newcomer through a difficult idea.
 
-[Watch the 30s demo](https://phunsukhwangdu.github.io/sidelight/primer/#film) · [Draft](articles/meeting-draft.md) · [Full article](articles/meeting.md) · [Install](#install) · [中文](README.zh-CN.md)
+[Watch the 30s demo](https://phunsukhwangdu.github.io/sidelight/primer/#film) · [Install](#install) · [中文](README.zh-CN.md)
 
 Select Primer in your AI assistant. Paste your material and say who the article is for.
 
@@ -14,7 +14,7 @@ Primer finds a central question, combines overlapping ideas and builds an explan
 
 ## Install
 
-[See a rewrite](https://phunsukhwangdu.github.io/sidelight/primer/#read) · [Star Sidelight on GitHub](https://github.com/PhunsukhWangdu/sidelight)
+[Star Sidelight on GitHub](https://github.com/PhunsukhWangdu/sidelight)
 
 The [skill folder](../../skills/write-primer) contains SKILL.md and its references. For other tools that accept SKILL.md folders, follow the host’s import instructions and keep the folder intact. Compatibility outside Codex has not been verified.
 
@@ -35,36 +35,10 @@ Skip the command above. From the Sidelight root, run `node examples/primer/tools
 
 </details>
 
-Start a **new Codex chat** in the project. Copy the entire optional trial below. It includes a fictional draft.
+Start a new chat with `$write-primer`. Paste your material and say who the readers are and what they should understand. Flag any wording to preserve or details that still need verification.
 
-```text
-$write-primer Rewrite this draft for someone sharing AI meeting notes for the first time. Show what to check before hitting send.
+Primer returns an article with the sources it needs. If a passage is confusing, point to it and ask Primer to revisit the original material.
 
-Semantic fidelity in AI-generated meeting summaries
+[Writing instructions](../../skills/write-primer/SKILL.md) · [How to use Primer](https://phunsukhwangdu.github.io/sidelight/primer/#use)
 
-Compression can omit preconditions and alter the level of commitment. Verify key conclusions against the original statements before distribution.
-
-For example, someone said, “If the tests pass on Thursday, we could let two customers try it on Friday.” The AI notes say, “Launch on Friday.” Nobody approved the plan.
-
-Review the date, scope and decision status. Flag unresolved items.
-```
-
-Read the result as a new colleague. Is it clear that Friday was a proposal? Which words would you check against the transcript? The exact wording can vary.
-
-Template for your own material · replace the bracketed text before sending.
-
-```text
-$write-primer Rewrite this guide for a first-time user. Keep paragraph three verbatim. Give each step a visible check. [Paste your draft.]
-```
-
-By default you get an article and necessary sources. Ask for a test, a second audience or a new example where you got stuck. Check claims before publishing. A fluent explanation can still miss a condition.
-
-More examples · [Technical rewrite](articles/read.md) · [Averages on a bus](articles/bus.zh-CN.md) (Chinese)
-
-## What was checked
-
-[Six trial inputs and a failed draft](tests/runs.zh-CN.md) · [Local verification](tests/verification.md) · [Skill instructions](../../skills/write-primer/SKILL.md)
-
-The author checked the examples and used independent model reviews. The first draft left out a limit. A revised passage and a new question address it. **No human reader results yet.** A five-reader pilot is prepared in Chinese. Small samples can help locate confusing passages.
-
-For offline use, open `docs/primer/index.html` in the checkout. The pages use local assets and make no tracking requests. Public preview by [PhunsukhWangdu](https://github.com/PhunsukhWangdu). No license has been selected.
+Public preview. No human reader study yet. No license selected. Open `docs/primer/index.html` to browse offline.

@@ -9,7 +9,7 @@ import wave
 import numpy as np
 from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
-from sample import MARK, REPO, SITE, writing_request
+from content import MARK, REPO, SITE, writing_request
 
 MEDIA = SITE / 'media'
 FPS, LENGTH, RATE = 24, 30, 48000
