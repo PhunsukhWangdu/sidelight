@@ -10,6 +10,12 @@ MARK = '''<svg class="mark" viewBox="0 0 54 48" aria-hidden="true">
 <path fill="currentColor" d="M12 0 25 9 25 39 12 29Z"/></svg>'''
 
 
+def writing_request(zh):
+    if zh:
+        return '请把这些材料写成一篇给新手看的文章。先说清核心问题，再一步步解释原因和做法。'
+    return 'Turn these notes into an article for beginners. Start with the main question, then explain why it matters and what to do.'
+
+
 class Example:
     def __init__(self, zh):
         self.zh = zh
@@ -21,7 +27,7 @@ class Example:
                          '把这篇草稿写给第一次用 AI 整理会议纪要的同事，让他知道发出去之前该检查什么。')
         self.draft = self.paragraphs('meeting-draft')
         self.article = self.paragraphs('meeting')
-        self.prompt = '$write-primer ' + self.request + '\n\n' + '\n\n'.join(self.draft)
+        self.prompt = self.request + '\n\n' + '\n\n'.join(self.draft)
         self.edits = [
             (t('Title', '标题'), 0, 0, t('The new title gives readers a decision to question.', '把“语义保真性”换成一件读者会追问的事。')),
             (t('Opening', '开头'), 1, 1, t('A colleague is about to act. Now the reader has a reason to check the notes.', '先让读者接到销售的追问，再解释为什么要核对纪要。')),

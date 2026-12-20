@@ -1,26 +1,24 @@
-"""Render a 30-second, illustrated Codex workflow from the same draft as the site."""
+"""A topic-free illustrated product walkthrough. Render the same story in both languages."""
 from html import escape
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from io import BytesIO
-import re
 import subprocess
 import wave
 
 import numpy as np
 from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
-from sample import Example, MARK, REPO, SITE
+from sample import MARK, REPO, SITE, writing_request
 
 MEDIA = SITE / 'media'
 FPS, LENGTH, RATE = 24, 30, 48000
 CUES = [
-    (0, 'Start with a draft that assumes too much.', '这段话，第一次写纪要的人能看懂吗？'),
-    (4.5, 'Attach the draft in Codex. Tell Primer who will read it and why.', '在 Codex 附上草稿，告诉 Primer 写给谁、读完要会做什么。'),
-    (10.5, 'Read the new opening. A colleague needs an answer.', '看改写后的开头。销售在等你的答复。'),
-    (16, 'Compare the titles. What would make you keep reading?', '对照两个标题。哪个更让你想读下去？'),
-    (20.5, 'The abstract advice becomes three questions you can use.', '再看结尾。抽象的核验要求，变成了三个能直接问的问题。'),
-    (26, 'Find the install guide and star Sidelight on GitHub.', '去 GitHub 查看安装方法。喜欢 Primer，欢迎给 Sidelight 加星。'),
+    (0, 'Your notes overlap. A new reader has no idea where to start.', '笔记、聊天记录、草稿堆在一起，读者很难看出重点。'),
+    (5, 'Select Primer, add your material and say who will read it.', '在 AI 助手里选用 Primer，贴上材料，告诉它写给谁看。'),
+    (12, 'Primer connects related ideas and fills in the missing transitions.', 'Primer 合并重复的内容，讲清各段之间的联系。'),
+    (18, 'You get a complete article that a newcomer can follow.', '你拿到的是一篇有头有尾、新手也能读懂的文章。'),
+    (25, 'Get Primer on GitHub. If it helps, star Sidelight.', '去 GitHub 获取 Primer。觉得好用，欢迎给 Sidelight 加星。'),
 ]
 
 
@@ -28,96 +26,109 @@ def stamp(t):
     return f'00:00:{t:06.3f}'
 
 
-def scenes(sample):
-    t = sample.t
-    draft, article = sample.draft, sample.article
-    def card(label, title, text):
-        return f'<aside><div class="file">{label}</div><h2>{escape(title)}</h2><p>{escape(text)}</p></aside>'
-    def spread(label, headline, paper):
-        return f'<section><small>{label}</small><h1>{headline}</h1></section>{paper}'
-    yield spread('01 &nbsp; / &nbsp; '+t('The draft','原稿'),
-                 t('Who’s this<br>draft <em>for?</em>', '这篇草稿<br>写给<em>谁看？</em>'),
-                 card(t('Draft excerpt','草稿节选'), draft[0], draft[1]))
-    yield f'''<div class="composer"><div class="file">{t('New chat in Codex','新建 Codex 对话')}</div>
-        <div class="badge">+ &nbsp; meeting-draft{sample.ext}.md</div>
-        <p><code>$write-primer</code> <span class="type">{escape(sample.request)}</span></p>
-        <div class="row">{t('Draft attached','已附上原稿')}<div class="send">↑</div></div></div>'''
-    yield spread('02 &nbsp; / &nbsp; '+t('The article','成稿节选'),
-                 t('Give readers<br>a <em>reason</em><br>to care.', '让读者<br>有理由<br><em>读下去。</em>'),
-                 card(t('Primer  /  Opening','Primer  /  文章开头'), article[0], article[1]))
-    for k in (0, 2):
-        name, i, j, _ = sample.edits[k]
-        result = re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>', escape(article[j]))
-        if k == 2:
-            result = '<strong>'+result.split('<strong>')[1].split('</strong>')[0]+'</strong>'
-        yield f'''<div class="edit"><div class="body">
-          <section><div class="file">{t('Draft','原稿')} &nbsp; / &nbsp; {name}</div><p>{escape(draft[i])}</p></section>
-          <aside><div class="file">Primer &nbsp; / &nbsp; {name}</div>
-          <h2 class="{'long' if k else ''}">{result}</h2></aside></div></div>'''
-    yield f'''<div class="end">{MARK}<h1>{t('Install from the Sidelight folder.', '在 Sidelight 目录安装 Primer。')}</h1>
-           <code>node bin/skill.cjs install write-primer</code><p>{REPO.removeprefix('https://')} ↗</p></div>'''
+def scenes(zh):
+    def t(en, cn):
+        return cn if zh else en
+
+    def left(title, body):
+        return f'<div class="left"><h1>{title}</h1><p>{body}</p></div>'
+
+    sources = t(['Notes','Chat excerpts','Drafts'], ['笔记','聊天摘录','草稿'])
+    shades = ['#ffc796','#c8b6f4','#98e6c3']
+    pile = '<div class="pile">' + ''.join(
+        f'<div class="note"><b>{name}</b><i></i><i></i><i></i><i></i></div>'
+        for name in sources) + '</div>'
+    yield left(t('Lots of notes.<br><em>Where to start?</em>', '材料一大堆，<br><em>从哪儿写起？</em>'),
+               t('The key points are scattered across drafts and conversations.', '同一个观点说了好几遍，最重要的那句话却埋在聊天记录里。')) + pile
+
+    files = ''.join(f'<b style="--shade:{shades[k]};--delay:{.3+k*.32}s">+ {name}</b>'
+                    for k,name in enumerate(sources))
+    yield f'''<div class="chat"><div class="chat-top">{t('Writing skill','写作技能')}
+        <div class="active"><span>✓</span> Primer</div></div><div class="files">{files}</div>
+        <p><span class="type">{escape(writing_request(zh))}</span></p><div class="send">↑</div></div>'''
+
+    steps = t(['Find the main question','Group related ideas','Put the steps in order'],
+              ['找出核心问题','合并重复观点','理清前因后果'])
+    strips = ''.join(f'<div class="strip" style="--start:{dx}px;--offset:{dy}px;--tilt:{a}deg;--shade:{shades[k]};--delay:{k*1.35}s"><b>0{k+1}</b>{steps[k]}</div>'
+                     for k,(dx,dy,a) in enumerate([(-40,90,-4),(36,-23,5),(-53,-68,-3)]))
+    yield left(t('One question<br><em>ties it together.</em>', '找到贯穿全文的<br><em>那个问题。</em>'),
+               t('What does the reader need to know first? What will they ask next?', '读者先要弄清什么？明白这一点后，又会追问什么？')) + f'<div class="stack">{strips}</div>'
+
+    parts = t([('Opening','Why it matters'),('Body','How it works'),('Ending','What to do next')],
+              [('开头','为什么值得读'),('正文','一步步讲清原理'),('结尾','读完知道怎么用')])
+    body = ''.join(f'<div class="part" style="--shade:{shades[k]};--delay:{.3+k*1.3}s"><b>{label}</b>{text}<i></i><i></i></div>'
+                   for k,(label,text) in enumerate(parts))
+    yield left(t('One article.<br><em>Easy to follow.</em>', '文章有条理，<br><em>新手也能懂。</em>'),
+               t('Each paragraph answers a question raised by the one before it.', '每一段都接得上前一段，第一次接触这个话题的人也能跟上。')) + f'<div class="page"><h2>{t("A title that names the question","标题点出读者关心的问题")}</h2>{body}</div>'
+
+    yield f'''<div class="end">{MARK}<h1>{t('Turn your notes into an article.', '用 Primer，把材料写成文章。')}</h1>
+        <div class="star">☆ {t('Star Sidelight on GitHub','去 GitHub 给 Sidelight 加星')} ↗</div>
+        <p>{REPO.removeprefix('https://')}</p></div>'''
 
 
-def capture(browser, sample):
+def poster(browser, zh):
+    """Show the transformation without a timeline, controls or a client logo."""
+    page = browser.new_page(viewport={'width':1920, 'height':1080})
+    style = Path(__file__).with_name('film.css').read_text()
+    frames = list(scenes(zh))
+    pile = frames[0][frames[0].index('<div class="pile">'):]
+    article = frames[3][frames[3].index('<div class="page">'):]
+    page.set_content(f'<!doctype html><html lang="{"zh-CN" if zh else "en"}">'
+                     f'<style>{style} * {{animation:none!important}}</style>'
+                     f'<div class="poster">{pile}<div class="arrow">→</div>{article}</div>')
+    page.evaluate("document.fonts.ready")
+    path = MEDIA / ('poster.zh-CN.jpg' if zh else 'poster.jpg')
+    page.screenshot(path=path, quality=92)
+    page.close()
+
+
+def capture(browser, zh):
     page = browser.new_page(viewport={'width':1920, 'height':1080})
     style = Path(__file__).with_name('film.css').read_text()
     frames = {}
-    for k, content in enumerate(scenes(sample)):
+    for k, content in enumerate(scenes(zh)):
         start, *captions = CUES[k]
-        page.set_content(f'''<!doctype html><html lang="{sample.lang}"><style>{style}</style>
-        <header><b>{MARK}Primer</b><nav>{sample.t('Illustrative example','示例演示')}<i>$write-primer</i></nav></header>
-        <main>{content}</main><footer>{captions[sample.zh]}</footer></html>''')
-        page.evaluate("document.fonts.ready")
+        page.set_content(f'''<!doctype html><html lang="{'zh-CN' if zh else 'en'}"><style>{style}</style>
+        <header><b>{MARK}Primer</b><span>{'写作技能  /  使用流程' if zh else 'Writing skill  /  How it works'} &nbsp; {k+1} / 5</span></header>
+        <main>{content}</main><footer>{captions[zh]}</footer></html>''')
+        page.evaluate("""async () => {
+          await document.fonts.ready
+          window.moves=document.getAnimations()
+          for(const m of moves){m.pause();m.currentTime=8000}
+        }""")
         assert page.evaluate("""() => [...document.querySelectorAll('main *,footer')].every(el=>{
           const r=el.getBoundingClientRect()
-          return r.x>=0 && r.right<=1920 && (el.tagName==='FOOTER' ? el.scrollHeight<=142 : r.top>=154 && r.bottom<=935)
-        })"""), (sample.lang,k)
-        # Measure each word or glyph on its final line for incremental typing.
-        selector = '.type' if k == 1 else ('aside h2' if k in (0,2,3,4) else 'code')
-        rects = page.locator(selector).evaluate("""el=>{
-          const range=document.createRange()
-          range.selectNodeContents(el)
-          return [...range.getClientRects()].map(r=>[r.left,r.top,r.width,r.height])
-        }""")
-        image = Image.open(BytesIO(page.screenshot())).convert('RGB')
-        send = page.locator('.send').bounding_box() if k == 1 else None
-        frames[start] = image, rects, send
+          return r.x>=0 && r.right<=1920 && (el.tagName==='FOOTER' ? el.scrollHeight<=142 : r.top>=145 && r.bottom<=938)
+        })"""), ('layout',zh,k)
+        # Capture only motion intervals. Hold the settled frames at full frame rate.
+        intervals = [[(0,1.9)],[(.3,1.4),(5.8,6.6)],[(j*1.35,j*1.35+.82) for j in range(3)],
+                     [(.3+j*1.3,.88+j*1.3) for j in range(3)],[(.55,1.2)]][k]
+        rects = page.locator('.type').evaluate("""el=>{
+            const r=document.createRange()
+            r.selectNodeContents(el)
+            return [...r.getClientRects()].map(b=>[b.left,b.top,b.width,b.height])
+        }""") if k==1 else []
+        for tick in sorted({0,*[i for a,b in intervals for i in range(round(a*FPS),round(b*FPS)+2)]}):
+            page.evaluate('(time)=>{for(const m of moves)m.currentTime=time}',tick*1000/FPS)
+            frames[start+tick/FPS] = page.screenshot(), rects
     page.close()
     return frames
 
 
 def animate(frames, t):
-    start = max(v for v in frames if v<=t)
-    base, rects, send = frames[start]
-    age = t-start
-    img = base.copy()
+    key = max(v for v in frames if v <= t)
+    data, rects = frames[key]
+    img = Image.open(BytesIO(data)).convert('RGB')
     draw = ImageDraw.Draw(img)
-    if start == 4.5:
-        progress = min(1,max(0,(age-.35)/2.65))
-        left = progress*sum(r[2] for r in rects)
+    if rects and t<10:
+        left = max(0,(t-6.45)/3.55)*sum(r[2] for r in rects)
         for x,y,w,h in rects:
-            if left < w:
+            if left<w:
                 edge = round(x+max(0,left))
                 draw.rectangle((edge,round(y),round(x+w)+2,round(y+h)),fill='#fffdf6')
                 if left>=0:
                     draw.line((edge,y,edge,y+h),fill='#321c4b',width=4)
             left -= w
-        if 5.05<age<5.75:
-            r = 47+int((age-5.05)*33)
-            x = send['x'] + send['width']/2
-            y = send['y'] + send['height']/2
-            draw.ellipse((x-r,y-r,x+r,y+r),outline='#378969',width=4)
-    elif start in (0,10.5,16):
-        x,y,w,h = rects[-1]
-        width = int(w*min(1,max(0,(age-.45)/1.1)))
-        if width:
-            draw.line((x,y+h+3,x+width,y+h-3),fill='#429574',width=8)
-    if start and age<.38:
-        prev = frames[max(v for v in frames if v<start)][0]
-        edge = round(1920*(1-age/.38)**3)
-        if edge:
-            img.paste(prev.crop((0,0,edge,1080)),(0,0))
-            draw.rectangle((edge,0,edge+14,1080),fill='#98e6c3')
     draw.rectangle((0,0,round(1920*t/LENGTH),7),fill='#42a684')
     return img
 
@@ -140,7 +151,7 @@ def sound(path):
     for t, *_ in CUES:
         note(t+.38, 784, 1.2, .09, 4)
     for i in range(14):
-        note(4.9+i*.19, 610+i%4*75, .08, .036, 44)
+        note(6.45+i*.245, 610+i%4*75, .08, .036, 44)
     out[-RATE:] *= np.linspace(1,0,RATE)[:,None]
     with wave.open(str(path),'wb') as file:
         file.setparams((2,2,RATE,0,'NONE',''))
@@ -149,8 +160,8 @@ def sound(path):
 
 def export(browser, zh, tmp):
     stem = 'primer.zh-CN' if zh else 'primer'
-    frames = capture(browser,Example(zh))
-    frames[10.5][0].save(MEDIA / ('poster' + ('.zh-CN' if zh else '') + '.jpg'),quality=92)
+    frames = capture(browser,zh)
+    poster(browser,zh)
     lines = ['WEBVTT\n']
     for i,cue in enumerate(CUES):
         end = CUES[i+1][0] if i+1 < len(CUES) else LENGTH

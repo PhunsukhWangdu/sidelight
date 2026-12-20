@@ -1,6 +1,6 @@
-![Sidelight · Codex skills](assets/header.svg)
+![Sidelight · AI skills](assets/header.svg)
 
-Sidelight 收录了 8 个可单独安装的 Codex 技能，帮你找到合适的技能、梳理决策、讲解原理、写作排版和检查发布前的问题。
+Sidelight 收录了 8 个可单独安装的 AI 技能，帮你找到合适的技能、梳理决策、讲解原理、写作排版和检查发布前的问题。
 
 [双语体验馆](https://phunsukhwangdu.github.io/sidelight/zh-CN.html) · [English](README.md) · [同一个例子，不同工具怎么用](examples/checks/README.zh-CN.md#one-minute) · [反馈问题](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
 
@@ -10,7 +10,7 @@ Sidelight 收录了 8 个可单独安装的 Codex 技能，帮你找到合适的
 | **[Sketch](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/rollout)** | 把冗长的 AI 回答浓缩成一句建议和一张带编号的决策图。想改哪一步，直接说编号。 | [`answer-map`](examples/sketch/README.zh-CN.md#安装) |
 | **[Trace](https://phunsukhwangdu.github.io/sidelight/trace/zh-CN.html)** | 把复杂的技术原理拆成几个步骤，生成讲解图、短视频或能暂停回放的互动演示。 | [`trace-concept`](docs/trace/README.zh-CN.md#安装) |
 | **[Weave](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)** | 按主题整理你主动保存的笔记和聊天片段，写成一篇能逐条核对来源的文章。 | [`weave-notes`](docs/weave/README.zh-CN.md#安装) |
-| **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)** | 把复杂概念或专业稿件写成新手也能看懂的文章，用熟悉的例子讲清原理，再用新问题检验理解。 | [`write-primer`](examples/primer/README.zh-CN.md#安装) |
+| **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)** | 把零散材料和草稿写成一篇有条理的文章，让新手也能读懂复杂概念。 | [`write-primer`](examples/primer/README.zh-CN.md#安装) |
 | **[Folio](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html)** | 为成稿排版，在难懂的段落配图，保留原文措辞，输出适合手机、GitHub 和微信公众号的版本。 | [`layout-article`](docs/folio/README.zh-CN.md#安装) |
 
 ## 另外两个轻量检查工具
@@ -19,6 +19,8 @@ Sidelight 收录了 8 个可单独安装的 Codex 技能，帮你找到合适的
 - [First Run Review](examples/checks/README.zh-CN.md#first-run-review) · 按新手路线走一遍，找出第一处会卡住的步骤。
 
 ## 只安装你需要的技能
+
+以下命令用于 Codex。使用其他工具前，请先确认对应技能的要求。
 
 **Skill Radar** 请用[专用安装命令](#安装一次)。其他技能请先准备 Git 和近期的 Node.js 长期支持版。以在所有 Codex 项目里使用 Trace 为例，在没有 `sidelight` 子目录的位置运行。
 
@@ -91,11 +93,11 @@ $weave-notes 请根据下面三条笔记，给第一次带娃去湖边的家长�
 
 ## Primer
 
-Primer 把复杂概念或专业稿件写成新手也能看懂的文章，用熟悉的例子讲清原理，再用新问题检验理解。
+Primer 把零散材料和草稿写成一篇有条理的文章，让新手也能读懂复杂概念。
 
-[看原稿和成稿对照](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html) · [看 30 秒改稿演示](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film) · [安装](examples/primer/README.zh-CN.md#安装) · [读改写后的文章](examples/primer/articles/meeting.zh-CN.md)
+[了解 Primer](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html) · [看 30 秒使用演示](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film) · [安装](examples/primer/README.zh-CN.md#安装) · [读改写后的文章](examples/primer/articles/meeting.zh-CN.md)
 
-[![Primer · 在 Codex 中附上草稿，指定读者，对照改写效果](docs/primer/media/primer.zh-CN.gif)](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film)
+[![Primer · 从零散材料到一篇新手也能读懂的文章](docs/primer/media/primer.zh-CN.gif)](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film)
 
 ## Folio
 

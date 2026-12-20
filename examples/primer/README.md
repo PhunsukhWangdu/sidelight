@@ -1,18 +1,24 @@
 # Primer
 
-Primer turns a difficult topic or a technical draft into a beginner’s guide with examples and a question to check understanding.
+Primer turns scattered notes and rough drafts into a clear article that walks a newcomer through a difficult idea.
 
 [Watch the 30s demo](https://phunsukhwangdu.github.io/sidelight/primer/#film) · [Draft](articles/meeting-draft.md) · [Full article](articles/meeting.md) · [Install](#install) · [中文](README.zh-CN.md)
 
-> `$write-primer` Rewrite this draft for someone sharing AI meeting notes for the first time. Show what to check before hitting send.
+Select Primer in your AI assistant. Paste your material and say who the article is for.
 
-[![Primer · Attach a draft in Codex, name the reader and compare the rewrite](../../docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/#film)
+> Turn these notes into an article for beginners. Start with the main question, then explain why it matters and what to do.
 
-The fictional draft opens with “Semantic fidelity in AI-generated meeting summaries.” Primer gives the reader a colleague waiting for a launch date. At the end, the reader has three questions to ask before sending the next summary.
+[![Primer · From scattered notes to a clear article for beginners](../../docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/#film)
+
+Primer finds a central question, combines overlapping ideas and builds an explanation in the order the reader needs. The output is a complete article.
 
 ## Install
 
-[See a rewrite](https://phunsukhwangdu.github.io/sidelight/primer/) · [Star Sidelight on GitHub](https://github.com/PhunsukhWangdu/sidelight)
+[See a rewrite](https://phunsukhwangdu.github.io/sidelight/primer/#read) · [Star Sidelight on GitHub](https://github.com/PhunsukhWangdu/sidelight)
+
+The [skill folder](../../skills/write-primer) contains SKILL.md and its references. For other tools that accept SKILL.md folders, follow the host’s import instructions and keep the folder intact. Compatibility outside Codex has not been verified.
+
+### Codex · tested installer
 
 For all your projects, [download Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip), unzip it and open a terminal in `sidelight-main`. A current clone works too. With Node.js 18+ run this once.
 
@@ -29,7 +35,7 @@ Skip the command above. From the Sidelight root, run `node examples/primer/tools
 
 </details>
 
-Start a **new Codex chat** in the project and try one message at a time.
+Start a **new Codex chat** in the project. Copy the entire optional trial below. It includes a fictional draft.
 
 ```text
 $write-primer Rewrite this draft for someone sharing AI meeting notes for the first time. Show what to check before hitting send.
@@ -44,6 +50,8 @@ Review the date, scope and decision status. Flag unresolved items.
 ```
 
 Read the result as a new colleague. Is it clear that Friday was a proposal? Which words would you check against the transcript? The exact wording can vary.
+
+Template for your own material · replace the bracketed text before sending.
 
 ```text
 $write-primer Rewrite this guide for a first-time user. Keep paragraph three verbatim. Give each step a visible check. [Paste your draft.]

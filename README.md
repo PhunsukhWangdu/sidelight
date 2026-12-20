@@ -1,6 +1,6 @@
-![Sidelight · Codex skills](assets/header.svg)
+![Sidelight · AI skills](assets/header.svg)
 
-Sidelight is a collection of eight skills for Codex. Install them individually to find useful skills, make decisions, explain technical ideas, write articles or check your work.
+Sidelight is a collection of eight AI skills. Install them individually to find useful skills, make decisions, explain technical ideas, write articles or check your work.
 
 [Interactive gallery](https://phunsukhwangdu.github.io/sidelight/) · [简体中文](README.zh-CN.md) · [Compare tools on one question](examples/checks/README.md#one-minute) · [Report a rough edge](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
 
@@ -10,7 +10,7 @@ Sidelight is a collection of eight skills for Codex. Install them individually t
 | **[Sketch](https://phunsukhwangdu.github.io/sidelight/sketch/)** | Condenses a long AI answer into a recommendation and a numbered diagram you can correct step by step. | [`answer-map`](examples/sketch/README.md#install) |
 | **[Trace](https://phunsukhwangdu.github.io/sidelight/trace/)** | Explains how a technical concept works with a diagram, a short video or an interactive walkthrough. | [`trace-concept`](docs/trace/README.md#install) |
 | **[Weave](https://phunsukhwangdu.github.io/sidelight/weave/)** | Organizes notes and chat excerpts you save into an article you can trace back to its sources. | [`weave-notes`](docs/weave/README.md#install) |
-| **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/)** | Turns a difficult topic or a technical draft into a beginner’s guide with examples and a question to check understanding. | [`write-primer`](examples/primer/README.md#install) |
+| **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/)** | Turns scattered notes and rough drafts into a clear article that walks a newcomer through a difficult idea. | [`write-primer`](examples/primer/README.md#install) |
 | **[Folio](https://phunsukhwangdu.github.io/sidelight/folio/)** | Formats a finished article for mobile, GitHub and WeChat, adding diagrams while preserving your wording. | [`layout-article`](docs/folio/README.md#install) |
 
 ## Two smaller checks
@@ -19,6 +19,8 @@ Sidelight is a collection of eight skills for Codex. Install them individually t
 - [First Run Review](examples/checks/README.md#first-run-review) · Find the first quickstart step a new user cannot complete.
 
 ## Install one skill
+
+These commands install skills for Codex. For other tools, check the individual skill’s requirements first.
 
 For **Skill Radar**, [use its dedicated installer](#try-it). For the other skills, use a current Node.js LTS and Git. For example, to install Trace across your Codex projects, run this in a folder without a `sidelight` subfolder.
 
@@ -92,11 +94,11 @@ Seven notes include an early guess, two measurements and a correction. [Read the
 
 ## Primer
 
-Primer turns a difficult topic or a technical draft into a beginner’s guide with examples and a question to check understanding.
+Primer turns scattered notes and rough drafts into a clear article that walks a newcomer through a difficult idea.
 
-[See the draft and rewrite](https://phunsukhwangdu.github.io/sidelight/primer/) · [Watch the 30s demo](https://phunsukhwangdu.github.io/sidelight/primer/#film) · [Install](examples/primer/README.md#install) · [Read the rewrite](examples/primer/articles/meeting.md)
+[Explore Primer](https://phunsukhwangdu.github.io/sidelight/primer/) · [Watch the 30s demo](https://phunsukhwangdu.github.io/sidelight/primer/#film) · [Install](examples/primer/README.md#install) · [Read the rewrite](examples/primer/articles/meeting.md)
 
-[![Primer · Attach a draft in Codex, name the reader and compare the rewrite](docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/#film)
+[![Primer · From scattered notes to a clear article for beginners](docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/#film)
 
 ## Folio
 

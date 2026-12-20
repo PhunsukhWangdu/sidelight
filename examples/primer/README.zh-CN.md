@@ -1,18 +1,24 @@
 # Primer
 
-Primer 把复杂概念或专业稿件写成新手也能看懂的文章，用熟悉的例子讲清原理，再用新问题检验理解。
+Primer 把零散材料和草稿写成一篇有条理的文章，让新手也能读懂复杂概念。
 
-[看 30 秒改稿演示](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film) · [模拟原稿](articles/meeting-draft.zh-CN.md) · [完整成稿](articles/meeting.zh-CN.md) · [安装](#安装) · [English](README.md)
+[看 30 秒使用演示](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film) · [模拟原稿](articles/meeting-draft.zh-CN.md) · [完整成稿](articles/meeting.zh-CN.md) · [安装](#安装) · [English](README.md)
 
-> `$write-primer` 把这篇草稿写给第一次用 AI 整理会议纪要的同事，让他知道发出去之前该检查什么。
+在 AI 助手中选用 Primer，贴上这次要用的笔记、聊天摘录或草稿，再说清楚文章写给谁。
 
-[![Primer · 在 Codex 中附上草稿，指定读者，对照改写效果](../../docs/primer/media/primer.zh-CN.gif)](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film)
+> 请把这些材料写成一篇给新手看的文章。先说清核心问题，再一步步解释原因和做法。
 
-模拟原稿的标题是“AI 会议纪要的语义保真性核验”。改写后的文章先让读者接到销售的追问，结尾再把抽象的核验要求写成三个发纪要前能问的问题。
+[![Primer · 从零散材料到一篇新手也能读懂的文章](../../docs/primer/media/primer.zh-CN.gif)](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film)
+
+Primer 会找出核心问题、合并重复的观点，按读者理解问题的顺序，把前因后果写成一篇完整的文章。
 
 ## 安装
 
-[查看改写示例](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html) · [去 GitHub 给 Sidelight 加星](https://github.com/PhunsukhWangdu/sidelight)
+[查看改写示例](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#read) · [去 GitHub 给 Sidelight 加星](https://github.com/PhunsukhWangdu/sidelight)
+
+[技能目录](../../skills/write-primer)包含 SKILL.md 和参考文件。其他工具如果支持导入 SKILL.md 技能目录，请按工具说明加载完整文件夹。其他客户端尚未实测。
+
+### Codex 安装方法 · 已验证
 
 想在各个项目里使用，[下载 Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip)，解压后在终端进入 `sidelight-main`。已有最新仓库副本时，直接在根目录操作。用 Node.js 18 或更高版本运行一次。
 
@@ -29,7 +35,7 @@ node bin/skill.cjs install write-primer
 
 </details>
 
-在目标项目**新开一个 Codex 对话**，每次发送一条。
+在目标项目**新开一个 Codex 对话**。下面是一份可选试稿，包含完整的虚构原稿，整段复制即可。
 
 ```text
 $write-primer 把这篇草稿写给第一次用 AI 整理会议纪要的同事，让他知道发出去之前该检查什么。
@@ -44,6 +50,8 @@ AI 会议纪要的语义保真性核验
 ```
 
 看看新同事能否读懂周五试用还只是个提议，能否说出下次发纪要前要核对什么。每次生成的措辞可能不同。
+
+自备材料模板 · 请提供两份材料并注明要保留的段落。
 
 ```text
 $write-primer 根据下面两份材料写一篇带条件的建议，解释证据冲突，保留第三段原话。先给普通读者版，再给工程师版。〔粘贴材料〕

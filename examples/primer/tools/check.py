@@ -4,7 +4,7 @@ import json
 import subprocess
 from playwright.sync_api import sync_playwright
 from PIL import Image
-from sample import Example
+from sample import Example, writing_request
 
 ROOT = Path(__file__).resolve().parents[3] / 'docs/primer'
 REPO = 'https://github.com/PhunsukhWangdu/sidelight'
@@ -29,11 +29,16 @@ def exercise(page, zh, width):
     page.set_viewport_size({'width':width,'height':850})
     page.goto((ROOT / ('zh-CN.html' if zh else 'index.html')).as_uri())
     page.wait_for_load_state('networkidle')
+    assert page.locator('#read').get_attribute('open') is None
+    assert 'codex' not in (page.title() + page.locator('.hero').inner_text()).lower()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (zh, width)
+    page.locator('.hero a[href="#read"]').click()
+    assert page.url.endswith('#read')
     for selector in ('nav .star', 'article a[href^="https://github.com"]', 'footer .star'):
         link = page.locator(selector)
         assert link.is_visible() and link.get_attribute('href') == REPO
     assert page.locator('nav .star').bounding_box()['y'] < 100
-    assert '$write-primer' in page.locator('.brief').inner_text()
+    assert page.locator('.brief').inner_text() == Example(zh).request
     sample = Example(zh)
     for n, (_, i, j, _) in enumerate(sample.edits):
         button = page.locator('.choices button').nth(n)
@@ -44,19 +49,18 @@ def exercise(page, zh, width):
         assert panel.locator('blockquote').text_content() == sample.draft[i]
         assert panel.locator('.rewrite').text_content() in sample.article[j]
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (zh, width)
-    page.locator('.manuscript .copy').click()
+    page.locator('[data-copy=trial]').click()
     assert page.evaluate('window.copied') == sample.prompt
-    page.locator('.manuscript a[href="#read"]').click()
-    assert page.url.endswith('#read')
+    page.locator('.manuscript a[href="#texts"]').click()
+    assert page.url.endswith('#texts')
     assert page.locator('article h2').text_content() == sample.article[0]
     assert page.locator('article p').all_text_contents() == [s.replace('**', '') for s in sample.article[1:]]
     page.locator('.hero .jump').click()
     assert page.url.endswith('#try')
-    for i, value in enumerate(['node bin/skill.cjs install write-primer', sample.prompt]):
-        page.locator('#try .copy').nth(i).click()
+    for key, value in [('command', 'node bin/skill.cjs install write-primer'), ('request', writing_request(zh))]:
+        page.locator(f'[data-copy={key}]').click()
         assert page.evaluate('window.copied') == value
-    page.locator('.hero a[href="#film"]').click()
-    assert page.url.endswith('#film')
+    assert page.locator('#film video').is_visible()
     print('OK',page.title(),width,flush=True)
 
 
@@ -78,7 +82,9 @@ with sync_playwright() as pw:
         page.set_viewport_size({'width':390 if zh else 1366,'height':844})
         player = page.locator('video')
         player.scroll_into_view_if_needed()
-        player.evaluate('''async v => {v.muted=true; await v.play()}''')
+        player.evaluate('v => { v.muted = true }')
+        page.locator('.play').click()
+        page.wait_for_function("document.querySelector('video').currentTime > 0")
         pages.append(page)
     for page in pages:
         page.wait_for_function("document.querySelector('video').ended",timeout=40000)
