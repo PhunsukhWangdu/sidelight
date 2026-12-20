@@ -2,6 +2,8 @@
 
 Use one object in the plan’s `figures` array for each reading question. See [build.md](build.md) for anchoring and revision. The examples below are synthetic. Keep the source wording in the article. Use short, legible labels in its language, a textual equivalent in `alt`, and a reading cue or conclusion in `caption`. The renderer writes local SVG with editable text. It rejects labels that cannot fit instead of truncating them.
 
+For dialogue, two routes, vertical slices, test replays, handoffs and inverted pyramids see [local templates](templates.md).
+
 ## Compare two paths
 
 ```json

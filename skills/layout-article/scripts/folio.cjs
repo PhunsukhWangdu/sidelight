@@ -6,7 +6,7 @@ const { parseArgs } = require('node:util')
 const { spawnSync } = require('node:child_process')
 const { zipSync } = require('fflate')
 const { parse, hash } = require('./source.cjs')
-const { prepare, previous } = require('./assets.cjs')
+const { draw, prepare, previous } = require('./assets.cjs')
 const { pages } = require('./pages.cjs')
 
 function register(doc, records) {
@@ -38,16 +38,33 @@ function printPDF(command, out) {
   }
 }
 
+function writeFiles(out, files) {
+  fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true })
+  fs.mkdirSync(out)
+  for (const [name, data] of Object.entries(files)) {
+    const dest = path.join(out, name)
+    fs.mkdirSync(path.dirname(dest), { recursive: true })
+    fs.writeFileSync(dest, data, { flag: 'wx' })
+  }
+}
+
 function main() {
   if (typeof parseArgs !== 'function') throw Error('Folio needs Node.js 18.3 or later. Check node --version.')
   const { positionals: [action, file, out, extra], values } = parseArgs({
-    allowPositionals: true, options: Object.fromEntries(['plan', 'previous', 'style', 'accent', 'pdf'].map(k => [k, { type: 'string' }]))
+    allowPositionals: true, options: Object.fromEntries(['plan', 'previous', 'style', 'theme', 'accent', 'pdf'].map(k => [k, { type: 'string' }]))
   })
-  if (!file || extra || !['inspect', 'build'].includes(action) || (action === 'build' && !out)) {
-    throw Error('Usage: folio.cjs inspect DRAFT | build DRAFT NEW_DIR [--plan JSON] [--previous OLD_DIR] [--style essay|tutorial|story] [--accent "#006e63"] [--pdf CHROME]')
+  if (!file || extra || !['inspect', 'build', 'draw'].includes(action) || (action !== 'inspect' && !out)) {
+    throw Error('Usage: folio.cjs inspect DRAFT | draw PLAN NEW_DIR | build DRAFT NEW_DIR [--plan JSON] [--previous OLD_DIR] [--style essay|tutorial|story] [--theme press|blueprint|journal] [--accent "#006e63"] [--pdf CHROME]')
   }
-  const plan = values.plan ? JSON.parse(fs.readFileSync(values.plan, 'utf8')) : {}
-  for (const key of ['style', 'accent']) if (values[key]) plan[key] = values[key]
+  const config = action === 'draw' ? file : values.plan
+  const plan = config ? JSON.parse(fs.readFileSync(config, 'utf8')) : {}
+  for (const key of ['style', 'theme', 'accent']) if (values[key]) plan[key] = values[key]
+  if (action === 'draw') {
+    if (values.plan || values.previous || values.pdf) throw Error('draw accepts a plan, output directory and style options')
+    if (fs.existsSync(out)) throw Error('Output exists. Choose a new directory.')
+    writeFiles(out, draw(plan))
+    return console.log(JSON.stringify({ out, figures: plan.figures.length }))
+  }
   const doc = parse(file, plan)
   const { lang, style, title, warnings } = doc
   const blocks = doc.blocks.map(({ id, kind, from, to, source }) => ({ id, kind, from: from + 1, to, source }))
@@ -60,7 +77,7 @@ function main() {
   const figures = prepare(doc, plan, values.plan ? path.dirname(values.plan) : doc.dir, files, prior)
   pages(doc, plan, files)
   const portablePlan = {
-    style, lang, accent: plan.accent, title: plan.title, headings: plan.headings,
+    style, lang, theme: plan.theme, accent: plan.accent, title: plan.title, headings: plan.headings,
     figures: (plan.figures || []).filter(spec => figures.some(f => f.id === spec.id && f.file)).map(spec => {
       const asset = figures.find(f => f.id === spec.id)
       return { ...spec, after: asset.after, file: spec.type === 'image' ? asset.file : undefined }
@@ -71,13 +88,7 @@ function main() {
   const outputs = Object.fromEntries(['index.html', 'reader.html', 'wechat.html', 'article.md'].map(k => [k, hash(files[k])]))
   files['folio.json'] = JSON.stringify({ lang, style, blocks: blocks.map(({source, ...b}) => b),
     source: { file: doc.sourceFile, sha256: hash(doc.bytes) }, figures, warnings, outputs }, null, 2) + '\n'
-  fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true })
-  fs.mkdirSync(out)
-  for (const [name, data] of Object.entries(files)) {
-    const dest = path.join(out, name)
-    fs.mkdirSync(path.dirname(dest), { recursive: true })
-    fs.writeFileSync(dest, data, { flag: 'wx' })
-  }
+  writeFiles(out, files)
   if (values.pdf) files['article.pdf'] = printPDF(values.pdf, out)
   const zip = Object.fromEntries(Object.entries(files).map(([name, data]) => [name, Buffer.from(data)]))
   fs.writeFileSync(path.join(out, 'folio.zip'), zipSync(zip), { flag: 'wx' })

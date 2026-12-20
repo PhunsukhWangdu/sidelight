@@ -162,3 +162,52 @@ suite('plain code keeps its indentation across display and copy surfaces', t => 
   for (const file of ['article.md', 'index.html', 'wechat.html', 'reader.html'])
     assert.ok(read(out, file).replaceAll('&lt;', '<').includes(code), file)
 })
+
+suite('draw needs only JSON, protects existing files and rejects unsafe or incomplete plans', t => {
+  const { folder } = fixtures(t)
+  const run = target => spawnSync(process.execPath, [cli, 'draw', 'one.json', target], { cwd: folder, encoding: 'utf8' })
+  const spec = plan('templates').figures[0]
+  for (const figures of [[], [spec,spec], [{ ...spec, id: '../escape' }], [{ type: 'bars' }], [{ ...spec, turns: [] }]]) {
+    write(folder, 'one.json', JSON.stringify({ figures }))
+    assert.equal(run('invalid').status, 1)
+    assert.equal(fs.existsSync(path.join(folder, 'invalid')), false)
+  }
+  delete spec.id
+  write(folder, 'one.json', JSON.stringify({ figures: [spec] }))
+  const ok = run('pictures')
+  assert.equal(ok.status, 0, ok.stderr)
+  assert.match(read(folder, 'pictures/fig-1.svg'), /<svg /)
+  const png = fs.readFileSync(path.join(folder,'pictures/fig-1.png'))
+  assert.equal(png.readUInt32BE(16), 1260)
+  assert.equal(run('pictures').status, 1)
+})
+
+suite('article template plan round trips, respects theme changes and protects edited vectors', t => {
+  const { folder, build } = fixtures(t)
+  const config = plan('templates')
+  const source = config.figures.map((f, i) => {
+    const after = 'Case ' + i
+    Object.assign(f, { after, alt: 'Example ' + i, caption: 'Read ' + i })
+    return after
+  }).join('\n\n')
+  write(folder, 'draft.md', source)
+  write(folder, 'config.json', JSON.stringify(config))
+  const one = build('draft.md', 'one', ['--plan', 'config.json'])
+  assert.deepEqual(state(one).warnings, [])
+  const portable = path.join(one, 'plan.json')
+  assert.equal(JSON.parse(read(one, 'plan.json')).theme, 'press')
+  assert.equal((read(one, 'reader.html').match(/data:image\/svg\+xml;base64/g) || []).length, 6)
+  const sample = 'figures/priority.svg'
+  const edited = read(one, sample).replace('Example 5', 'Edited')
+  write(one, sample, edited)
+  const two = build('draft.md', 'two', ['--plan', portable, '--previous', one])
+  assert.ok(state(two).figures.every(f => f.status === 'Reused'))
+  assert.equal(read(two, sample), edited)
+  build('draft.md', 'blocked', ['--plan', portable, '--previous', one, '--theme', 'journal'], 1)
+  assert.ok(!fs.existsSync(path.join(folder,'blocked')))
+  const next = { ...config, figures: config.figures.slice(0, 1), theme: 'journal' }
+  write(folder, 'next.json', JSON.stringify(next))
+  const three = build('draft.md', 'three', ['--plan', 'next.json', '--previous', one])
+  assert.equal(state(three).figures[0].status, 'Built')
+  assert.notEqual(read(one, 'figures/questions.svg'), read(three, 'figures/questions.svg'))
+})

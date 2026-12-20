@@ -38,9 +38,9 @@ function install() {
     if (!stat(dir)?.isDirectory()) throw new Error('Missing or linked source directory: ' + dir)
   }
   const files = [
-    'agents/openai.yaml', 'references/build.md', 'references/figures.md',
+    'agents/openai.yaml', 'references/build.md', 'references/figures.md', 'references/templates.md',
     'scripts/package.json', 'scripts/package-lock.json', 'scripts/article.css',
-    'scripts/source.cjs', 'scripts/assets.cjs', 'scripts/figures.cjs',
+    'scripts/source.cjs', 'scripts/assets.cjs', 'scripts/figures.cjs', 'scripts/templates.cjs',
     'scripts/pages.cjs', 'scripts/folio.cjs', 'SKILL.md'
   ]
   const payload = files.map(file => {

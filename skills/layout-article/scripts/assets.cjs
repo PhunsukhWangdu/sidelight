@@ -2,6 +2,8 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const { hash, locate, verifyBars } = require('./source.cjs')
+const templates = require('./templates.cjs')
+const { render } = require('./figures.cjs')
 
 function relative(file) {
   if (!file || /[\\:?#\x00-\x1f]/.test(file) || path.isAbsolute(file) || file.split('/').includes('..'))
@@ -74,15 +76,48 @@ function fingerprint(input) {
   }))
 }
 
+function pngBytes(bytes) {
+  return new (require('@resvg/resvg-js').Resvg)(bytes, { fitTo: { mode: 'width', value: 1260 } }).render().asPng()
+}
+
+function claimId(ids, id) {
+  if (typeof id !== 'string' || !/^[a-z][\w-]{0,45}$/.test(id) || ids.has(id)) throw Error('Invalid or duplicate figure ID')
+  ids.add(id)
+}
+
+// Standalone templates have no source document against which to verify charts.
+function draw(plan) {
+  if (!Array.isArray(plan.figures) || !plan.figures.length) throw Error('Supply figures to draw')
+  const lang = plan.lang ?? 'en'
+  if (!['en', 'zh-CN'].includes(lang)) throw Error('Unknown language')
+  const opts = { lang, ...templates.options(plan, plan.style ?? 'essay') }
+  const files = Object.create(null)
+  const ids = new Set()
+  plan.figures.forEach((spec, i) => {
+    const id = spec.id ?? 'fig-' + (i + 1)
+    claimId(ids, id)
+    if (!templates.types.includes(spec.type)) throw Error('Use build with a manuscript for ' + spec.type)
+    try {
+      const svg = image(Buffer.from(render(spec, opts)), id + '.svg')
+      files[id + '.svg'] = svg
+      files[id + '.png'] = pngBytes(svg)
+    } catch (err) {
+      throw Error(id + ': ' + err.message)
+    }
+  })
+  return files
+}
+
 function prepare(doc, plan, root, files, prior) {
   const records = existing(doc, files)
   const ids = new Set()
   const opts = { lang: doc.lang, accent: plan.accent || '#006e63' }
   if (!/^#[\da-f]{6}$/i.test(opts.accent)) throw Error('Expected a six-digit hex accent')
   for (const spec of plan.figures || []) {
-    const { id, type, after, alt, caption, purpose } = spec
-    if (!/^[a-z][\w-]{0,45}$/.test(id || '') || ids.has(id)) throw Error('Invalid or duplicate figure ID')
-    ids.add(id)
+    const { id, type, after, alt, caption } = spec
+    const template = templates.types.includes(type)
+    const purpose = spec.purpose ?? (template ? spec.title : undefined)
+    claimId(ids, id)
     if (![caption, purpose, alt].every(v => typeof v === 'string' && v.trim() && !/[\r\n]/.test(v))) throw Error('Supply purpose, alt and caption for ' + id)
     const block = locate(doc.blocks, after)
     const base = 'figures/' + id
@@ -97,20 +132,20 @@ function prepare(doc, plan, root, files, prior) {
       const file = base + ext
       const png = base + '.png'
       const input = provided ? image(load(root, spec.file), spec.file) : null
-      const key = fingerprint([drawing, provided ? [ext, hash(input)] : opts])
+      const settings = template ? { lang: doc.lang, ...templates.options(plan, doc.style) } : opts
+      const key = fingerprint([drawing, provided ? [ext, hash(input)] : settings])
       const reuse = key === last?.key
       if (!reuse && last && hash(load(prior.dir, last.file)) !== last.digest) {
         throw Error('Reconcile manual edits to ' + last.id + ' before redrawing')
       }
       const bytes = reuse ? image(load(prior.dir, file), file) :
-        input || image(Buffer.from(require('./figures.cjs').render(spec, opts)), file)
+        input || image(Buffer.from(render(spec, settings)), file)
       const digest = hash(bytes)
       let display = file
       if (ext === '.svg') {
         try {
           const cached = reuse && digest === last.digest && last.display === png
-          files[png] = cached ? image(load(prior.dir, png), png) :
-            new (require('@resvg/resvg-js').Resvg)(bytes, { fitTo: { mode: 'width', value: 1260 } }).render().asPng()
+          files[png] = cached ? image(load(prior.dir, png), png) : pngBytes(bytes)
           display = png
         } catch {
           doc.warnings.push(id + ': PNG unavailable. Check SVG and convert before pasting.')
@@ -133,4 +168,4 @@ function prepare(doc, plan, root, files, prior) {
   return records
 }
 
-module.exports = { prepare, previous }
+module.exports = { draw, prepare, previous }

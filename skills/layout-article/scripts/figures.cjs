@@ -1,4 +1,5 @@
 'use strict'
+const templates = require('./templates.cjs')
 
 const paper = '#fffdf7'
 const ink = '#172e2c'
@@ -68,7 +69,11 @@ function wrap(value, limit, size) {
   return rows
 }
 
-function render(spec, { lang = 'en', accent = '#08675d' } = {}) {
+function render(spec, opts = {}) {
+  if (templates.types.includes(spec.type)) {
+    return templates.render(spec, opts, { check, list, label, wrap, width, escape, dark })
+  }
+  const { lang = 'en', accent = '#08675d' } = opts
   const zh = /^zh\b/i.test(lang)
   const teal = dark(accent)
   const colors = [teal, orange]

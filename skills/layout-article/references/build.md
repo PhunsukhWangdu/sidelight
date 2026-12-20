@@ -11,6 +11,8 @@ The skill makes editorial decisions. The CLI shows blocks, applies a plan and ve
 
 ## Plan
 
+For conversations, route metaphors, slices, repeated checks, handoffs or priorities, use the [compact template fields](templates.md). They work in the same figures array with article placement and accessibility metadata. The six new templates accept one plan-level theme or a `--theme` override. A standalone `draw` plan needs only lang and figures. The four original diagrams and supplied images still use `build` with a manuscript.
+
 Save a small JSON object outside the output folder. Omit fields you don't need. For zero useful figures use `"figures":[]`. Keep editorial notes and confidential context outside this file. The figure register includes each purpose, anchor, source and result. Use `lang` of `en` or `zh-CN`, `style` of `essay`, `tutorial` or `story`, and a contrasting six-digit `accent`. Inspect defaults before overriding them. The example below assumes an illustration already made for a fictional story.
 
 ```json
