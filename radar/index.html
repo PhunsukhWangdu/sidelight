@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Radar · Timely skill reminders for Codex | Sidelight</title>
+<meta name="description" content="Skill Radar suggests one skill already available in your Codex chat when it can help with your current task. You get a short reason and the work continues.">
+<link rel="stylesheet" href="radar.css"></head><body>
+<header><a href="../index.html">← Sidelight</a><nav><a href="zh-CN.html">中文</a><a href="#install">Install</a></nav></header>
+<main><section class="hero"><div><small>Skill reminders for Codex</small>
+<h1>Skill Radar</h1><p>Skill Radar suggests one skill already available in your Codex chat when it can help with your current task. You get a short reason and the work continues.</p>
+<a class="action" href="#install">Install across projects ↓</a></div><svg class="art" viewBox="0 0 560 176" aria-hidden="true">
+        <defs>
+          <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#9bc9d7" opacity=".4"/></pattern>
+          <linearGradient id="light" x2="1" y2="0">
+            <stop stop-color="#ffcb78" stop-opacity=".02"/><stop offset="1" stop-color="#ffcb78" stop-opacity=".55"/>
+          </linearGradient>
+          <ellipse id="ring" rx="33" ry="81"/>
+        </defs>
+        <path fill="url(#dots)" d="M0 0h560v176H0z"/>
+        <path d="M14 0L252 88 14 176Z" fill="url(#light)"/>
+        <path d="M0 88h560" stroke="#ffcb78" stroke-width="1.5"/>
+        <g fill="none" stroke="#9cbfce" stroke-width="1.25">
+          <use href="#ring" transform="translate(252 88) rotate(-51)" stroke="#ffcb78"/>
+          <use href="#ring" transform="translate(262 88) rotate(-42)" stroke="#ffdc9c"/>
+          <use href="#ring" transform="translate(272 88) rotate(-33)" stroke="#ffeabd"/>
+          <use href="#ring" transform="translate(282 88) rotate(-24)" stroke="#fff0ce"/>
+          <use href="#ring" transform="translate(292 88) rotate(-15)" stroke="#fff7e8"/>
+          <use href="#ring" transform="translate(302 88) rotate(-6)" stroke="#d8e8e2"/>
+          <use href="#ring" transform="translate(312 88) rotate(3)"/>
+          <use href="#ring" transform="translate(322 88) rotate(12)"/>
+          <use href="#ring" transform="translate(332 88) rotate(21)"/>
+          <use href="#ring" transform="translate(342 88) rotate(30)"/>
+          <use href="#ring" transform="translate(352 88) rotate(39)"/>
+          <use href="#ring" transform="translate(362 88) rotate(48)"/>
+        </g>
+        <circle cx="252" cy="88" r="6" fill="#ffcb78"/>
+        <circle cx="479" cy="88" r="4" fill="#ffcb78"/>
+      </svg></section>
+<section class="demo"><div><small>Interactive example</small><h2>When does it speak up?</h2>
+<p>Compare two requests in a chat with the testing skill $tdd installed. This simulation leaves your settings untouched.</p>
+<div class="switch"><button aria-pressed="true">Reproduce a bug</button><button aria-pressed="false">Rename a test</button></div>
+<div aria-live="polite">
+<article><p>“Double-clicking Pay creates two orders every time.”</p>
+<strong>Suggestion</strong> · Use $tdd to write a test that expects a single order after two clicks.</article>
+<article hidden><p>“Rename the test to describe what it checks.”</p>
+<strong>No reminder</strong> · Codex continues with the rename.</article>
+</div></div>
+<div><small>Demo film · 15 seconds</small>
+<video src="../assets/skill-radar.mp4" controls playsinline preload="metadata" aria-label="A reminder across two projects"></video></div>
+</section>
+<section id="install"><small>Setup and controls</small><h2>Install once for all projects</h2>
+<p>With Node.js 18+, npm and Git installed, run this command and start a new Codex chat.</p>
+<code class="install">npx github:PhunsukhWangdu/sidelight install</code>
+<p>Radar adds a rule to your global Codex instructions. It uses the current conversation without running a background service or searching other chats. Suggestions can vary.</p>
+<dl><dt>Check status</dt><dd><code>npx github:PhunsukhWangdu/sidelight status</code></dd><dt>Pause</dt><dd><code>npx github:PhunsukhWangdu/sidelight off</code></dd><dt>Resume</dt><dd><code>npx github:PhunsukhWangdu/sidelight on</code></dd><dt>Uninstall</dt><dd><code>npx github:PhunsukhWangdu/sidelight uninstall</code></dd></dl><a href="https://github.com/PhunsukhWangdu/sidelight#try-it">Read the installation guide and migration notes ↗</a></section></main>
+<script>
+const buttons=document.querySelectorAll('button')
+buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+  buttons.forEach((other,j)=>other.setAttribute('aria-pressed',String(i===j)))
+  document.querySelectorAll('article').forEach((panel,j)=>panel.hidden=i!==j)
+}))
+</script></body></html>

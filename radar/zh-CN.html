@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Radar · 在 Codex 中按需提醒可用技能 | Sidelight</title>
+<meta name="description" content="Skill Radar 根据当前任务，从这次 Codex 对话可用的技能里挑出一个，用一句话说明为什么值得用，然后继续工作。">
+<link rel="stylesheet" href="radar.css"></head><body>
+<header><a href="../zh-CN.html">← Sidelight</a><nav><a href="index.html">English</a><a href="#install">安装</a></nav></header>
+<main><section class="hero"><div><small>Codex 技能提醒</small>
+<h1>Skill Radar</h1><p>Skill Radar 根据当前任务，从这次 Codex 对话可用的技能里挑出一个，用一句话说明为什么值得用，然后继续工作。</p>
+<a class="action" href="#install">为所有项目安装 ↓</a></div><svg class="art" viewBox="0 0 560 176" aria-hidden="true">
+        <defs>
+          <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#9bc9d7" opacity=".4"/></pattern>
+          <linearGradient id="light" x2="1" y2="0">
+            <stop stop-color="#ffcb78" stop-opacity=".02"/><stop offset="1" stop-color="#ffcb78" stop-opacity=".55"/>
+          </linearGradient>
+          <ellipse id="ring" rx="33" ry="81"/>
+        </defs>
+        <path fill="url(#dots)" d="M0 0h560v176H0z"/>
+        <path d="M14 0L252 88 14 176Z" fill="url(#light)"/>
+        <path d="M0 88h560" stroke="#ffcb78" stroke-width="1.5"/>
+        <g fill="none" stroke="#9cbfce" stroke-width="1.25">
+          <use href="#ring" transform="translate(252 88) rotate(-51)" stroke="#ffcb78"/>
+          <use href="#ring" transform="translate(262 88) rotate(-42)" stroke="#ffdc9c"/>
+          <use href="#ring" transform="translate(272 88) rotate(-33)" stroke="#ffeabd"/>
+          <use href="#ring" transform="translate(282 88) rotate(-24)" stroke="#fff0ce"/>
+          <use href="#ring" transform="translate(292 88) rotate(-15)" stroke="#fff7e8"/>
+          <use href="#ring" transform="translate(302 88) rotate(-6)" stroke="#d8e8e2"/>
+          <use href="#ring" transform="translate(312 88) rotate(3)"/>
+          <use href="#ring" transform="translate(322 88) rotate(12)"/>
+          <use href="#ring" transform="translate(332 88) rotate(21)"/>
+          <use href="#ring" transform="translate(342 88) rotate(30)"/>
+          <use href="#ring" transform="translate(352 88) rotate(39)"/>
+          <use href="#ring" transform="translate(362 88) rotate(48)"/>
+        </g>
+        <circle cx="252" cy="88" r="6" fill="#ffcb78"/>
+        <circle cx="479" cy="88" r="4" fill="#ffcb78"/>
+      </svg></section>
+<section class="demo"><div><small>互动示例</small><h2>什么时候会提醒？</h2>
+<p>假设你装了测试技能 $tdd，切换两种任务，看看提醒有什么区别。演示不会更改你的设置。</p>
+<div class="switch"><button aria-pressed="true">复现问题</button><button aria-pressed="false">修改名称</button></div>
+<div aria-live="polite">
+<article><p>“每次双击付款，都会生成两笔订单。”</p>
+<strong>提醒</strong> · 用 $tdd 先写一个测试，验证点两次只会生成一笔订单。</article>
+<article hidden><p>“把这个测试的名字改清楚。”</p>
+<strong>保持安静</strong> · Codex 直接继续改名。</article>
+</div></div>
+<div><small>演示短片 · 15 秒</small>
+<video src="../assets/skill-radar.zh-CN.mp4" controls playsinline preload="metadata" aria-label="跨项目提醒演示"></video></div>
+</section>
+<section id="install"><small>安装与管理</small><h2>安装一次，所有项目可用</h2>
+<p>准备好 Node.js 18 或更高版本、npm 和 Git，运行下方命令，然后新开 Codex 对话。</p>
+<code class="install">npx github:PhunsukhWangdu/sidelight install</code>
+<p>Radar 会在 Codex 全局指令里添加一条规则。模型根据当前对话判断，无需后台服务，也不会为此检索其他聊天。每次提醒可能不同。</p>
+<dl><dt>检查状态</dt><dd><code>npx github:PhunsukhWangdu/sidelight status</code></dd><dt>暂停</dt><dd><code>npx github:PhunsukhWangdu/sidelight off</code></dd><dt>恢复</dt><dd><code>npx github:PhunsukhWangdu/sidelight on</code></dd><dt>卸载</dt><dd><code>npx github:PhunsukhWangdu/sidelight uninstall</code></dd></dl><a href="https://github.com/PhunsukhWangdu/sidelight/blob/main/README.zh-CN.md#安装一次">查看安装指南与旧版迁移说明 ↗</a></section></main>
+<script>
+const buttons=document.querySelectorAll('button')
+buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+  buttons.forEach((other,j)=>other.setAttribute('aria-pressed',String(i===j)))
+  document.querySelectorAll('article').forEach((panel,j)=>panel.hidden=i!==j)
+}))
+</script></body></html>
