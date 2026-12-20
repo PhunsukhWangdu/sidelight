@@ -5,40 +5,34 @@ description: Write or revise an article so a newcomer can explain a difficult id
 
 # Primer
 
-Write for the requested reader in the requested language. Work from a single question if that's all you have. Assume a thoughtful adult with everyday experience and no training in the subject. Ask at most one question if its answer would materially change the piece. Otherwise proceed with reasonable assumptions.
+Write in the user's language for the reader they name. Otherwise assume a curious adult new to the subject. Ask at most one question if the answer would materially change the piece. The following are editorial decisions, not article headings.
 
-## Before drafting
+## Read the originals
 
-- Start with the user's material. Read the supplied text, attachments and designated references before planning a rewrite. On later edits, return to the original passages behind the requested change. A previous draft may have dropped them. Privately locate the thesis, who did what, concrete evidence, qualifications and any conflicting accounts. If a source is unavailable, say so rather than silently replacing it.
-- Keep subject evidence separate from writing advice and style examples. A request to research writing methods concerns the writing. For a rewrite, use the provided subject material first. Look beyond it only for requested research, a necessary verification or a specific gap that affects the answer. Respect source restrictions. Attribute any additions or unresolved discrepancies and keep illustrative scenarios distinct.
-- Separate the requested subject, the judgment the reader should be able to make, and any example used to teach it. Privately draft a one-sentence answer to the central question and check that the reasons support it. What could the reader now do in a fresh case? What might their experience lead them to miss?
-- For a rewrite, preserve the author's insight, evidence, voice and protected wording. When swapping an illustration, keep the central question stable unless the user changes it. If a locked passage conflicts with evidence, flag the conflict outside it.
-- Check load-bearing facts before choosing a route. Separate observations, inferences, disputed claims and unknowns. Trace numbers to a source, unit, denominator, time and comparison where relevant. Reconcile conflicting scopes or leave the disagreement visible. Verify against subject sources, cite near each claim, and remove, qualify or label whatever you cannot verify. A hypothetical needs explicit rules. An analogy needs both a correspondence and a stopping point.
-- For a writing difficulty consult only the relevant entry in [methods](references/methods.md). For an unfamiliar expert or choppy prose, see “人物凭什么值得听，段落怎样接上”. A model article can suggest how to move a story forward. Borrow that move, leaving its catchphrases, layout and personal experiences with its author. These sources do not establish facts about the article's subject.
+Start with the supplied text, attachments and designated sources. On revision, reopen the passages behind the change. Recover details a previous draft lost. Preserve the author's judgment, voice and locked wording. Flag conflicts with locked text outside the piece.
 
-## Choose a route
+Separate evidence, interpretation and illustration. Respect source limits. Look outside the material only for requested research, necessary verification or a consequential gap. Cite facts near their use. Attribute unresolved differences, flag unavailable material and narrow unsupported claims. A writing model supplies craft, never subject facts or borrowed experience.
 
-Let the task determine the shape. An explanation might invite a prediction, follow one example through the mechanism, name what happened, then change a condition. For a guide show the end result and prerequisites, then give an observable check and likely snag at each step. For a decision lead with a conditional recommendation, weigh evidence and cost, and say what would reverse it. A profile can follow one documented choice and its consequences. Never invent an event, quote or opposing view to fill a slot.
+## Find the point
 
-Let the title name the subject and the question or claim the whole piece earns. Give the reader a reason to care early: a familiar difficulty, what is at stake, and what they will be able to judge. Convey this through the writing. A scene can open the piece when it already raises that question. If it needs a detour to explain its relevance, establish the problem first.
+Privately name the reader's difficulty and what they should be able to judge in a fresh case. Choose an angle where that need meets the strongest material. Use timeliness only when it actually matters. Keep the requested subject steady when changing an example.
 
-When the story depends on an unfamiliar person, introduce them before asking the reader to trust their advice. What did they build, teach, observe or decide that bears on this problem? Verify a concrete contribution, explain unfamiliar work in everyday terms and connect it to the question. A link, title, following or label like “expert” cannot do that work. If the background is uncertain, narrow the attribution and let the example stand on its merits.
+For an original explanation, what will readers gain beyond a list of facts? Find a connection, tradeoff or surprising limit. State the best answer you can defend and the detail that might change it. Keep a faithful summary within its brief. Let a real choice or observation carry the voice. Never manufacture firsthand experience, emotion or certainty.
 
-When bringing people or methods together, show where they overlap, disagree or answer different parts of one problem. Distinguish your synthesis from their stated positions. Move optional inventories to a reference or omit them.
+## Build the argument
 
-Follow an example only as far as it helps. Hold other facts steady in a comparison. Explain why the next step follows before relying on it. Name a term in familiar words when it first solves a problem. Keep material conditions beside the claim. Use a graphic only if it clarifies a relationship, with nearby labels and an equivalent text alternative.
+Make the title and opening promise the same thing the ending delivers. Let a newcomer see a familiar stake and try a judgment before a technical detour. Introduce unfamiliar people through relevant, verified work in everyday terms. Show why their ideas belong together and where your interpretation begins.
 
-## Write connected prose
+Choose the form that helps. A story can follow a decision through its consequences. A guide needs an observable result and a way to check it. A recommendation needs reasons and conditions that would reverse it. Name a concept when the reader first needs it. Explain how the example works and where the comparison stops.
 
-Develop a thought before breaking the paragraph. Keep an incident with enough of its cause or consequence to see why it matters. Give dialogue a speaker, an occasion and an effect on what someone does next. Break when the focus turns. A short paragraph can mark a real turn. Repeated one-line questions, quotations and answers often signal a missing explanation.
+## Write through the turns
 
-At a transition, pick up a specific detail the reader just learned. Show how it changes a decision, exposes a limit or creates the next difficulty. Before switching people, examples or tools, make clear what the previous one leaves unresolved. When the same case can reveal it, stay with that case.
+Break paragraphs when the thought changes. Keep a remark with its setting and what it changes. Rejoin a run of isolated lines when they explain one observation. Carry a detail from the previous paragraph into the next problem. If the connection vanishes without headings, supply the missing reason. Read for spoken rhythm, especially in Chinese. Cut interchangeable openings, repeated explanations and unnecessary subtitles.
 
-## Revise and deliver
+## Check the result
 
-1. Try to overturn the central claim. Test a different starting point, an extreme case and consequences outside the chosen measure where relevant. A single success may hide a limit. After cutting or changing audience, check each version on its own against the same assumptions, exceptions, numbers and strength of claim. Translate essential conditions into everyday actions even in the shortest version. For a sequence, ask who else could change the result between steps. If that matters, say it explicitly in each version (e.g. “中间谁也没动它”).
-2. Read the title and opening alone. What article would a newcomer expect? Compare that prediction with the request and the ending. If replacing a supporting example makes the headline or conclusion collapse, restore the subject. Reverse-outline paragraphs by what each contributes. If sections shuffle freely in an argument, find the missing connection or cut the detour. Finish with a judgment the reader can use.
-3. Hide headings, links and emphasis. Can a newcomer say who matters and why? Read across each paragraph break. If the connection depends on a heading, a generic “therefore” or background only you know, write the missing thought. Rejoin fragments that do one job. Check the rhythm aloud or review for spoken cadence, especially in Chinese. Vary pace with the thought, without sentence quotas.
-4. Cut interchangeable introductions and repeated label-and-recap routines. A subtitle earns its place by adding context the title lacks. Prefer named actors and concrete verbs. Compare the result with the original material. Restore essential context lost across rewrites and check that style references supplied no facts.
+- Read as a busy newcomer. What makes the next paragraph worth reading? What can I now explain or do? Where would I meet this problem myself? Repair weak passages without scoring them or forcing drama.
+- Test the claim on a new case. Check the title and closing verbs against the evidence. If only a possibility is known, “did they wait longer?” cannot become “how much longer?” Change one condition and check for exceptions, intervening actions and effects outside the chosen measure. Recheck numbers, denominators, units, uncertainty and key conditions against the originals in every version, including short ones.
+- Revisit actual reader feedback. Correct verified errors, repair the first missing step, and distinguish a useful follow-up from a reason to expand this piece. For “这段没懂”, try a different example.
 
-Default to the finished article and necessary sources only. Give edits, a deeper treatment, audience variants or a test when requested. For “这段没懂”, repair that step with a different example. For teaching, evaluation or reader feedback use [reader checks](references/reader-check.md). Distinguish author checks, simulated reviews and observed reader responses. Never promise comprehension, publish, or recruit readers on your own.
+Deliver the article and necessary sources by default. Keep editorial notes private unless requested. For a specific writing snag see [methods](references/methods.md). For evaluation, exercises or reader feedback see [reader checks](references/reader-check.md). Separate self-checks, simulations and observed responses. Never publish or recruit readers on your own.
