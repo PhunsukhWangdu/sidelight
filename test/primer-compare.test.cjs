@@ -1,0 +1,37 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const os = require('node:os')
+const {spawnSync} = require('node:child_process')
+const {createHash} = require('node:crypto')
+const script = path.resolve(__dirname, '../examples/primer/tools/compare.cjs')
+
+test('Primer pairs exact drafts with shared questions, keeping the key separate', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'primer 对照 '))
+  t.after(() => fs.rmSync(dir, {force:true, recursive:true}))
+  const inputs = {brief:'写给新人', questions:'换个条件呢？', baseline:'# 草稿甲\n', candidate:'# 草稿乙\n'}
+  for (const [file, text] of Object.entries(inputs)) fs.writeFileSync(path.join(dir,file), text)
+  const run = (out, second='candidate') => spawnSync(process.execPath,
+    [script, 'brief', 'questions', 'baseline', second, out], {cwd:dir, encoding:'utf8'})
+  const result = run('out')
+  assert.equal(result.status, 0, result.stderr)
+  const read = file => fs.readFileSync(path.join(dir,'out',file),'utf8')
+  const key = JSON.parse(read('key.json'))
+  assert.deepEqual([key.A,key.B].sort(), ['baseline','candidate'])
+  assert.deepEqual(fs.readdirSync(path.join(dir,'out/reader')).sort(), ['A.md','B.md','review.md'])
+  for (const label of ['A','B']) {
+    const data = read('reader/'+label+'.md')
+    assert.equal(data, inputs[key[label]])
+    assert.equal(key.sha256[key[label]], createHash('sha256').update(data).digest('hex'))
+  }
+  const form = read('reader/review.md')
+  assert.ok(form.includes(inputs.brief) && form.includes(inputs.questions))
+  assert.doesNotMatch(form,/candidate|baseline/)
+  assert.notEqual(run('out').status, 0)
+  assert.deepEqual(JSON.parse(read('key.json')), key)
+  assert.notEqual(run('same','baseline').status, 0)
+  fs.writeFileSync(path.join(dir,'questions'),' ')
+  assert.notEqual(run('empty').status, 0)
+  assert.deepEqual(['empty','same'].filter(name=>fs.existsSync(path.join(dir,name))), [])
+})

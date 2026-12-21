@@ -9,6 +9,10 @@ PRIMER_TEST_CODEX=1 node --test examples/primer/tools/install.test.cjs
 
 The second command needs a Codex CLI with `debug prompt-input`. It uses temporary projects and an isolated Codex home, with no model call. It checks **discovery**, not the quality of a model's response.
 
+## Writing quality
+
+Use the [paired reading protocol and sample tasks](comparison.zh-CN.md) to compare article revisions. Run `node --test test/primer-compare.test.cjs` to check packet generation separately.
+
 ## Site and film
 
 The generated HTML and media are included for offline viewing. To rebuild, use Python 3.10+, Google Chrome, FFmpeg with libx264, ffprobe and uv. These developer commands may download Python packages. Use a machine with Chinese fonts. The original render used macOS with Songti SC and PingFang SC. Other fonts can change line breaks.

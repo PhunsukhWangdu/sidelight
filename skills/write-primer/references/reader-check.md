@@ -1,10 +1,11 @@
 # Final read
 
-Review privately. Repair the draft where it fails.
+Review privately. Use evidence from the draft to repair it.
 
-- Compare the opening, transitions and ending with the assignment. What can the reader explain or do now? In an overview, set aside the storyline and product names. Restore missing reasoning or source contributions.
-- Read aloud without headings. Fix the first unexplained jump. Keep distinctive judgments and natural pauses. Check personal claims against the author's own material.
-- Trace claims, numbers, conditions and quotations to the originals. Attribute borrowed material. Label inference and hypothetical examples. Use outside sources for requested research, necessary verification or consequential gaps. Narrow unsupported claims.
-- Match each link to the specific item it names. Check destinations when accessible. Distinguish supplied links from verified ones and flag unresolved mismatches.
+- **Promise.** Read only the title, opening and ending. Could a busy reader tell what is at stake, what they gained and where it applies? Narrow any claim stronger than the evidence. If the draft answers a smaller question than requested, restore the missing substance.
+- **Coverage.** Summarize what each section teaches without its story or product names. Compare that list with each original's distinct contribution. Restore a lost mechanism, disagreement or condition where it changes the reader's understanding. If the transitions follow a side story, rebuild them around the ideas.
+- **Continuity and voice.** Read aloud without headings. At the first jump, supply the missing premise or reorder. Rejoin isolated lines about the same observation. Keep meaningful pauses, the author's own judgment and protected wording. Remove invented experience and interchangeable punchlines.
+- **Transfer.** Change one relevant condition. Can the reader tell whether the advice still holds and why? Repair the explanation at the first point of confusion. Keep this check off the page unless an exercise serves the brief.
+- **Evidence.** Trace quotations, attribution, numbers, units, denominators, comparison groups and uncertainty to the originals, including in shortened versions. Label hypothetical cases and inferences. Use outside sources for requested research, necessary verification or consequential gaps. Cite close to the claim. Verify link targets when accessible and disclose unresolved mismatches.
 
-When evaluating versions, hold the brief and materials steady. Separate self-review, simulations and observed feedback. Keep private comments private.
+For comparisons, hold the brief, inputs, audience and voice constant. Set the same comprehension and transfer questions before reading the candidate. Cite passages for gains, ties and regressions. Separate author review, model simulations and observed reader feedback. A single pair cannot establish general improvement. When feedback arrives, fix verified errors, repair missing explanations and save unrelated follow-ups for another piece.
