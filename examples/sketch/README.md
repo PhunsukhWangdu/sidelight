@@ -74,6 +74,6 @@ The expected decision goes from **expand** to **pause**. Try “diagram only” 
 
 A map reflects the evidence supplied. Watch for a missing exception, an ambiguous requirement or a suspected cause drawn as fact. The skill uses the current conversation. It needs no background process or external drawing service. Text arrows work without additional software. Inline Mermaid depends on the host. The optional renderer supports a chain, one binary fork with an optional join, or two columns. PNG capture needs a browser.
 
-[See the noon cutoff flip](../checks/README.md#one-minute) · [Skill instructions](../../skills/answer-map/SKILL.md) · [Checks and limitations](tests/README.md) · [Share a redacted example](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
+[See the noon cutoff flip](../checks/README.md#one-minute) · [Skill instructions](../../skills/answer-map/SKILL.md) · [Build and test commands](tests/README.md) · [Share a redacted example](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
 
 By [PhunsukhWangdu](https://github.com/PhunsukhWangdu) · [Star Sidelight](https://github.com/PhunsukhWangdu/sidelight) · Public preview, no license selected.

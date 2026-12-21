@@ -66,7 +66,7 @@ Weave keeps the original notes alongside the article. A separate table shows whi
 
 [Explore a longer example](https://phunsukhwangdu.github.io/sidelight/weave/#example). Seven notes about skill reminders in Codex become a beginner’s guide. Select a highlighted sentence to see its sources. Then remove one sentence and see what the check catches. The website uses a fixed example. Your own drafts are editable Markdown files.
 
-[First draft](../../examples/weave/history/001/article.en.md) · [Revised article](../../examples/weave/article.en.md) · [Notes](../../examples/weave/sources.en.md) · [Coverage](../../examples/weave/coverage.en.md) · [Open questions](../../examples/weave/questions.en.md) · [Changes](../../examples/weave/changes.en.md)
+[Revised article](../../examples/weave/article.en.md) · [Notes](../../examples/weave/sources.en.md) · [Coverage](../../examples/weave/coverage.en.md) · [Open questions](../../examples/weave/questions.en.md) · [Changes](../../examples/weave/changes.en.md)
 
 ## Where your work lives
 
@@ -98,8 +98,8 @@ node skills/weave-notes/scripts/weave.cjs verify examples/weave
 node --test test/install-weave.test.cjs test/weave.test.cjs
 ```
 
-[Omission test and limits](verification.md) · [Workflow and file format](../../skills/weave-notes/references/workflow.md)
+[Omission tests](../../test/weave.test.cjs) · [Workflow and file format](../../skills/weave-notes/references/workflow.md)
 
-[English film](../../assets/weave/weave.mp4) · [中文视频](../../assets/weave/weave.zh-CN.mp4) · [Loop](../../assets/weave/weave.gif) · [How the films were made and checked](../../tools/weave-video/README.md)
+[English film](../../assets/weave/weave.mp4) · [中文视频](../../assets/weave/weave.zh-CN.mp4) · [Loop](../../assets/weave/weave.gif) · [How the films were made](../../tools/weave-video/README.md)
 
 Public preview. No license has been selected.

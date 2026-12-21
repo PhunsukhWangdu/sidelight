@@ -36,7 +36,7 @@ node examples/checks/pickup.cjs 12:00
 
 Try your own case by replacing the desk policy with a rule and a competing interpretation. If the policy just says “by noon” and the team disagrees, first decide whether noon counts. A test cannot settle an undefined requirement.
 
-[Skill instructions](../../skills/paired-cases/SKILL.md) · [Another pair about a job queue](../queue.md#one-job-two-decisions)
+[Skill instructions](../../skills/paired-cases/SKILL.md)
 
 ## First Run Review
 

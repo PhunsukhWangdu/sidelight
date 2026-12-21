@@ -79,6 +79,6 @@ $answer-map 200 次导出中有 2 次失败。只有失败率超过 1% 才暂停
 
 图能帮助定位判断，仍需核对原文里的单位、例外和否定词。十秒看懂是设计目标，尚无真人计时结果。
 
-[换一道午餐题](../checks/README.zh-CN.md#one-minute) · [测试记录](tests/README.md) · [技能指令](../../skills/answer-map/SKILL.md) · [只提交脱敏反馈](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
+[换一道午餐题](../checks/README.zh-CN.md#one-minute) · [构建与测试](tests/README.md) · [技能指令](../../skills/answer-map/SKILL.md) · [只提交脱敏反馈](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
 
 作者 [PhunsukhWangdu](https://github.com/PhunsukhWangdu) · [给 Sidelight 加星](https://github.com/PhunsukhWangdu/sidelight) · 公开预览，暂未选择许可证。

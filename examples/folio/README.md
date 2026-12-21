@@ -1,6 +1,6 @@
 # Folio · Reading room / 合成样稿
 
-[English guide](../../docs/folio/README.md) · [简体中文指南](../../docs/folio/README.zh-CN.md) · [Checks / 验收](checks.md)
+[English guide](../../docs/folio/README.md) · [简体中文指南](../../docs/folio/README.zh-CN.md)
 
 All drafts, situations and numbers here are synthetic. 本目录只使用为演示撰写的合成稿件与数据。
 
@@ -29,3 +29,16 @@ node skills/layout-article/scripts/folio.cjs build examples/folio/story.md editi
 Use a matching JSON file when present. Omit `--plan` for the essay, notice and unsupported claim. The CLI renders editorial choices. The installed skill makes those choices when given a draft.
 
 有同名 JSON 时一起传入。混排长文、通知和缺来源样稿可省略 `--plan`。命令行按方案渲染，直接调用技能时由它读稿、决定图放在哪儿并完成渲染。
+
+## Verify the build / 验证构建
+
+After setup, run the following from the repository root. The last two commands need Python, Playwright and Chromium. Set `BROWSER_CHANNEL=chrome` to use installed Chrome.
+
+完成上面的依赖安装后，在仓库根目录运行。最后两条命令需要 Python、Playwright 和 Chromium，可设置 `BROWSER_CHANNEL=chrome` 使用本机 Chrome。
+
+```sh
+node --test test/folio*.test.cjs
+node tools/folio-site/build.cjs --check
+python3 tools/folio-site/check.py
+python3 tools/folio-site/editions.py
+```

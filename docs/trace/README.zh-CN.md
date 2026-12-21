@@ -68,5 +68,3 @@ node skills/trace-concept/scripts/render.cjs docs/trace/likes-zh.json --out trac
 在仓库根目录用 `node bin/skill.cjs status trace-concept` 检查，用 `node bin/skill.cjs uninstall trace-concept` 卸载。默认安装在 `~/.codex/skills`，设置过 `CODEX_HOME` 则以它为准。安装器遇到已有副本会停止。卸载会将这次安装的副本移入 `sidelight-installs` 备份，保留导出作品和个人指令。更新时先卸载托管副本，再从新版仓库安装，新开对话即可。
 
 [哪一步没看懂？](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose) 欢迎写下主题、期望效果和步骤编号。请勿在公开反馈里附私人素材。
-
-[传播素材与试读问题](../../examples/trace/launch.md)

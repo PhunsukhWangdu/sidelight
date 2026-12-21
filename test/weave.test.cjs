@@ -8,7 +8,6 @@ const { spawnSync } = require('node:child_process')
 
 const cli = path.resolve(__dirname, '../skills/weave-notes/scripts/weave.cjs')
 const demo = path.resolve(__dirname, '../examples/weave')
-const first = path.join(demo, 'history/001')
 const read = p => fs.readFileSync(p, 'utf8')
 const write = (p, s) => fs.writeFileSync(p, s)
 const lines = p => read(p).trimEnd().split('\n').map(line => JSON.parse(line))
@@ -31,17 +30,31 @@ function topic(t) {
   const run = (...args) => call(args)
   const reject = (...args) => call(args, '', 1)
   const add = ({ kind, origin, text }) => call(['add', 'radar', kind, origin], text)
-  function prepare(from) {
+  function prepare() {
     run('draft', 'radar')
-    for (const f of files) write(draft(f), read(path.join(from, f)))
+    for (const f of files) write(draft(f), read(path.join(demo, f)))
+  }
+  // Undo only the correction in G. Keep the single published example as the fixture.
+  function prepareFirst() {
+    prepare()
+    const changes = read(draft('changes.md')).split('\n').filter(s => s.startsWith('> '))
+    assert.equal(changes.length, 2)
+    const [before, after] = changes.map(s => s.slice(2))
+    const article = read(draft('article.md'))
+    assert.ok(article.includes(after))
+    write(draft('article.md'), article.replace(after, () => before))
+    const points = lines(draft('points.jsonl')).filter(p => !Object.hasOwn(p.refs, 'S007'))
+    assert.equal(points.length, 16)
+    write(draft('points.jsonl'), points.map(p => JSON.stringify(p)).join('\n') + '\n')
+    write(draft('changes.md'), '初稿，收录 A–F。\n')
   }
   function initialVersion() {
     for (const record of records.slice(0, 6)) add(record)
-    prepare(first)
+    prepareFirst()
     run('save', 'radar')
   }
   run('init', 'radar', '技能清单')
-  return { tmp, env, file, draft, add, prepare, initialVersion, run, reject }
+  return { tmp, env, file, draft, add, prepare, prepareFirst, initialVersion, run, reject }
 }
 
 test('collection stops before drafting, reuses exact imports, and keeps distinct provenance', t => {
@@ -63,13 +76,13 @@ test('collection stops before drafting, reuses exact imports, and keeps distinct
 
 test('replay A–F, resume, add G, remove the billing limit and restore just that passage', t => {
   const { run, reject, initialVersion, add, file, draft, prepare } = topic(t)
-  run('verify', first)
   run('verify', demo)
   initialVersion()
+  assert.match(run('verify', path.dirname(file('article.md'))), /6 sources · 16 points · 0 issues/)
   assert.match(run('status', 'radar'), /S006/)
   assert.match(add(records[3]), /S004 duplicate/)
   add(records[6])
-  prepare(demo)
+  prepare()
   const article = read(draft('article.md'))
   const v1 = read(file('article.md'))
   assert.equal(article.split('\n').filter((line, i) => line !== v1.split('\n')[i]).length, 1)
@@ -87,9 +100,9 @@ test('replay A–F, resume, add G, remove the billing limit and restore just tha
 })
 
 test('first extraction still needs a clause-by-clause review when a point was never recorded', t => {
-  const { add, prepare, draft, run } = topic(t)
+  const { add, prepareFirst, draft, run } = topic(t)
   for (const record of records.slice(0, 6)) add(record)
-  prepare(first)
+  prepareFirst()
   write(draft('article.md'), read(draft('article.md')).replace('实际计费还取决于缓存和客户端。', ''))
   const points = lines(draft('points.jsonl')).filter(p => p.id !== 'K012')
   write(draft('points.jsonl'), points.map(p => JSON.stringify(p)).join('\n') + '\n')
@@ -121,7 +134,7 @@ test('reject lost IDs, invalid citations, false locations, missing decisions and
     write(draft('points.jsonl'), copy.map(p => JSON.stringify(p)).join('\n') + '\n')
     assert.match(reject('check', 'radar'), error)
   }
-  write(draft('points.jsonl'), read(path.join(first, 'points.jsonl')))
+  write(draft('points.jsonl'), original.map(p => JSON.stringify(p)).join('\n') + '\n')
   write(draft('questions.md'), '全部解决')
   assert.match(reject('check', 'radar'), /K003 missing in questions/)
 })

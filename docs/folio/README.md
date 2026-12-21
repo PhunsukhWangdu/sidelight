@@ -54,6 +54,6 @@ Diagrams run locally without API keys or ImageGen. For illustrated scenes, use y
 
 The [skill](../../skills/layout-article/SKILL.md) reads the draft and chooses a tutorial, essay or story layout. It decides which pictures earn their place. The [local renderer](../../skills/layout-article/references/build.md) applies that plan without sending your draft to a server. Scene illustrations can use an available image tool with a generic brief. Missing evidence stays missing. A notice may need no pictures.
 
-[See a lunch cutoff in three rows](https://phunsukhwangdu.github.io/sidelight/folio/samples/noon.html) · [Try six more synthetic drafts](../../examples/folio/README.md) · [Check the tests](../../examples/folio/checks.md) · [Send feedback](https://github.com/PhunsukhWangdu/sidelight/issues/new?title=Folio%20feedback)
+[See a lunch cutoff in three rows](https://phunsukhwangdu.github.io/sidelight/folio/samples/noon.html) · [Try six more synthetic drafts](../../examples/folio/README.md) · [Send feedback](https://github.com/PhunsukhWangdu/sidelight/issues/new?title=Folio%20feedback)
 
 Which picture helped? Which would you cut? How many edits did you still need? Would you use Folio again? Please share only an anonymized description. Keep private drafts out of issues.

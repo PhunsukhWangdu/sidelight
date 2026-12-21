@@ -68,7 +68,7 @@ Weave 会把原始笔记和文章分开保存，另外列一张表，方便你�
 
 [看一个完整例子](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html#example)。这次要把七段关于 Codex 技能提醒的笔记写成一篇新手指南。点网页里标黄的句子，可以看它参考了哪些笔记。你也可以试着删掉一句话，再看检查时会发现什么。网页用的是固定示例，日常使用时拿到的是可以自己编辑的 Markdown 文件。
 
-[看初稿](../../examples/weave/history/001/article.md) · [读修订稿](../../examples/weave/article.md) · [看原始笔记](../../examples/weave/sources.md) · [逐条核对](../../examples/weave/coverage.md) · [还有哪些疑问](../../examples/weave/questions.md) · [改了什么](../../examples/weave/changes.md)
+[读修订稿](../../examples/weave/article.md) · [看原始笔记](../../examples/weave/sources.md) · [逐条核对](../../examples/weave/coverage.md) · [还有哪些疑问](../../examples/weave/questions.md) · [改了什么](../../examples/weave/changes.md)
 
 ## 笔记存在哪儿？
 
@@ -100,8 +100,8 @@ node skills/weave-notes/scripts/weave.cjs verify examples/weave
 node --test test/install-weave.test.cjs test/weave.test.cjs
 ```
 
-[真实查漏结果与已知边界](verification.md) · [底层命令和格式](../../skills/weave-notes/references/workflow.md)
+[查漏测试](../../test/weave.test.cjs) · [底层命令和格式](../../skills/weave-notes/references/workflow.md)
 
-[中文视频](../../assets/weave/weave.zh-CN.mp4) · [英文视频](../../assets/weave/weave.mp4) · [循环预览](../../assets/weave/weave.gif) · [制作与音画核验](../../tools/weave-video/README.md)
+[中文视频](../../assets/weave/weave.zh-CN.mp4) · [英文视频](../../assets/weave/weave.mp4) · [循环预览](../../assets/weave/weave.gif) · [视频制作方法](../../tools/weave-video/README.md)
 
 公开预览，尚未选择许可证。

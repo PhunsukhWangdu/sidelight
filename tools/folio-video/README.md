@@ -26,10 +26,3 @@ work="$(mktemp -d)"
 npm install --prefix "$work" --no-save --no-audit --no-fund @napi-rs/canvas@1.2.1 playwright-core@1.66.1
 NODE_PATH="$work/node_modules" node tools/folio-video/render.cjs "$work/films"
 ```
-
-## Playback checks / 播放检查
-
-- Both MP4 files decoded fully. Each contains 660 frames at 1920 × 1080, 30 fps, H.264 yuv420p with faststart and 22 seconds of stereo 48 kHz AAC. Measured −19.8 LUFS and −6.3 dBFS true peak. The looping GIF has 154 frames at 640 × 360.
-- An early transition let moving words overlap. A wipe now separates the two layouts. Reviewed both languages at 384 px playback width and inspected both phone frames at full resolution. Offline Chrome loaded both posters, played each film and reached the end after a seek.
-- 两支片均已完整解码。每支 660 帧，1920 × 1080、30 fps、H.264 yuv420p、faststart。音轨为 22 秒双声道 48 kHz AAC，响度 −19.8 LUFS，真峰值 −6.3 dBFS。循环 GIF 为 640 × 360，共 154 帧。
-- 初版排版转场的字词短暂重叠，改用扫线分隔前后版式。已在 384 像素播放宽度抽查两种字幕，按原分辨率核对片尾手机画面。离线 Chrome 成功加载两版封面、播放视频并在跳转后播到结尾。

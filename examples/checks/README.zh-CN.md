@@ -36,7 +36,7 @@ node examples/checks/pickup.cjs 12:00
 
 输出里的 `rule` 表示食堂规定，`shortcut` 表示程序写法，`today` 和 `tomorrow` 分别是今天和明天。换成自己的需求时，把规则原文和另一种理解一起贴上。如果规则没有明确 12 点整算哪天，先确认标准再判断对错。
 
-[技能说明](../../skills/paired-cases/SKILL.md) · [换一道任务队列题](../queue.md#一个任务两个判断)
+[技能说明](../../skills/paired-cases/SKILL.md)
 
 ## First Run Review
 

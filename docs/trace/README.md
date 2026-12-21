@@ -68,5 +68,3 @@ This custom simulation uses the [UC Davis sequence](https://nob.cs.ucdavis.edu/c
 From the checkout run `node bin/skill.cjs status trace-concept` or `node bin/skill.cjs uninstall trace-concept`. Installation uses the skills directory under `CODEX_HOME` (default `~/.codex`) and refuses to replace existing copies. Removal moves this managed copy to a backup under `sidelight-installs` and leaves your exports and global instructions alone. To update, remove the managed copy, install from a fresh checkout and start a new chat.
 
 [Which step lost you?](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose) Include the topic, expected result and step number. Keep private source material out of public issues.
-
-[Launch examples and reader questions](../../examples/trace/launch.md)

@@ -54,6 +54,6 @@ node skills/layout-article/scripts/folio.cjs draw examples/folio/templates.json 
 
 [技能](../../skills/layout-article/SKILL.md)负责读稿、选择教程、长文或故事版式，判断哪里值得加图。[本地渲染器](../../skills/layout-article/references/build.md)执行排版方案，不上传原稿。情境插画可以用脱敏描述调用可用的生图工具。缺少依据就不做统计图，简短通知也可以留作纯文字。
 
-[看午餐规则的三行对照图](https://phunsukhwangdu.github.io/sidelight/folio/samples/noon.zh-CN.html) · [再试六类合成样稿](../../examples/folio/README.md) · [查看验收记录](../../examples/folio/checks.md) · [反馈体验](https://github.com/PhunsukhWangdu/sidelight/issues/new?title=Folio%20feedback)
+[看午餐规则的三行对照图](https://phunsukhwangdu.github.io/sidelight/folio/samples/noon.zh-CN.html) · [再试六类合成样稿](../../examples/folio/README.md) · [反馈体验](https://github.com/PhunsukhWangdu/sidelight/issues/new?title=Folio%20feedback)
 
 哪张图真的有帮助？哪里多余？排好后还改了几处？下次还会用吗？只需描述脱敏后的体验，请勿上传私人原稿。
