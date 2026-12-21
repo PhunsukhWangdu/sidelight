@@ -6,7 +6,7 @@ const os = require('node:os')
 const {spawnSync} = require('node:child_process')
 const names = {
   'skill-radar':'Skill Radar', 'answer-map':'Sketch', 'trace-concept':'Trace',
-  'weave-notes':'Weave', 'write-primer':'Primer', 'layout-article':'Folio',
+  'weave-notes':'Weave', 'write-primer':'Primer', 'plain-edit':'Plain', 'layout-article':'Folio',
   'first-run-review':'First Run Review', 'paired-cases':'Paired Cases'
 }
 const root = process.env.CODEX_HOME || path.join(os.homedir(), '.codex')
@@ -20,14 +20,14 @@ const delegate = (file,...args) => {
 // Only ship known files, even when a checkout contains private notes or drafts.
 const extras = {
   'answer-map':['scripts/render.cjs','references/render.md'],
-  'write-primer':['references/methods.md','references/reader-check.md'],
   'trace-concept':[
     'scripts/render.cjs','scripts/scene.cjs','scripts/viewer.cjs','scripts/validate.cjs','scripts/media.cjs',
     'references/authoring.md','references/authoring.zh-CN.md','samples/cache.json','samples/basis.zh.json'
   ]
 }
 function files(folder,name) {
-  const paths=['SKILL.md','agents/openai.yaml',...(extras[name] || [])]
+  const other = name === 'write-primer' ? require('../tools/primer/references.cjs')(folder) : extras[name] || []
+  const paths=['SKILL.md','agents/openai.yaml',...other]
   for(const rel of paths){
     const file=path.join(folder,rel)
     if(!stat(folder)?.isDirectory() || !stat(path.dirname(file))?.isDirectory() || !stat(file)?.isFile())

@@ -31,7 +31,7 @@ This adds Primer to your Codex home. From the same folder, `node bin/skill.cjs s
 <details>
 <summary>Only need Primer in one project?</summary>
 
-Skip the command above. From the Sidelight root, run `node tools/primer/install.cjs "/absolute/path/to/project"` with the full path to an existing project. This copies the four runtime files into its `.agents/skills/write-primer/` folder, stopping at an existing copy. To remove this local installation, move just that copy outside the skills directory.
+Skip the command above. From the Sidelight root, run `node tools/primer/install.cjs "/absolute/path/to/project"` with the full path to an existing project. This copies the skill instructions, interface metadata, registered methods and reader checks into its `.agents/skills/write-primer/` folder, stopping at an existing copy. To remove this local installation, move just that copy outside the skills directory.
 
 </details>
 
@@ -39,6 +39,12 @@ Start a new chat with `$write-primer`. Paste your material and say who the reade
 
 Primer returns an article with the sources it needs. If a passage is confusing, point to it and ask Primer to revisit the original material.
 
+## Choose a writing method
+
+Specify `common` for a general article or `technical` for an explanation, tutorial, how-to guide or reference. Otherwise Primer selects a method based on the reader’s task. Both use the [same review](references/reader-check.md). [Plain](../plain-edit/SKILL.md) is an optional, separate Chinese editor.
+
+To add a method, put a file named `references/methods-<slug>.md` beside the other methods. Use lowercase letters, digits and hyphens. Link it in the method list in [SKILL.md](SKILL.md) and describe when to use it. Both installers include linked methods. Update existing copies separately, preserving local preferences.
+
 [Writing instructions](SKILL.md) · [How to use Primer](https://phunsukhwangdu.github.io/sidelight/primer/#use)
 
-Public preview. No human reader study yet. No license selected. Open `docs/primer/index.html` to browse offline.
+Public preview. No human reader study yet. The [technical writing translation](references/methods-technical.md) retains the original MIT notice. No license has been selected for the remaining content. Open `docs/primer/index.html` to browse offline.

@@ -1,6 +1,6 @@
 ![Sidelight · AI skills](assets/header.svg)
 
-Sidelight is a collection of eight AI skills. Install them individually to find useful skills, make decisions, explain technical ideas, write articles or check your work.
+Sidelight is a collection of AI skills. Install them individually to find useful skills, make decisions, explain technical ideas, write articles or check your work.
 
 [Interactive gallery](https://phunsukhwangdu.github.io/sidelight/) · [简体中文](README.zh-CN.md) · [Compare tools on one question](examples/checks/README.md#one-minute) · [Report a rough edge](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose)
 
@@ -11,6 +11,7 @@ Sidelight is a collection of eight AI skills. Install them individually to find 
 | **[Trace](https://phunsukhwangdu.github.io/sidelight/trace/)** | Explains how a technical concept works with a diagram, a short video or an interactive walkthrough. | [`trace-concept`](docs/trace/README.md#install) |
 | **[Weave](https://phunsukhwangdu.github.io/sidelight/weave/)** | Organizes notes and chat excerpts you save into an article you can trace back to its sources. | [`weave-notes`](docs/weave/README.md#install) |
 | **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/)** | Turns scattered notes and rough drafts into a clear article that walks a newcomer through a difficult idea. | [`write-primer`](skills/write-primer/README.md#install) |
+| **[Plain](skills/plain-edit/SKILL.md)** | Edits Chinese drafts to remove filler and formulaic phrasing while keeping the author’s voice and meaning. | [`plain-edit`](#install-one-skill) |
 | **[Folio](https://phunsukhwangdu.github.io/sidelight/folio/)** | Formats a finished article for mobile, GitHub and WeChat, adding diagrams while preserving your wording. | [`layout-article`](docs/folio/README.md#install) |
 
 ## Two smaller checks
@@ -30,7 +31,7 @@ cd sidelight
 node bin/skill.cjs install trace-concept
 ```
 
-Already have a current checkout? Run just the last line at its root. For Sketch, Weave, Primer or Folio, replace `trace-concept` with one name from the Install column. Start a **new Codex chat** and type the skill name with `$`.
+Already have a current checkout? Run just the last line at its root. For Sketch, Weave, Primer, Plain or Folio, replace `trace-concept` with one name from the Install column. Start a **new Codex chat** and type the skill name with `$`.
 
 ```text
 $trace-concept Two people like a post. How could 10 become 11? Make a diagram and a replay I can open offline.
@@ -169,4 +170,4 @@ RADAR_TEST_CODEX=1 node --test test/lifecycle.test.cjs
 The integration test checks the actual instructions and skill list in two temporary projects after install, pause, resume and uninstall. It makes no model calls. The test verifies what Codex loads. The exact wording of an answer may vary.
 </details>
 
-Public preview. No license has been selected. [Share a small, anonymized example](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose) if a skill misses the mark.
+Public preview. No project-wide license has been selected. Adaptations of pstack retain their MIT notices. [Share a small, anonymized example](https://github.com/PhunsukhWangdu/sidelight/issues/new/choose) if a skill misses the mark.

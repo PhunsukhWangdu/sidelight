@@ -31,7 +31,7 @@ node bin/skill.cjs install write-primer
 <details>
 <summary>只想给一个项目安装？</summary>
 
-跳过上面的命令。从 Sidelight 根目录运行 `node tools/primer/install.cjs "/absolute/path/to/project"`，将路径替换成已有项目的绝对路径。它只复制四个运行所需的文件到该项目的 `.agents/skills/write-primer/`，遇到已有目录会停下。移出这一个目录即可卸载，更新前请保留自己的修改。
+跳过上面的命令。从 Sidelight 根目录运行 `node tools/primer/install.cjs "/absolute/path/to/project"`，将路径替换成已有项目的绝对路径。它只复制技能入口、界面配置、已登记的写作方法和审稿文件到该项目的 `.agents/skills/write-primer/`，遇到已有目录会停下。移出这一个目录即可卸载，更新前请保留自己的修改。
 
 </details>
 
@@ -39,6 +39,12 @@ node bin/skill.cjs install write-primer
 
 Primer 默认交付文章和必要的出处。哪一段读不顺，可以指出具体的位置，请它回到原材料重新讲清楚。
 
+## 选择写法
+
+写给普通读者的分享可指定 `$write-primer 用通用方法（common）`，解释技术设计可指定 `$write-primer 用技术方法（technical），写一篇原理解释`。未指定时按读者任务选择。两种写法共用[审稿标准](references/reader-check.md)。需要再润色中文稿，可单独安装 [Plain](../plain-edit/SKILL.md)，用 `$plain-edit` 处理成稿。
+
+扩展领域时，在 `references/` 新建 `methods-领域英文名.md`（小写字母、数字，单词用短横线隔开），写清这个领域独有的选材、结构、证据和误读风险。在 [SKILL.md](SKILL.md) 的“选择写作方法”中仿照技术项加一行，链接到该文件。两种安装命令按链接收录方法。已有安装需同步更新入口和引用文件，保留自己的偏好。
+
 [查看写作规则](SKILL.md) · [使用方法](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#use)
 
-公开预览，尚未进行真人试读，暂未选择许可证。离线浏览请打开 `docs/primer/zh-CN.html`。
+公开预览，尚未进行真人试读，[技术写作译稿](references/methods-technical.md)保留原作的 MIT 许可声明，其余内容暂未选择许可证。离线浏览请打开 `docs/primer/zh-CN.html`。

@@ -28,12 +28,12 @@ function fixture(t, installer = cli) {
   return {home, project, other, codex, target, env, run, install}
 }
 
-test('copies the four skill files from any cwd and preserves local instructions and edits', t => {
+test('copies the skill files from any cwd and preserves local instructions and edits', t => {
   const {home, project, codex, target, run, install} = fixture(t)
   const rules = path.join(project, 'AGENTS.md')
   fs.writeFileSync(rules, 'keep')
   install()
-  for (const file of ['SKILL.md', 'agents/openai.yaml', 'references/methods.md', 'references/reader-check.md']) {
+  for (const file of ['SKILL.md', 'agents/openai.yaml', 'references/methods.md', 'references/methods-technical.md', 'references/reader-check.md']) {
     assert.deepEqual(fs.readFileSync(path.join(target, file)), fs.readFileSync(path.join(source, file)))
   }
   const copy = path.join(target, 'SKILL.md')
@@ -85,11 +85,13 @@ test('Codex discovers Primer only in the selected project', {skip: process.env.P
   assert.equal(discovered(other), false)
 })
 
-test('published project command still installs only the four runtime files', t => {
+test('published project command still installs only registered runtime files', t => {
   const legacy = path.resolve(__dirname, '../examples/primer/tools/install.cjs')
   const {install, target} = fixture(t, legacy)
   install()
   assert.deepEqual(fs.readdirSync(target).sort(), ['SKILL.md', 'agents', 'references'])
   assert.deepEqual(fs.readdirSync(path.join(target, 'agents')), ['openai.yaml'])
-  assert.deepEqual(fs.readdirSync(path.join(target, 'references')).sort(), ['methods.md', 'reader-check.md'])
+  const body = fs.readFileSync(path.join(target, 'SKILL.md'), 'utf8')
+  const listed = Array.from(body.matchAll(/\]\(references\/([a-z0-9-]+\.md)\)/g), m => m[1])
+  assert.deepEqual(fs.readdirSync(path.join(target, 'references')).sort(), [...new Set(listed)].sort())
 })

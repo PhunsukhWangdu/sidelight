@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plain · 中文去 AI 味"
+  short_description: "清理中文稿里的套话和机械句式，保留事实、语气和作者自己的判断"
+  default_prompt: "请用 $plain-edit 润色下面的中文原稿，去掉套话和机械表达，保留原意、事实与我的口吻。只给改好的正文。"

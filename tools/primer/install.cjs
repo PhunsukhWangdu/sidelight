@@ -6,7 +6,7 @@ const path = require('node:path')
 
 const source = path.resolve(__dirname, '../../skills/write-primer')
 // Only ship the skill. Omit examples, test results and any local notes.
-const files = ['agents/openai.yaml', 'references/methods.md', 'references/reader-check.md', 'SKILL.md']
+const primerReferences = require('./references.cjs')
 
 function directory(dir) {
   const entry = fs.lstatSync(dir, {throwIfNoEntry: false})
@@ -31,6 +31,7 @@ function install(args) {
   })) throw new Error('Choose a project outside global configuration directories')
 
   // Preflight the entire package before changing the project.
+  const files = ['agents/openai.yaml', ...primerReferences(source), 'SKILL.md']
   const contents = files.map(name => {
     const file = path.join(source, name)
     if (fs.realpathSync(file) !== file || !fs.statSync(file).isFile()) {

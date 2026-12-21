@@ -10,7 +10,7 @@ test('One Codex home, distinct tools, no implicit global rules or overwrites', t
   const root = path.join(home,'codex')
   const run = (...args)=>spawnSync(process.execPath,[path.join(__dirname,'../bin/skill.cjs'),...args],{
     cwd:home,env:{...process.env,HOME:home,USERPROFILE:home,CODEX_HOME:root},encoding:'utf8'})
-  for(const id of ['answer-map','write-primer','paired-cases','first-run-review','weave-notes','trace-concept']){
+  for(const id of ['answer-map','write-primer','plain-edit','paired-cases','first-run-review','weave-notes','trace-concept']){
     const r=run('install',id)
     assert.equal(r.status,0,r.stderr)
     const dst=path.join(root,'skills',id)
