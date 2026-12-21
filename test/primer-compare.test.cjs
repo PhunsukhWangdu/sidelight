@@ -5,7 +5,7 @@ const path = require('node:path')
 const os = require('node:os')
 const {spawnSync} = require('node:child_process')
 const {createHash} = require('node:crypto')
-const script = path.resolve(__dirname, '../examples/primer/tools/compare.cjs')
+const script = path.resolve(__dirname, '../tools/primer/compare.cjs')
 
 test('Primer pairs exact drafts with shared questions, keeping the key separate', t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'primer 对照 '))

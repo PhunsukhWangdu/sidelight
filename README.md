@@ -10,7 +10,7 @@ Sidelight is a collection of eight AI skills. Install them individually to find 
 | **[Sketch](https://phunsukhwangdu.github.io/sidelight/sketch/)** | Condenses a long AI answer into a recommendation and a numbered diagram you can correct step by step. | [`answer-map`](examples/sketch/README.md#install) |
 | **[Trace](https://phunsukhwangdu.github.io/sidelight/trace/)** | Explains how a technical concept works with a diagram, a short video or an interactive walkthrough. | [`trace-concept`](docs/trace/README.md#install) |
 | **[Weave](https://phunsukhwangdu.github.io/sidelight/weave/)** | Organizes notes and chat excerpts you save into an article you can trace back to its sources. | [`weave-notes`](docs/weave/README.md#install) |
-| **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/)** | Turns scattered notes and rough drafts into a clear article that walks a newcomer through a difficult idea. | [`write-primer`](examples/primer/README.md#install) |
+| **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/)** | Turns scattered notes and rough drafts into a clear article that walks a newcomer through a difficult idea. | [`write-primer`](skills/write-primer/README.md#install) |
 | **[Folio](https://phunsukhwangdu.github.io/sidelight/folio/)** | Formats a finished article for mobile, GitHub and WeChat, adding diagrams while preserving your wording. | [`layout-article`](docs/folio/README.md#install) |
 
 ## Two smaller checks
@@ -96,7 +96,7 @@ Seven notes include an early guess, two measurements and a correction. [Read the
 
 Primer turns scattered notes and rough drafts into a clear article that walks a newcomer through a difficult idea.
 
-[Explore Primer](https://phunsukhwangdu.github.io/sidelight/primer/) · [Watch the 30s demo](https://phunsukhwangdu.github.io/sidelight/primer/#film) · [Install](examples/primer/README.md#install)
+[Explore Primer](https://phunsukhwangdu.github.io/sidelight/primer/) · [Watch the 30s demo](https://phunsukhwangdu.github.io/sidelight/primer/#film) · [Install](skills/write-primer/README.md#install)
 
 [![Primer · From scattered notes to a clear article for beginners](docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/#film)
 

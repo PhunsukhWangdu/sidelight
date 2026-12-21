@@ -10,7 +10,7 @@ Sidelight 收录了 8 个可单独安装的 AI 技能，帮你找到合适的技
 | **[Sketch](https://phunsukhwangdu.github.io/sidelight/sketch/#zh-CN/rollout)** | 把冗长的 AI 回答浓缩成一句建议和一张带编号的决策图。想改哪一步，直接说编号。 | [`answer-map`](examples/sketch/README.zh-CN.md#安装) |
 | **[Trace](https://phunsukhwangdu.github.io/sidelight/trace/zh-CN.html)** | 把复杂的技术原理拆成几个步骤，生成讲解图、短视频或能暂停回放的互动演示。 | [`trace-concept`](docs/trace/README.zh-CN.md#安装) |
 | **[Weave](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)** | 按主题整理你主动保存的笔记和聊天片段，写成一篇能逐条核对来源的文章。 | [`weave-notes`](docs/weave/README.zh-CN.md#安装) |
-| **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)** | 把零散材料和草稿写成一篇有条理的文章，让新手也能读懂复杂概念。 | [`write-primer`](examples/primer/README.zh-CN.md#安装) |
+| **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)** | 把零散材料和草稿写成一篇有条理的文章，让新手也能读懂复杂概念。 | [`write-primer`](skills/write-primer/README.zh-CN.md#安装) |
 | **[Folio](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html)** | 为成稿排版，在难懂的段落配图，保留原文措辞，输出适合手机、GitHub 和微信公众号的版本。 | [`layout-article`](docs/folio/README.zh-CN.md#安装) |
 
 ## 另外两个轻量检查工具
@@ -95,7 +95,7 @@ $weave-notes 请根据下面三条笔记，给第一次带娃去湖边的家长�
 
 Primer 把零散材料和草稿写成一篇有条理的文章，让新手也能读懂复杂概念。
 
-[了解 Primer](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html) · [看 30 秒使用演示](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film) · [安装](examples/primer/README.zh-CN.md#安装)
+[了解 Primer](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html) · [看 30 秒使用演示](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film) · [安装](skills/write-primer/README.zh-CN.md#安装)
 
 [![Primer · 从零散材料到一篇新手也能读懂的文章](docs/primer/media/primer.zh-CN.gif)](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film)
 

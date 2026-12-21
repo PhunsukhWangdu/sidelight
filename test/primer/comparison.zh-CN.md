@@ -10,7 +10,7 @@
 
 ```sh
 P="$HOME/primer-review"
-node examples/primer/tools/compare.cjs "$P/brief.md" "$P/questions.md" "$P/old.md" "$P/new.md" "$P/run-01"
+node tools/primer/compare.cjs "$P/brief.md" "$P/questions.md" "$P/old.md" "$P/new.md" "$P/run-01"
 ```
 
 工具随机分配 A、B，原文保留在 `reader/`，题目在 `reader/review.md`。版本对应和输入摘要只在上层的 `key.json`。目录已存在时停止，下一轮换新目录。工具不会调用模型或上传文件。它不清理正文中的身份信息，也不自动评价文章。涉及私人材料时留在本地。
@@ -48,4 +48,4 @@ node examples/primer/tools/compare.cjs "$P/brief.md" "$P/questions.md" "$P/old.m
 
 按题记录两篇的实际回答、原句和第一次卡住的位置。能独立解释、需要追问、原文无依据要分开。先记录再看 key，换读者时交替先读哪一篇。自评、模型模拟和真人反馈分开列，指出是否见过旧稿。题材错、事实倒置、丢失决定结论的条件或捏造亲历，优先修正并复测。文风偏好不能抵消事实错误。保存持平和退步，下一次从出错的题开始。单次自评不能推出普遍提升。
 
-旧的[试写记录](runs.zh-CN.md)和[读者迁移题](key.zh-CN.md)可作补充。写作思路参考数字生命卡兹克的[创作经验](https://m.sohu.com/a/936876247_121675819/)，这里仅借鉴读者兴趣、实际所得和切身关联，没有据此设置分数线。
+写作思路参考数字生命卡兹克的[创作经验](https://m.sohu.com/a/936876247_121675819/)，这里仅借鉴读者兴趣、实际所得和切身关联，没有据此设置分数线。

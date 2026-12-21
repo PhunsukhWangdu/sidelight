@@ -1,8 +1,7 @@
 """Shared branding and writing request for the product page and film."""
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SITE = ROOT.parents[1] / 'docs/primer'
+SITE = Path(__file__).resolve().parents[2] / 'docs/primer'
 REPO = 'https://github.com/PhunsukhWangdu/sidelight'
 MARK = '''<svg class="mark" viewBox="0 0 54 48" aria-hidden="true">
 <path fill="currentColor" d="M2 10 25 15 25 45 2 38ZM28 15 52 10 52 38 28 45Z"/>

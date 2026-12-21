@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 from content import writing_request
 
-ROOT = Path(__file__).resolve().parents[3] / 'docs/primer'
+ROOT = Path(__file__).resolve().parents[2] / 'docs/primer'
 REPO = 'https://github.com/PhunsukhWangdu/sidelight'
 
 

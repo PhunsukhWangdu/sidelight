@@ -1,44 +1,12 @@
 # Primer
 
-Primer turns scattered notes and rough drafts into a clear article that walks a newcomer through a difficult idea.
-
-[Watch the 30s demo](https://phunsukhwangdu.github.io/sidelight/primer/#film) · [Install](#install) · [中文](README.zh-CN.md)
-
-Select Primer in your AI assistant. Paste your material and say who the article is for.
-
-> Turn these notes into an article for beginners. Start with the main question, then explain why it matters and what to do.
-
-[![Primer · From scattered notes to a clear article for beginners](../../docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/#film)
-
-Primer finds a central question, combines overlapping ideas and builds an explanation in the order the reader needs. The output is a complete article.
+[Skill and full guide](../../skills/write-primer) · [30s demo](https://phunsukhwangdu.github.io/sidelight/primer/#film) · [中文](README.zh-CN.md)
 
 ## Install
 
-[Star Sidelight on GitHub](https://github.com/PhunsukhWangdu/sidelight)
+[Download Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip) and unzip it. With Node.js 18+ in the repository root, choose one install.
 
-The [skill folder](../../skills/write-primer) contains SKILL.md and its references. For other tools that accept SKILL.md folders, follow the host’s import instructions and keep the folder intact. Compatibility outside Codex has not been verified.
+- Across Codex projects, run `node bin/skill.cjs install write-primer`. Check with `node bin/skill.cjs status write-primer` or remove with `node bin/skill.cjs uninstall write-primer`.
+- For one project, run `node examples/primer/tools/install.cjs "/absolute/path/to/project"` with the path to an existing project. To remove it, move that project's `.agents/skills/write-primer/` folder out of the skills directory.
 
-### Codex · tested installer
-
-For all your projects, [download Sidelight](https://github.com/PhunsukhWangdu/sidelight/archive/refs/heads/main.zip), unzip it and open a terminal in `sidelight-main`. A current clone works too. With Node.js 18+ run this once.
-
-```sh
-node bin/skill.cjs install write-primer
-```
-
-This adds Primer to your Codex home. From the same folder, `node bin/skill.cjs status write-primer` checks it and `node bin/skill.cjs uninstall write-primer` takes it off the skill list.
-
-<details>
-<summary>Only need Primer in one project?</summary>
-
-Skip the command above. From the Sidelight root, run `node examples/primer/tools/install.cjs "/absolute/path/to/project"` with the full path to an existing project. This copies [four files](../../skills/write-primer) into its `.agents/skills/write-primer/` folder, stopping at an existing copy. To remove this local installation, move just that copy outside the skills directory.
-
-</details>
-
-Start a new chat with `$write-primer`. Paste your material and say who the readers are and what they should understand. Flag any wording to preserve or details that still need verification.
-
-Primer returns an article with the sources it needs. If a passage is confusing, point to it and ask Primer to revisit the original material.
-
-[Writing instructions](../../skills/write-primer/SKILL.md) · [How to use Primer](https://phunsukhwangdu.github.io/sidelight/primer/#use)
-
-Public preview. No human reader study yet. No license selected. Open `docs/primer/index.html` to browse offline.
+Start a new chat, select `$write-primer` and provide the material and intended audience. For other clients, see the [skill folder](../../skills/write-primer).

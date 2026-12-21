@@ -1,0 +1,7 @@
+# Local review notes, launch drafts and generated bundles
+/docs/weave/pilot.md
+/docs/weave/posts.md
+/examples/primer/Primer-local.zip
+/examples/primer/homepage.patch
+/examples/primer/field/
+__pycache__/

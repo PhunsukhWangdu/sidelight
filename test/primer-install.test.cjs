@@ -6,10 +6,10 @@ const os = require('node:os')
 const path = require('node:path')
 const {spawnSync} = require('node:child_process')
 
-const cli = path.join(__dirname, 'install.cjs')
-const source = path.resolve(__dirname, '../../../skills/write-primer')
+const cli = path.join(__dirname, '../tools/primer/install.cjs')
+const source = path.resolve(__dirname, '../skills/write-primer')
 
-function fixture(t) {
+function fixture(t, installer = cli) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'Primer test '))
   t.after(() => fs.rmSync(home, {recursive: true, force: true}))
   const project = path.join(home, '项目 A')
@@ -19,7 +19,7 @@ function fixture(t) {
   const target = path.join(project, '.agents', 'skills', 'write-primer')
   const env = {...process.env, HOME: home, USERPROFILE: home, CODEX_HOME: codex}
   function run(...args) {
-    return spawnSync(process.execPath, [cli, ...args], {env, cwd: other, encoding: 'utf8'})
+    return spawnSync(process.execPath, [installer, ...args], {env, cwd: other, encoding: 'utf8'})
   }
   function install() {
     const r = run(project)
@@ -83,4 +83,13 @@ test('Codex discovers Primer only in the selected project', {skip: process.env.P
   install()
   assert.equal(discovered(project), true)
   assert.equal(discovered(other), false)
+})
+
+test('published project command still installs only the four runtime files', t => {
+  const legacy = path.resolve(__dirname, '../examples/primer/tools/install.cjs')
+  const {install, target} = fixture(t, legacy)
+  install()
+  assert.deepEqual(fs.readdirSync(target).sort(), ['SKILL.md', 'agents', 'references'])
+  assert.deepEqual(fs.readdirSync(path.join(target, 'agents')), ['openai.yaml'])
+  assert.deepEqual(fs.readdirSync(path.join(target, 'references')).sort(), ['methods.md', 'reader-check.md'])
 })
