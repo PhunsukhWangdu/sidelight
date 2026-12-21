@@ -1,4 +1,4 @@
 interface:
   display_name: "Primer"
-  short_description: "Turn notes and drafts into an article readers can follow"
-  default_prompt: "Use $write-primer to turn my material into an article for my readers, keeping my voice and explaining how the key ideas work."
+  short_description: "把主题、零散笔记或草稿写成读者能看懂的文章"
+  default_prompt: "请用 $write-primer 把我的材料写成一篇文章，按读者的理解顺序讲清关键做法和原因，保留我的表达习惯。"

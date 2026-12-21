@@ -1,30 +1,26 @@
 ---
 name: write-primer
-description: Write or revise a clear article from a topic, notes, sources or a draft. Use for technical explainers, guides, profiles, recommendations and 把专业材料写成读者能懂的文章. Adapt to the intended audience and the author's voice. For collecting notes or making a diagram alone, use a different workflow.
+description: 把主题、笔记、参考资料或已有草稿写成读者能看懂的文章。适合技术科普、入门指南、人物与方法介绍、选型建议和文章改写。根据目标读者安排解释，保留作者有依据的判断和表达习惯。仅整理素材或单独制图时不使用。
 ---
 
-# Primer
+# Primer · 写文章
 
-Write in the requested language. Deliver the article and necessary sources. Keep working notes private. Never publish or recruit readers on your own.
+先想清楚读者现在懂到哪一步，读完后能多解释一件什么事、做出什么判断，或完成什么操作。用这个差距决定选材、顺序和篇幅。用户只要求局部修改时，保留其余内容和指定原话。
 
-## Establish what this article owes the reader
+## 动笔前
 
-Start with the latest request. Read the actual contents of its designated originals, including attachments and links, before outlining. Reopen them on revision. A previous draft may have dropped the best material. Follow a clear change of topic. If the brief and the supplied material still point to different articles, ask one focused question before drafting. Identify any inaccessible source and what depends on it. Never silently substitute an older input.
+以本次要求为准。有指定原件就先读正文，改稿时也回到原件核对。新题目明确就跟着换题。题目和原件指向不同任务、无法判断用户意图时，只问影响写作的那个问题。读不到关键内容，说明缺了什么、会影响哪项判断。只有主题也能写，别假设存在附件、采访或前稿。
 
-For the user's own writing, look for `author.local.md` beside this file. Read it before outlining if present. Skip it for another author or on request. Current instructions and the intended reader take priority. Learn how the author weighs evidence, addresses readers and uses humor from their own writing and edits. Keep quoted speakers separate. Style provides no facts, personal experiences or permission to share the profile.
+为用户本人写作时，先读同目录下的 `author.local.md`（若有）。为别人代笔或用户要求停用时跳过。以本次要求和读者需要为先。风格只影响表达和取舍，不提供事实或亲历，不公开偏好文件。
 
-Find the point where a real difficulty for this reader meets the strongest evidence the author can offer. What could they explain, decide or try after reading? For an original piece, look for a choice, connection or exception that changes the answer. Say why it matters and what would change your mind. A faithful summary can stop at the source's judgment.
+## 成文
 
-## Give the ideas their due
+写新稿或重组文章，先用[写作方法](references/methods.md)确定主线。解释原理，沿着原因和结果展开。教人操作，跟着实际步骤和可见结果走。帮助选择，围绕改变选择的条件比较。介绍人物，讲清他做过什么、解决了什么困难、读者能从中学到什么。
 
-For technical, multi-source or drifting drafts, read [editorial methods](references/methods.md) before choosing the structure. Identify what each source uniquely contributes. Let explanatory value decide space. Protect important differences when merging overlap.
+标题说准正文能兑现的内容。开头让读者知道在谈什么、这件事和他有什么关系、继续读能弄懂什么。把篇幅用在关键事实、解释和取舍上。例子用来讲清具体难点，讲完就回到它支持的结论。段落写完一个意思再换行，让上一段的结果成为下一段的起点。
 
-Order an explanation by what the reader needs to understand next. A guide may follow the work, a comparison the choice, a case study the events. Outline an overview without anecdotes first. Place an example at the difficult step and return to the insight it establishes. Keep the subject steady when replacing an example.
+区分原话、可核实的事实和作者的推断。保留能改变结论的条件和分歧。按要求查证，涉及重要缺口时补查可靠来源，出处放在所支持的判断旁。没有依据的经历、引语和结论不写。
 
-## Write and reread
+## 交稿
 
-Make the title as specific as the evidence allows. Let the opening establish the subject, a reason to care and a worthwhile payoff before a detour. Introduce unfamiliar people through relevant work. Explain why their ideas belong together and where they differ.
-
-Keep effective original wording and respect locked passages. Develop a whole thought before breaking a paragraph. Carry a cause, choice or consequence into the next one. Cut manufactured suspense, strings of rhetorical questions and forced exercises. End when the reader can use the insight.
-
-Apply [reader checks](references/reader-check.md) before delivery. Fix the first missing explanation before polishing. Flag unresolved material gaps outside the article.
+按[读者视角审稿](references/reader-check.md)核对成稿。先修正事实和范围，再补读者第一次跟不上的那一步，最后润色。用用户要求的语言交付文章和必要出处，未解决的资料缺口单独说明。除非用户要求，不附提纲、审稿过程或练习，不自行发布。

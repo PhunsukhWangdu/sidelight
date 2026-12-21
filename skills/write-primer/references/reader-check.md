@@ -1,11 +1,19 @@
-# Final read
+# 从读者的角度审稿
 
-Review privately. Use evidence from the draft to repair it.
+先放下写作笔记，只看成稿，记下读者能从原文得到的答案。再拿任务和原件核对。发现问题时改正文，检查过程留在稿外。
 
-- **Promise.** Read only the title, opening and ending. Could a busy reader tell what is at stake, what they gained and where it applies? Narrow any claim stronger than the evidence. If the draft answers a smaller question than requested, restore the missing substance.
-- **Coverage.** Summarize what each section teaches without its story or product names. Compare that list with each original's distinct contribution. Restore a lost mechanism, disagreement or condition where it changes the reader's understanding. If the transitions follow a side story, rebuild them around the ideas.
-- **Continuity and voice.** Read aloud without headings. At the first jump, supply the missing premise or reorder. Rejoin isolated lines about the same observation. Keep meaningful pauses, the author's own judgment and protected wording. Remove invented experience and interchangeable punchlines.
-- **Transfer.** Change one relevant condition. Can the reader tell whether the advice still holds and why? Repair the explanation at the first point of confusion. Keep this check off the page unless an exercise serves the brief.
-- **Evidence.** Trace quotations, attribution, numbers, units, denominators, comparison groups and uncertainty to the originals, including in shortened versions. Label hypothetical cases and inferences. Use outside sources for requested research, necessary verification or consequential gaps. Cite close to the claim. Verify link targets when accessible and disclose unresolved mismatches.
+## 标题和正文是否在讲同一件事
 
-For comparisons, hold the brief, inputs, audience and voice constant. Set the same comprehension and transfer questions before reading the candidate. Cite passages for gains, ties and regressions. Separate author review, model simulations and observed reader feedback. A single pair cannot establish general improvement. When feedback arrives, fix verified errors, repair missing explanations and save unrelated follow-ups for another piece.
+从标题和开头写下读者会期待的收获，在正文中找到兑现它的段落。正文漏了用户要讲的重点，就补回关键解释。证据只够支持更窄的结论，就同时收窄标题和正文。人物、产品和故事占了很大篇幅时，试着用自己的话复述文中的方法。只能复述情节，说明方法本身还没讲透。
+
+## 读者在哪一步需要自己猜
+
+从读者已经知道的内容出发，沿着正文复述。第一次碰到说不清的因果、指代或选择，回到它出现的位置。缺前提就把前提提前，缺过程就写出中间的动作，突然换了对象就交代它和前文的关系。连续几段都在解释同一个意思时，合并重复，把篇幅让给难点。
+
+## 读完能否做到文章承诺的事
+
+按文章用途选一种实际检验。讲原理，换个条件，看读者能否据文推断结果并说明原因。写指南，照着走到关键一步，看能否分辨成功和失败。给建议，找出会让选择改变的条件。写人物或观点，分清当事人做了什么、作者从中得出了什么。正文里找不到依据，就在需要作判断的地方补上。
+
+## 哪些话超出了证据或作者本意
+
+逐项核对影响结论的原话、署名、数字、单位、统计范围、比较对象和例外，确认链接指向相应内容。对照原件查漏，尤其留意压缩后消失的条件、异议和不确定性。假设要让人看得出是假设。把作者没有说过的亲历和动机删掉，恢复被润色抹去的真实取舍及要求保留的措辞。
