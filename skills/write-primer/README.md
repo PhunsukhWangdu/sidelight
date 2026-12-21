@@ -39,9 +39,9 @@ Start a new chat with `$write-primer`. Paste your material and say who the reade
 
 Primer returns an article with the sources it needs. If a passage is confusing, point to it and ask Primer to revisit the original material.
 
-## Choose a writing method
+## Describe the reader and the task
 
-Specify `common` for a general article or `technical` for an explanation, tutorial, how-to guide or reference. Otherwise Primer selects a method based on the reader’s task. Both use the [same review](references/reader-check.md). [Plain](../plain-edit/SKILL.md) is an optional, separate Chinese editor.
+Tell Primer what the reader already knows and what they should understand or do next. Primer works out the explanation in everyday language before drafting. Technical explainers combine [general writing guidance](references/methods.md) with [technical guidance](references/methods-technical.md). How-to guides follow the task and its observable results. You can still request a particular method. All drafts use the [same reader review](references/reader-check.md). [Plain](../plain-edit/SKILL.md) is an optional Chinese editor.
 
 To add a method, put a file named `references/methods-<slug>.md` beside the other methods. Use lowercase letters, digits and hyphens. Link it in the method list in [SKILL.md](SKILL.md) and describe when to use it. Both installers include linked methods. Update existing copies separately, preserving local preferences.
 

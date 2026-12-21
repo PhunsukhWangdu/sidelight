@@ -39,9 +39,11 @@ node bin/skill.cjs install write-primer
 
 Primer 默认交付文章和必要的出处。哪一段读不顺，可以指出具体的位置，请它回到原材料重新讲清楚。
 
-## 选择写法
+## 告诉 Primer 读者要弄懂什么
 
-写给普通读者的分享可指定 `$write-primer 用通用方法（common）`，解释技术设计可指定 `$write-primer 用技术方法（technical），写一篇原理解释`。未指定时按读者任务选择。两种写法共用[审稿标准](references/reader-check.md)。需要再润色中文稿，可单独安装 [Plain](../plain-edit/SKILL.md)，用 `$plain-edit` 处理成稿。
+例如，`$write-primer 写给会用这个工具、但没学过背后原理的同事。讲清它为什么这样设计，换个条件后怎么选。`
+
+Primer 先顺着读者已有的认识讲清原因，再组织文章。科普和分析使用[通用写作方法](references/methods.md)，涉及技术时同时参考[技术写作](references/methods-technical.md)。写操作手册则按步骤和可见结果来写。不必自己拼方法名。成稿共用[读者审稿标准](references/reader-check.md)。需要单独润色中文稿时可另选 [Plain](../plain-edit/SKILL.md)。
 
 扩展领域时，在 `references/` 新建 `methods-领域英文名.md`（小写字母、数字，单词用短横线隔开），写清这个领域独有的选材、结构、证据和误读风险。在 [SKILL.md](SKILL.md) 的“选择写作方法”中仿照技术项加一行，链接到该文件。两种安装命令按链接收录方法。已有安装需同步更新入口和引用文件，保留自己的偏好。
 
