@@ -1,11 +1,10 @@
-# Reviewing the article
+# Final read
 
-Use the original assignment and sources as the baseline. A title and conclusion can agree while the whole draft answers a narrower question.
+Review privately. Repair the draft where it fails.
 
-- **Coverage.** Summarize the actual lesson of each section in plain language. Compare those lessons with what would be lost if each original contribution disappeared. Restore important omissions using the source. Compress repeated lessons before adding length.
-- **Explanation.** Could a reader describe how the method changes an outcome and where it stops working? If the reader can only name the tool, supply the missing mechanism. If a second method sounds identical, explain the consequential difference or combine them.
-- **Focus.** In a technical overview, read the first and last paragraphs, then the joins. What subject do they keep returning to? If they follow a secondary example, rebuild them around the relationship between ideas even if every method appears somewhere in the body. In a case study, check instead that the evidence supports the conclusions drawn from events.
-- **Attribution.** Can the reader distinguish the people involved, their relevant work, the demonstrated result and the writer’s interpretation?
-- **Flow.** Locate the first place the reader has to guess why a paragraph follows. Restore the missing premise. Check whether a different example is necessary only after that repair.
+- Compare the opening, transitions and ending with the assignment. What can the reader explain or do now? In an overview, set aside the storyline and product names. Restore missing reasoning or source contributions.
+- Read aloud without headings. Fix the first unexplained jump. Keep distinctive judgments and natural pauses. Check personal claims against the author's own material.
+- Trace claims, numbers, conditions and quotations to the originals. Attribute borrowed material. Label inference and hypothetical examples. Use outside sources for requested research, necessary verification or consequential gaps. Narrow unsupported claims.
+- Match each link to the specific item it names. Check destinations when accessible. Distinguish supplied links from verified ones and flag unresolved mismatches.
 
-For comparisons, hold the brief, audience and input materials steady where possible. Separate self-review, model simulations and observed reader feedback. Identify who saw what and what remains untested. One response can locate a problem without establishing its frequency. Keep private feedback private. Provide exercises only when requested.
+When evaluating versions, hold the brief and materials steady. Separate self-review, simulations and observed feedback. Keep private comments private.
