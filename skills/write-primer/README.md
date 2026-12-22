@@ -1,22 +1,22 @@
 # Primer
 
-Primer turns scattered notes and rough drafts into a clear article that walks a newcomer through a difficult idea.
+Primer turns scattered notes and rough drafts into a clear, in-depth article for peers and serious readers.
 
 [Watch the 30s demo](https://phunsukhwangdu.github.io/sidelight/primer/#film) · [Install](#install) · [中文](README.zh-CN.md)
 
 Select Primer in your AI assistant. Paste your material and say who the article is for.
 
-> Turn these notes into an article for beginners. Start with the main question, then explain why it matters and what to do.
+> Turn these notes into an article for developers who already use the tool but haven't studied the underlying principles. Explain why it's designed this way and how to choose when conditions change.
 
 [![Primer · From scattered notes to a clear article for beginners](../../docs/primer/media/primer.gif)](https://phunsukhwangdu.github.io/sidelight/primer/#film)
 
-Primer finds a central question, combines overlapping ideas and builds an explanation in the order the reader needs. The output is a complete article.
+Primer finds a central question, combines overlapping ideas and builds an explanation in the order the reader needs. The output is a complete article with the evidence and trade-offs intact.
 
 ## Install
 
 [Star Sidelight on GitHub](https://github.com/PhunsukhWangdu/sidelight)
 
-Primer’s skill ID is `write-primer`. This folder contains the [writing instructions](SKILL.md) and [references](references/). For other tools that accept SKILL.md folders, follow the host’s import instructions and keep the folder intact. Compatibility outside Codex has not been verified.
+Primer's skill ID is `write-primer`. This folder contains the [writing instructions](SKILL.md) and [references](references/). For other tools that accept SKILL.md folders, follow the host's import instructions and keep the folder intact. Compatibility outside Codex has not been verified.
 
 ### Codex · tested installer
 
@@ -39,12 +39,23 @@ Start a new chat with `$write-primer`. Paste your material and say who the reade
 
 Primer returns an article with the sources it needs. If a passage is confusing, point to it and ask Primer to revisit the original material.
 
-## Describe the reader and the task
+## Modular References (v2.1)
 
-Tell Primer what the reader already knows and what they should understand or do next. Primer works out the explanation in everyday language before drafting. Technical explainers combine [general writing guidance](references/methods.md) with [technical guidance](references/methods-technical.md). How-to guides follow the task and its observable results. You can still request a particular method. All drafts use the [same reader review](references/reader-check.md). [Plain](../plain-edit/SKILL.md) is an optional Chinese editor.
+Primer v2.1 uses a modular reference architecture:
 
-To add a method, put a file named `references/methods-<slug>.md` beside the other methods. Use lowercase letters, digits and hyphens. Link it in the method list in [SKILL.md](SKILL.md) and describe when to use it. Both installers include linked methods. Update existing copies separately, preserving local preferences.
+| Reference | Purpose |
+|-----------|---------|
+| [common.md](references/common.md) | Universal methodology: narrative spines, source preservation, natural transitions, terminology handling |
+| [ai-tech.md](references/ai-tech.md) | AI & engineering popular-science methodology |
+| [finance.md](references/finance.md) | Finance & macro popular-science methodology |
+| [review.md](references/review.md) | Three-gate pre-delivery checklist |
+
+The workflow loads `common.md` for every article, adds the domain-specific method (`ai-tech.md` or `finance.md`) when applicable, and runs the `review.md` checklist before delivery.
+
+### Optional Local Author Style
+
+For personal writing preferences, create an `author.local.md` file in the same directory as the skill. This file is loaded when writing for the user and skipped when ghostwriting for others. **Do not commit personal style files to version control.**
 
 [Writing instructions](SKILL.md) · [How to use Primer](https://phunsukhwangdu.github.io/sidelight/primer/#use)
 
-Public preview. No human reader study yet. The [technical writing translation](references/methods-technical.md) retains the original MIT notice. No license has been selected for the remaining content. Open `docs/primer/index.html` to browse offline.
+Public preview. No human reader study yet. No license has been selected for the content. Open `docs/primer/index.html` to browse offline.

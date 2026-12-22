@@ -1,16 +1,16 @@
 # Primer
 
-Primer 把零散材料和草稿写成一篇有条理的文章，让新手也能读懂复杂概念。
+Primer 把零散材料和草稿写成一篇扎实、顺畅的深度科普文章，让同行和认真想弄懂的读者一口气读完。
 
 [看 30 秒使用演示](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film) · [安装](#安装) · [English](README.md)
 
 在 AI 助手中选用 Primer，贴上这次要用的笔记、聊天摘录或草稿，再说清楚文章写给谁。
 
-> 请把这些材料写成一篇给新手看的文章。先说清核心问题，再一步步解释原因和做法。
+> 请把这些材料写成一篇给会用这个工具、但没学过背后原理的同事看的文章。讲清它为什么这样设计，换个条件后怎么选。
 
 [![Primer · 从零散材料到一篇新手也能读懂的文章](../../docs/primer/media/primer.zh-CN.gif)](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#film)
 
-Primer 会找出核心问题、合并重复的观点，按读者理解问题的顺序，把前因后果写成一篇完整的文章。
+Primer 会找出核心问题、合并重复的观点，按读者理解问题的顺序，把前因后果、机制证据和取舍边界写成一篇完整的文章。
 
 ## 安装
 
@@ -39,14 +39,23 @@ node bin/skill.cjs install write-primer
 
 Primer 默认交付文章和必要的出处。哪一段读不顺，可以指出具体的位置，请它回到原材料重新讲清楚。
 
-## 告诉 Primer 读者要弄懂什么
+## 模块化参考文件（v2.1）
 
-例如，`$write-primer 写给会用这个工具、但没学过背后原理的同事。讲清它为什么这样设计，换个条件后怎么选。`
+Primer v2.1 采用模块化参考架构：
 
-Primer 先顺着读者已有的认识讲清原因，再组织文章。科普和分析使用[通用写作方法](references/methods.md)，涉及技术时同时参考[技术写作](references/methods-technical.md)。写操作手册则按步骤和可见结果来写。不必自己拼方法名。成稿共用[读者审稿标准](references/reader-check.md)。需要单独润色中文稿时可另选 [Plain](../plain-edit/SKILL.md)。
+| 参考文件 | 用途 |
+|---------|------|
+| [common.md](references/common.md) | 通用方法：叙事主线、素材保真、自然过渡、术语与类比用法 |
+| [ai-tech.md](references/ai-tech.md) | AI 与工程技术科普方法 |
+| [finance.md](references/finance.md) | 金融与投资科普方法 |
+| [review.md](references/review.md) | 交稿前三关自检清单 |
 
-扩展领域时，在 `references/` 新建 `methods-领域英文名.md`（小写字母、数字，单词用短横线隔开），写清这个领域独有的选材、结构、证据和误读风险。在 [SKILL.md](SKILL.md) 的“选择写作方法”中仿照技术项加一行，链接到该文件。两种安装命令按链接收录方法。已有安装需同步更新入口和引用文件，保留自己的偏好。
+工作流会为每篇文章加载 `common.md`，根据领域加载对应的专业方法（`ai-tech.md` 或 `finance.md`），交稿前执行 `review.md` 自检清单。
+
+### 可选的本地作者风格
+
+如需保留个人写作偏好，可在技能同目录下创建 `author.local.md` 文件。该文件在为用户本人写作时加载，替他人代笔时跳过。**个人风格文件请勿提交到版本控制。**
 
 [查看写作规则](SKILL.md) · [使用方法](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html#use)
 
-公开预览，尚未进行真人试读，[技术写作译稿](references/methods-technical.md)保留原作的 MIT 许可声明，其余内容暂未选择许可证。离线浏览请打开 `docs/primer/zh-CN.html`。
+公开预览，尚未进行真人试读，内容暂未选择许可证。离线浏览请打开 `docs/primer/zh-CN.html`。
