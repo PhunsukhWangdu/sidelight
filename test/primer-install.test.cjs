@@ -33,7 +33,7 @@ test('copies the skill files from any cwd and preserves local instructions and e
   const rules = path.join(project, 'AGENTS.md')
   fs.writeFileSync(rules, 'keep')
   install()
-  for (const file of ['SKILL.md', 'agents/openai.yaml', 'references/methods.md', 'references/methods-technical.md', 'references/reader-check.md']) {
+  for (const file of ['SKILL.md', 'agents/openai.yaml', 'references/common.md', 'references/ai-tech.md', 'references/finance.md', 'references/review.md']) {
     assert.deepEqual(fs.readFileSync(path.join(target, file)), fs.readFileSync(path.join(source, file)))
   }
   const copy = path.join(target, 'SKILL.md')
@@ -92,6 +92,11 @@ test('published project command still installs only registered runtime files', t
   assert.deepEqual(fs.readdirSync(target).sort(), ['SKILL.md', 'agents', 'references'])
   assert.deepEqual(fs.readdirSync(path.join(target, 'agents')), ['openai.yaml'])
   const body = fs.readFileSync(path.join(target, 'SKILL.md'), 'utf8')
-  const listed = Array.from(body.matchAll(/\]\(references\/([a-z0-9-]+\.md)\)/g), m => m[1])
-  assert.deepEqual(fs.readdirSync(path.join(target, 'references')).sort(), [...new Set(listed)].sort())
+  // Match both markdown link format [](references/xxx.md) and backtick format `references/xxx.md`
+  const linkMatches = Array.from(body.matchAll(/\]\(references\/([a-z0-9-]+\.md)\)/g), m => m[1])
+  const backtickMatches = Array.from(body.matchAll(/`references\/([a-z0-9-]+\.md)`/g), m => m[1])
+  const listed = [...new Set([...linkMatches, ...backtickMatches])]
+  // Filter out local-only files that should never be distributed
+  const distributed = listed.filter(f => f !== 'author.local.md' && f !== 'style.md')
+  assert.deepEqual(fs.readdirSync(path.join(target, 'references')).sort(), distributed.sort())
 })
