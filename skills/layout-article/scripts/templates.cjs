@@ -1,39 +1,16 @@
 'use strict'
 
-// Each theme has a light surface for article-specific ink and a contrasting page.
-const themes = {
-  press: {
-    page: '#faf4e5', ink: '#14213b', panel: '#fffefb', accent: '#234bc1', tint: '#dce7ff',
-    highlight: '#ffc442', rule: '#14213b', stroke: 1.7, radius: 2,
-    font: 'Avenir Next, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif'
-  },
-  blueprint: {
-    page: '#102c43', ink: '#f3fbff', panel: '#eefaff', accent: '#085674', tint: '#cae7fa',
-    highlight: '#68edcf', rule: '#78bdd9', stroke: 1, radius: 0,
-    font: 'Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif'
-  },
-  journal: {
-    page: '#fcf7f0', ink: '#382b31', panel: '#fffefd', accent: '#7a3242', tint: '#f2ded6',
-    highlight: '#dbebdc', rule: '#ad9186', stroke: 0.9, radius: 9,
-    font: 'Georgia, Songti SC, Noto Serif CJK SC, Microsoft YaHei, serif'
-  }
-}
-const defaults = { essay: 'journal', tutorial: 'blueprint', story: 'press' }
-const types = ['dialogue', 'routes', 'slices', 'replay', 'handoff', 'pyramid']
-
-function options(plan, style) {
-  if (typeof style !== 'string' || !Object.hasOwn(defaults, style)) throw Error('Unknown article style')
-  const theme = plan.theme ?? defaults[style]
-  if (typeof theme !== 'string' || !Object.hasOwn(themes, theme)) throw Error('Unknown figure theme')
-  return { theme, accent: plan.accent ?? themes[theme].accent }
-}
+const { themes, options, selectTheme, heading } = require('./themes.cjs')
+const patterns = require('./patterns.cjs')
+const layouts = require('./layouts.cjs')
+const types = ['dialogue', 'routes', 'slices', 'replay', 'handoff', 'pyramid', ...patterns.types, ...layouts.types]
 
 function render(spec, opts, { check, list, label, wrap, width, escape, dark }) {
   const { theme, accent } = options(opts, opts.style || 'essay')
   const { page, ink, panel, tint, highlight, rule, stroke, radius, font } = themes[theme]
   const brand = dark(accent)
   const press = theme === 'press'
-  const grid = theme === 'blueprint'
+  const grid = theme === 'blueprint' || theme === 'terminal'
   const zh = opts.lang === 'zh-CN'
   const black = '#142034'
   const parts = []
@@ -59,7 +36,9 @@ function render(spec, opts, { check, list, label, wrap, width, escape, dark }) {
   }
   function card(x, y, w, h, fill = panel) {
     if (press) box(x + 3, y + 3, w, h, ink)
+    if (theme === 'studio') box(x, y + 3, w, h, tint)
     box(x, y, w, h, fill, rule)
+    if (theme === 'field') path(`M${x + 5} ${y + h + 2}h${w - 5}`, rule, 'none', 0.7)
   }
   function arrow(x, top, bottom, color = ink) {
     path(`M${x} ${top}V${bottom}m-4 -5 4 5 4 -5`, color, 'none', 1.7)
@@ -80,20 +59,12 @@ function render(spec, opts, { check, list, label, wrap, width, escape, dark }) {
     return i ? [brand, '#ffffff'] : [highlight, black]
   }
 
-  const heading = rows(spec.title, 328, 20)
-  let y = 16 + depth(heading, 20)
-  if (press) {
-    box(0, 0, 360, 5, ink)
-    box(0, 0, 108, 5, brand)
-    box(108, 0, 42, 5, highlight)
-  } else if (grid) {
-    for (let i = 12; i < 360; i += 16) path(`M${i} 0v${y + 5}`, '#244860', 'none', 0.6)
-    for (let i = 10; i < y; i += 16) path(`M0 ${i}h360`, '#244860', 'none', 0.6)
-  }
-  text(heading, theme === 'journal' ? 180 : 16, 13 + depth(heading, 20) / 2, 20, ink,
-    theme === 'journal' ? 'middle' : 'start', 700)
-  path(`M14 ${y + 6}H346`, grid ? highlight : rule)
-  y += 20
+  const ctx = { check, list, label, wrap, width, escape, dark, theme, page, ink, panel,
+    tint, highlight, rule, stroke, radius, font, brand, press, grid, zh, black, add,
+    rows, depth, pair, box, path, text, card, arrow, symbol, band }
+  const titleWidth = { studio: 258, terminal: 299, metro: 298 }[theme] || 328
+  let y = heading(rows(spec.title, titleWidth, 20), ctx, spec.type)
+  ctx.y = y
 
   function dialogue() {
     const speakers = pair(spec.speakers, 'speakers').map(s => rows(s, 73, 14))
@@ -329,7 +300,9 @@ function render(spec, opts, { check, list, label, wrap, width, escape, dark }) {
     return y + 10
   }
 
-  const end = { dialogue, routes, slices, replay, handoff, pyramid }[spec.type]()
+  const end = layouts.types.includes(spec.type) ? layouts.render(spec, ctx)
+    : patterns.types.includes(spec.type) ? patterns.render(spec, ctx)
+    : { dialogue, routes, slices, replay, handoff, pyramid }[spec.type]()
   let height = end
   if (spec.note !== undefined) {
     const note = rows(spec.note, 303, 15)
@@ -350,4 +323,4 @@ function render(spec, opts, { check, list, label, wrap, width, escape, dark }) {
   ].join('\n')
 }
 
-module.exports = { types, options, render }
+module.exports = { types, options, selectTheme, render }

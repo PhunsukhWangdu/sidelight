@@ -41,6 +41,7 @@ function install() {
     'agents/openai.yaml', 'references/build.md', 'references/figures.md', 'references/templates.md',
     'scripts/package.json', 'scripts/package-lock.json', 'scripts/article.css',
     'scripts/source.cjs', 'scripts/assets.cjs', 'scripts/figures.cjs', 'scripts/templates.cjs',
+    'scripts/patterns.cjs', 'scripts/layouts.cjs', 'scripts/themes.cjs',
     'scripts/pages.cjs', 'scripts/folio.cjs', 'SKILL.md'
   ]
   const payload = files.map(file => {

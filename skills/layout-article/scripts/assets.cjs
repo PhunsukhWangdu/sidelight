@@ -85,12 +85,17 @@ function claimId(ids, id) {
   ids.add(id)
 }
 
+// A local override is useful for a terminal capture inside a light article.
+function templateOptions(plan, spec, style) {
+  return templates.options({ theme: spec.theme ?? plan.theme, accent: spec.accent ?? plan.accent }, style)
+}
+
 // Standalone templates have no source document against which to verify charts.
 function draw(plan) {
   if (!Array.isArray(plan.figures) || !plan.figures.length) throw Error('Supply figures to draw')
   const lang = plan.lang ?? 'en'
   if (!['en', 'zh-CN'].includes(lang)) throw Error('Unknown language')
-  const opts = { lang, ...templates.options(plan, plan.style ?? 'essay') }
+  templates.options(plan, plan.style ?? 'essay')
   const files = Object.create(null)
   const ids = new Set()
   plan.figures.forEach((spec, i) => {
@@ -98,6 +103,7 @@ function draw(plan) {
     claimId(ids, id)
     if (!templates.types.includes(spec.type)) throw Error('Use build with a manuscript for ' + spec.type)
     try {
+      const opts = { lang, ...templateOptions(plan, spec, plan.style ?? 'essay') }
       const svg = image(Buffer.from(render(spec, opts)), id + '.svg')
       files[id + '.svg'] = svg
       files[id + '.png'] = pngBytes(svg)
@@ -132,7 +138,7 @@ function prepare(doc, plan, root, files, prior) {
       const file = base + ext
       const png = base + '.png'
       const input = provided ? image(load(root, spec.file), spec.file) : null
-      const settings = template ? { lang: doc.lang, ...templates.options(plan, doc.style) } : opts
+      const settings = template ? { lang: doc.lang, ...templateOptions(plan, spec, doc.style) } : opts
       const key = fingerprint([drawing, provided ? [ext, hash(input)] : settings])
       const reuse = key === last?.key
       if (!reuse && last && hash(load(prior.dir, last.file)) !== last.digest) {

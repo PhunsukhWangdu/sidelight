@@ -11,7 +11,7 @@ The skill makes editorial decisions. The CLI shows blocks, applies a plan and ve
 
 ## Plan
 
-For conversations, route metaphors, slices, repeated checks, handoffs or priorities, use the [compact template fields](templates.md). They work in the same figures array with article placement and accessibility metadata. The six new templates accept one plan-level theme or a `--theme` override. A standalone `draw` plan needs only lang and figures. The four original diagrams and supplied images still use `build` with a manuscript.
+All 14 [local templates](templates.md) accept the same placement and accessibility metadata. A standalone `draw` plan needs only `lang` and `figures`. The four manuscript-based diagrams and supplied images use `build`. Set a figure's `theme` or `accent` to override article defaults.
 
 Save a small JSON object outside the output folder. Omit fields you don't need. For zero useful figures use `"figures":[]`. Keep editorial notes and confidential context outside this file. The figure register includes each purpose, anchor, source and result. Use `lang` of `en` or `zh-CN`, `style` of `essay`, `tutorial` or `story`, and a contrasting six-digit `accent`. Inspect defaults before overriding them. The example below assumes an illustration already made for a fictional story.
 
@@ -34,14 +34,16 @@ Save a small JSON object outside the output folder. Omit fields you don't need. 
 ```
 
 - Assign each figure a unique slug starting with a lowercase letter. Use an exact, unique passage or the inspected block ID for `after`. An image follows the entire block. Include one-line plain text for purpose, alt and caption. Refer to [figures.md](figures.md) for structured diagrams. Input images resolve relative to the plan. Credit supplied and public sources, with any relevant usage conditions. Never put private paths into credits.
-- Author images already in Markdown stay at their own positions. Keep relative PNG, JPEG, WebP, GIF or self-contained static SVG files under the draft folder. Reserve `figures/` for generated assets. No parent paths, remote fetches or links outside that folder. Verify permissions and sensitive content before including any asset. Keep decorative images' alt empty. Review any missing local original. Restore it only from authorized materials. Check external links separately.
-- Use `--pdf "/path/to/Chrome"` for a local print export. Review every page. Check the document metadata and internal links before sharing. For extra-long tables use a readable print layout or explicitly disclose print limitations.
+- Author images already in Markdown stay at their own positions. Keep relative PNG, JPEG, WebP, GIF or self-contained static SVG files under the draft folder. Reserve `figures/` for generated assets. No parent paths, remote fetches or links outside that folder. Verify permissions and sensitive content before including any asset. Keep decorative images' alt empty. Review any missing local original. Restore it only from authorized materials. Keep credits as plain text.
+- Use `--pdf "/path/to/Chrome"` for a local print export. Review every page. Check the document metadata and confirm there are no link annotations. For extra-long tables use a readable print layout or explicitly disclose print limitations.
 
 ## Check the result
 
 A build returning 2 kept a usable edition with warnings. Inspect `figures.md` and `folio.json`, fix the plan or provide the missing image and build into another directory. Exit 1 signals a blocking input, write or PDF error. Deliver `reader.html` for single-file reading on a phone. The folder version `index.html` uses relative paths and `overrides.css`. The ZIP contains both, plus a portable `plan.json` for successful figures. Keep the working plan separately when resolving failures. Compare `source.md` or `source.txt` byte for byte with the input. Check rendered blocks and all plan placements against `folio.json`. Open each figure at 320 and 390 pixels as well as tablet and desktop. Verify extracted ZIP contents offline. Report unverified steps plainly.
 
-For GitHub, keep `article.md` and all referenced images together. Inserted images use PNG where available. The HTML comments delimit generated additions. Check the actual GitHub rendering if authorized. For WeChat, open `wechat.html` and copy the inline-styled article. Re-upload images in the editor. Test paste, links and code only with appropriate access. A successful browser copy alone does not verify the destination. Do not post without explicit permission.
+With at least three second-level headings, the HTML and Markdown editions include a plain-text contents list unless the manuscript already supplies it. Preserve existing section numbers. Links become labels. References and footnotes keep their text without navigation. Check any sentence containing a bare URL after removal. A URL-only paragraph gets a reference to the original. Literal code and the original `source.*` file stay intact, so review the archive separately before sharing it.
+
+For GitHub, keep `article.md` and all referenced images together. Inserted images use PNG where available. The HTML comments delimit generated additions. Check the actual GitHub rendering if authorized. Do not post without explicit permission.
 
 ## Revise
 

@@ -12,7 +12,7 @@ Sidelight 收录了可单独安装的 AI 技能，帮你找到合适的技能、
 | **[Weave](https://phunsukhwangdu.github.io/sidelight/weave/zh-CN.html)** | 按主题整理你主动保存的笔记和聊天片段，写成一篇能逐条核对来源的文章。 | [`weave-notes`](docs/weave/README.zh-CN.md#安装) |
 | **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/zh-CN.html)** | 把零散材料和草稿写成一篇有条理的文章，让新手也能读懂复杂概念。 | [`write-primer`](skills/write-primer/README.zh-CN.md#安装) |
 | **[Plain](skills/plain-edit/SKILL.md)** | 润色中文原稿，删去套话和机械句式，保留事实和作者的口吻。 | [`plain-edit`](#只安装你需要的技能) |
-| **[Folio](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html)** | 为成稿排版，在难懂的段落配图，保留原文措辞，输出适合手机、GitHub 和微信公众号的版本。 | [`layout-article`](docs/folio/README.zh-CN.md#安装) |
+| **[Folio](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html)** | 在难懂的段落配图，保留原文措辞，生成适合手机和 GitHub 阅读的无外链图文稿。 | [`layout-article`](docs/folio/README.zh-CN.md#安装) |
 
 ## 另外两个轻量检查工具
 
@@ -102,7 +102,7 @@ Primer 把零散材料和草稿写成一篇有条理的文章，让新手也能�
 
 ## Folio
 
-Folio 为成稿排版，在难懂的段落配图，保留原文措辞，输出适合手机、GitHub 和微信公众号的版本。
+Folio 在难懂的段落配图，保留原文措辞，生成适合手机和 GitHub 阅读的无外链图文稿。有三个及以上二级标题时自动添加纯文字目录。压缩包中另存原稿。
 
 [了解 Folio](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html) · [安装](docs/folio/README.zh-CN.md#安装) · [对比排版](https://phunsukhwangdu.github.io/sidelight/folio/zh-CN.html#compare)
 

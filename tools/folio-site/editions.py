@@ -26,11 +26,14 @@ def check(page, root, name, count):
     folder = out / "unpacked"
     with zipfile.ZipFile(out / "folio.zip") as archive:
         assert archive.testzip() is None
+        assert "wechat.html" not in archive.namelist()
         archive.extractall(folder)
     state = json.loads((folder / "folio.json").read_text(encoding="utf8"))
     assert not state["warnings"] and len(state["figures"]) == count
     assert source.read_bytes() == (folder / state["source"]["file"]).read_bytes()
-    for file in ["index.html", "reader.html", "wechat.html"]:
+    markdown = (folder / "article.md").read_text(encoding="utf8")
+    assert "https://" not in markdown and "http://" not in markdown
+    for file in ["index.html", "reader.html"]:
         page.goto((folder / file).as_uri())
         page.wait_for_load_state("load")
         expected = [b["id"] for b in state["blocks"]]
@@ -40,8 +43,17 @@ def check(page, root, name, count):
             e.complete && e.naturalWidth > 0 && e.alt !== '')""")
         if file == "reader.html":
             assert page.locator("img").evaluate_all("es => es.every(e => e.src.startsWith('data:image/'))")
-        assert page.locator('a[href^="#"]').evaluate_all("""es => es.every(e =>
-            document.getElementById(decodeURIComponent(e.hash.slice(1))))""")
+        assert page.locator('article a, article [href], article [role="link"]').count() == 0
+        headings = page.locator("article h2").all_text_contents()
+        entries = page.locator(".contents ol li").all_text_contents()
+        assert entries == (headings if len(headings) >= 3 else [])
+        assert ("<!-- folio:contents -->" in markdown) == bool(entries)
+        if name == "long":
+            assert page.locator(".footnote-ref").all_text_contents() == ["[1]", "[2]", "[2]"]
+            notes = page.locator(".footnotes li")
+            assert notes.count() == 2
+            assert "Gutter" in notes.nth(0).inner_text()
+            assert "中英文引句" in notes.nth(1).inner_text()
         for item in state["figures"]:
             if item["type"] != "original":
                 figure = page.locator("#fig-" + item["id"])
@@ -56,17 +68,8 @@ def check(page, root, name, count):
             })""")
             if file == "index.html" and width == 390 and os.environ.get("FOLIO_PROOFS"):
                 page.screenshot(path=Path(os.environ["FOLIO_PROOFS"]) / (name + ".png"), full_page=True)
-            if name == "tutorial" and width == 320 and file != "wechat.html":
+            if name == "tutorial" and width == 320:
                 assert page.locator(".scroll").evaluate("e => e.scrollWidth > e.clientWidth")
-        if file == "wechat.html":
-            page.get_by_role("button").click()
-            assert page.evaluate("window.selectionOK")
-        elif name == "long":
-            page.locator("nav a").nth(1).click()
-            page.locator("#fnref2").click()
-            assert page.url.endswith("#fn2")
-            page.locator("#fn2 a").last.click()
-            assert page.url.endswith("#fnref2:1")
 
 
 with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
@@ -76,16 +79,9 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.set_default_timeout(8000)
     page.on("requestfailed", lambda req: errors.append(req.url))
-    # Verify the exact copy range without touching the system clipboard.
-    page.add_init_script("""document.execCommand = command => {
-        const selection = window.getSelection()
-        window.selectionOK = command === 'copy' && selection.rangeCount === 1 &&
-          selection.getRangeAt(0).commonAncestorContainer === document.querySelector('article')
-        return window.selectionOK
-    }""")
     for name, count in SAMPLES.items():
         check(page, Path(temp), name, count)
         print("Passed", name, flush=True)
     assert not errors, errors
     browser.close()
-    print("Checked 8 extracted bundles, 3 reading surfaces and 4 widths.")
+    print("Checked 8 extracted bundles, 2 reading surfaces and 4 widths.")

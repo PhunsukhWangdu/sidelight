@@ -54,7 +54,7 @@ function main() {
     allowPositionals: true, options: Object.fromEntries(['plan', 'previous', 'style', 'theme', 'accent', 'pdf'].map(k => [k, { type: 'string' }]))
   })
   if (!file || extra || !['inspect', 'build', 'draw'].includes(action) || (action !== 'inspect' && !out)) {
-    throw Error('Usage: folio.cjs inspect DRAFT | draw PLAN NEW_DIR | build DRAFT NEW_DIR [--plan JSON] [--previous OLD_DIR] [--style essay|tutorial|story] [--theme press|blueprint|journal] [--accent "#006e63"] [--pdf CHROME]')
+    throw Error('Usage: folio.cjs inspect DRAFT | draw PLAN NEW_DIR | build DRAFT NEW_DIR [--plan JSON] [--previous OLD_DIR] [--style essay|tutorial|story] [--theme press|blueprint|journal|studio|terminal|field|metro] [--accent "#006e63"] [--pdf CHROME]')
   }
   const config = action === 'draw' ? file : values.plan
   const plan = config ? JSON.parse(fs.readFileSync(config, 'utf8')) : {}
@@ -74,6 +74,7 @@ function main() {
   const files = Object.create(null)
   files[doc.sourceFile] = doc.bytes
   files['overrides.css'] = prior?.overrides || '/* Local article styles */\n'
+  plan.theme ??= require('./templates.cjs').selectTheme(doc.title, doc.style)
   const figures = prepare(doc, plan, values.plan ? path.dirname(values.plan) : doc.dir, files, prior)
   pages(doc, plan, files)
   const portablePlan = {
@@ -85,7 +86,7 @@ function main() {
   }
   files['plan.json'] = JSON.stringify(portablePlan, null, 2) + '\n'
   files['figures.md'] = register(doc, figures)
-  const outputs = Object.fromEntries(['index.html', 'reader.html', 'wechat.html', 'article.md'].map(k => [k, hash(files[k])]))
+  const outputs = Object.fromEntries(['index.html', 'reader.html', 'article.md'].map(k => [k, hash(files[k])]))
   files['folio.json'] = JSON.stringify({ lang, style, blocks: blocks.map(({source, ...b}) => b),
     source: { file: doc.sourceFile, sha256: hash(doc.bytes) }, figures, warnings, outputs }, null, 2) + '\n'
   writeFiles(out, files)

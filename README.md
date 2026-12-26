@@ -12,7 +12,7 @@ Sidelight is a collection of AI skills. Install them individually to find useful
 | **[Weave](https://phunsukhwangdu.github.io/sidelight/weave/)** | Organizes notes and chat excerpts you save into an article you can trace back to its sources. | [`weave-notes`](docs/weave/README.md#install) |
 | **[Primer](https://phunsukhwangdu.github.io/sidelight/primer/)** | Turns scattered notes and rough drafts into a clear article that walks a newcomer through a difficult idea. | [`write-primer`](skills/write-primer/README.md#install) |
 | **[Plain](skills/plain-edit/SKILL.md)** | Edits Chinese drafts to remove filler and formulaic phrasing while keeping the author’s voice and meaning. | [`plain-edit`](#install-one-skill) |
-| **[Folio](https://phunsukhwangdu.github.io/sidelight/folio/)** | Formats a finished article for mobile, GitHub and WeChat, adding diagrams while preserving your wording. | [`layout-article`](docs/folio/README.md#install) |
+| **[Folio](https://phunsukhwangdu.github.io/sidelight/folio/)** | Adds diagrams where readers need them and formats your article for mobile and GitHub without external links. | [`layout-article`](docs/folio/README.md#install) |
 
 ## Two smaller checks
 
@@ -103,7 +103,7 @@ Primer turns scattered notes and rough drafts into a clear article that walks a 
 
 ## Folio
 
-Folio formats a finished article for mobile, GitHub and WeChat, adding diagrams while preserving your wording.
+Folio adds diagrams where readers need them and formats your article for mobile and GitHub without external links. Articles with at least three second-level headings get a plain-text table of contents. The ZIP keeps your original draft in a separate file.
 
 [Explore Folio](https://phunsukhwangdu.github.io/sidelight/folio/) · [Install](docs/folio/README.md#install) · [Compare editions](https://phunsukhwangdu.github.io/sidelight/folio/#compare)
 

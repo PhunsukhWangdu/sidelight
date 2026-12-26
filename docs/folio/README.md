@@ -1,6 +1,6 @@
 # Folio
 
-Folio formats a finished article for mobile, GitHub and WeChat, adding diagrams while preserving your wording.
+Folio adds diagrams where readers need them and formats your article for mobile and GitHub without external links.
 
 [简体中文](README.zh-CN.md) · [Read the finished article](https://phunsukhwangdu.github.io/sidelight/folio/read.html) · [Compare three editions](https://phunsukhwangdu.github.io/sidelight/folio/#compare) · [Get the sample ZIP](https://phunsukhwangdu.github.io/sidelight/folio/samples/mail.en.zip)
 
@@ -28,11 +28,17 @@ $layout-article Lay out this draft for mobile. Keep my words and their order. Wh
 
 ## Draw from JSON
 
-[One example plan](../../examples/folio/templates.json) shows six templates for dialogue, route alternatives, vertical slices, repeated checks, handoffs and inverted priorities. Supply the content once to export editable SVG and 1260px PNG pairs.
+`draw` offers **14 templates and 7 themes**. Give an agent a template and ask it to return only the JSON fields. Folio lays out the text and exports each figure as an editable SVG and a 1260 px wide PNG.
+
+The [eight new templates](../../examples/folio/patterns.json) below show parallel work (`lanes`), prefix reuse (`prefix`), feedback loops (`cycle`) and task briefs (`brief`) in the first row. The second row shows dependency traces (`trace`), pass/fail checks (`gate`), rule comparisons (`matrix`) and timelines (`timeline`).
+
+![Eight diagrams in two rows. Each row shows the new metro, terminal, field and studio themes from left to right.](media/patterns.png)
+
+The [first six templates](../../examples/folio/templates.json) cover dialogue, alternate routes, vertical slices, repeated checks, handoffs and inverted priorities.
 
 ![The same conversation and route rendered with press, journal and blueprint themes.](media/themes.png)
 
-Tutorials default to `blueprint`, essays to `journal` and stories to `press`. Choose a different `theme` and brand `accent` for the audience. The route metaphor can also change from a mountain to a trail or a circuit. See the [template fields](../../skills/layout-article/references/templates.md).
+For a full article, `build` looks for title keywords to select `metro` for workflows, `terminal` for debugging, `field` for experiments or `studio` for design. Otherwise it uses `blueprint` for tutorials, `journal` for essays and `press` for stories. Set [`theme` and `accent`](../../skills/layout-article/references/templates.md) for the whole plan or a single figure.
 
 ### Run in another agent or a terminal
 
@@ -41,6 +47,7 @@ The installer above and the `$layout-article` shortcut target Codex. Any agent w
 ```sh
 npm ci --prefix skills/layout-article/scripts --ignore-scripts --no-audit --no-fund
 node skills/layout-article/scripts/folio.cjs draw examples/folio/templates.json figures-01 --theme journal
+node skills/layout-article/scripts/folio.cjs draw examples/folio/patterns.json figures-02 --theme terminal
 ```
 
 Diagrams run locally without API keys or ImageGen. For illustrated scenes, use your own files or an optional image tool in your host. For a full article, add IDs, placement, alt text and captions and run [build](../../skills/layout-article/references/build.md).
@@ -49,7 +56,7 @@ Diagrams run locally without API keys or ImageGen. For illustrated scenes, use y
 
 - Open `reader.html` on its own, or extract `folio.zip` and open `index.html`. The interactive email demo adds tap controls. The offline edition uses a static comparison that shows every state at once.
 - Edit `article.md` with its local images for GitHub. The ZIP also carries the original, editable diagrams, a reusable plan and `figures.md` with placement, purpose, source and build status. Keep personal editions private until reviewed.
-- For WeChat, use **Copy article** in `wechat.html`, re-upload the pictures and check the result in the editor. The included test covers the browser selection. Pasting into WeChat remains unverified.
+- With three or more second-level headings, Folio adds a plain-text table of contents. Reading copies keep link labels and footnote text without external links. The ZIP preserves the original draft and its URLs separately in `source.md` or `source.txt`.
 - Ask for a different layout or a change to one figure. Keep the original and the previous edition. Folio reuses unchanged drawings, carries over `overrides.css` and stops when it detects direct edits to the previous article.
 
 The [skill](../../skills/layout-article/SKILL.md) reads the draft and chooses a tutorial, essay or story layout. It decides which pictures earn their place. The [local renderer](../../skills/layout-article/references/build.md) applies that plan without sending your draft to a server. Scene illustrations can use an available image tool with a generic brief. Missing evidence stays missing. A notice may need no pictures.

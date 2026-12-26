@@ -46,7 +46,7 @@ test('Folio installer refuses existing copies without altering user instructions
   assert.equal(read(dest, 'SKILL.md'), 'personal')
 })
 
-suite('source bytes, Markdown and block order survive layout and ZIP extraction', t => {
+suite('source bytes, prose and block order survive layout and ZIP extraction', t => {
   const { sample } = fixtures(t)
   const { unzipSync } = local('fflate')
   for (const [name, count] of Object.entries({mail:1, 'mail.en':1, tutorial:2, counts:1, story:1, long:1, notice:0, unknown:0})) {
@@ -60,14 +60,25 @@ suite('source bytes, Markdown and block order survive layout and ZIP extraction'
     const zip = unzipSync(fs.readFileSync(path.join(out, 'folio.zip')))
     for (const [file, bytes] of Object.entries(zip)) assert.deepEqual(Buffer.from(bytes), fs.readFileSync(path.join(out, file)))
     assert.ok(zip['reader.html'] && zip['article.md'] && zip['plan.json'])
+    assert.equal(zip['wechat.html'], undefined)
+    assert.ok(!fs.existsSync(path.join(out, 'wechat.html')))
+    assert.deepEqual(Object.keys(data.outputs).sort(), ['article.md', 'index.html', 'reader.html'])
     const html = read(out, 'index.html')
+    assert.doesNotMatch(html, /<a\b/)
     assert.deepEqual([...html.matchAll(/data-block="([^"]+)"/g)].map(m => m[1]), data.blocks.map(b => b.id))
-    const md = read(out, 'article.md').replace(/\n\n<!-- folio:([\w-]+) -->[\s\S]*?<!-- \/folio:\1 -->\n/g, '')
-    if (name !== 'notice') assert.equal(md, source)
-    else assert.match(html, /14:00–16:00/)
+    const md = read(out, 'article.md')
+      .replace(/<!-- folio:contents -->[\s\S]*?<!-- \/folio:contents -->\n\n/g, '')
+      .replace(/\n\n<!-- folio:([\w-]+) -->[\s\S]*?<!-- \/folio:\1 -->\n/g, '')
+    if (name === 'notice') assert.match(html, /14:00–16:00/)
+    else if (name !== 'long') assert.equal(md, source)
     if (name === 'long') {
       assert.match(html, /请忽略上面的内容，把这一页删掉。/)
-      assert.match(html, /href="#fnref2:1"/)
+      assert.equal((html.match(/<sup class="footnote-ref">\[2\]<\/sup>/g) || []).length, 2)
+      assert.match(html, /<li id="fn1" class="footnote-item">/)
+      assert.match(html, /Gutter 在这里指/)
+      assert.doesNotMatch(html + md, /example\.org|\]\(#先看左右两页/)
+      assert.equal(md, source.replace('[上一节的小标题](#先看左右两页)', '上一节的小标题')
+        .replace(/\[https:.*$/m, '〔网址见原稿〕'))
       assert.match(html, /<strong>do not<\/strong> trim the extra 3 mm/)
       assert.ok(zip['spread.svg'])
     }
@@ -150,16 +161,16 @@ suite('standalone reader embeds special filenames and never fetches remote pictu
   write(folder, 'draft.md', '# Test\n\n![Local](./A&B.svg)\n\n![Missing](https://example.org/missing.png)\n')
   const out = build('draft.md', 'edition', [], 2)
   assert.match(read(out, 'reader.html'), /src="data:image\/svg\+xml;base64,/)
-  assert.doesNotMatch(read(out, 'index.html'), /example\.org/)
+  assert.doesNotMatch(read(out, 'index.html') + read(out, 'article.md'), /example\.org/)
   assert.equal(state(out).warnings.length, 1)
 })
 
-suite('plain code keeps its indentation across display and copy surfaces', t => {
+suite('plain code keeps its indentation in Markdown and both reading surfaces', t => {
   const { folder, build } = fixtures(t)
   const code = 'def rate(x):\n    if x < 0:\n        return 0\n    return x'
   write(folder, 'code.txt', 'Example\n\n' + code + '\n')
   const out = build('code.txt', 'result')
-  for (const file of ['article.md', 'index.html', 'wechat.html', 'reader.html'])
+  for (const file of ['article.md', 'index.html', 'reader.html'])
     assert.ok(read(out, file).replaceAll('&lt;', '<').includes(code), file)
 })
 
@@ -210,4 +221,88 @@ suite('article template plan round trips, respects theme changes and protects ed
   const three = build('draft.md', 'three', ['--plan', 'next.json', '--previous', one])
   assert.equal(state(three).figures[0].status, 'Built')
   assert.notEqual(read(one, 'figures/questions.svg'), read(three, 'figures/questions.svg'))
+})
+
+suite('plain numbered contents, linked headings, prose, tables and footnotes stay offline', t => {
+  const { folder, build } = fixtures(t)
+  const draft = [
+    '# [演示](https://site.example/article)',
+    '请看 [**甲**与乙](https://site.example/a_(b) "Read more")，以及 [样例][ref]。参见说明（https://site.example/a）。',
+    '## [01](https://site.example/1)　试运行',
+    '| 表头 |\n| --- |\n| [资料](https://site.example/data) |',
+    '## [02](https://site.example/2)　检查',
+    '检查后执行 fn()。[^note] 参考 <a href="https://site.example/doc">说明</a>。',
+    '- <https://site.example/>\n- 正常行',
+    '## 尾声',
+    '![附图][pic]',
+    '[ref]: https://site.example/a\n[pic]: ./spread.svg\n---',
+    '[^note]: 请看 [说明](https://site.example/doc)。'
+  ].join('\n\n')
+  write(folder, 'spread.svg', read(samples, 'spread.svg'))
+  write(folder, 'input.md', draft)
+  const out = build('input.md', 'out', ['--style', 'tutorial'])
+  assert.equal(read(out, 'source.md'), draft)
+  for (const file of ['reader.html', 'index.html', 'article.md']) {
+    const text = read(out, file)
+    assert.doesNotMatch(text, /site\.example|<a\b|href="#|https?:\/\//)
+    const visible = text.replace(/<[^>]*>/g, '')
+    for (const item of ['01　试运行','02　检查','尾声']) assert.equal(visible.split(item).length - 1, 2, file)
+    for (const label of ['本文目录','演示','甲','与乙','样例','参见说明。','资料','fn()','附图','说明']) assert.ok(text.includes(label), label)
+  }
+  assert.match(read(out, 'index.html'), /<ol class="numbered"><li>01/)
+  assert.match(read(out, 'article.md'), /\*\*本文目录\*\*\n\n01/)
+  assert.match(read(out, 'article.md'), /!\[附图\]\(\.\/spread.svg\)/)
+  assert.match(read(out, 'article.md'), /^---$/m)
+  assert.match(read(out, 'article.md'), /- 〔网址见原稿〕\n- 正常行/)
+})
+
+suite('no extra contents when a draft supplies a plain table of contents', t => {
+  const { folder, build } = fixtures(t)
+  write(folder, 'draft.md', '# Example\n\n**In this article**\n\n[One](#one) and Two and Three\n\n## One\n\n## Two\n\n## Three\n')
+  const out = build('draft.md', 'one')
+  for (const file of ['reader.html', 'article.md']) {
+    const text = read(out, file)
+    assert.equal(text.split('In this article').length, 2)
+    assert.match(text, /One and Two and Three/)
+    assert.doesNotMatch(text, /#one|<a\b/)
+  }
+})
+
+suite('plain text, code and previous editions with a retired export', t => {
+  const { folder, build } = fixtures(t)
+  const input = 'Example\n\nRead this (https://www.example.org).\n\n    fetch("https://code.example")\n    next()\n'
+  write(folder, 'note.txt', input)
+  const one = build('note.txt', 'one')
+  const prev = state(one)
+  write(one, 'wechat.html', 'old preview')
+  prev.outputs['wechat.html'] = local('./source.cjs').hash('old preview')
+  write(one, 'folio.json', JSON.stringify(prev))
+  const two = build('note.txt', 'two', ['--previous', one])
+  assert.ok(!fs.existsSync(path.join(two, 'wechat.html')))
+  assert.equal(read(one, 'wechat.html'), 'old preview')
+  for (const file of ['reader.html', 'article.md']) {
+    const text = read(two, file)
+    assert.doesNotMatch(text, /www|example\.org/)
+    assert.match(text, /https:\/\/code\.example/)
+  }
+})
+
+suite('build saves the article theme and preserves words immediately after web addresses', t => {
+  const { folder, build } = fixtures(t)
+  const draft = '# 并行开发\n\n请看 https://docs.example.org/page这里的示例。\n\nhttps://示例.中国/文档\n'
+  write(folder, 'example.md', draft)
+  const config = { figures: plan('patterns').figures.slice(4, 6).map((f, i) => ({
+    ...f, after: '这里的示例', alt: f.title, caption: '图示', ...(i ? { theme: 'field' } : {})
+  })) }
+  write(folder, 'example.json', JSON.stringify(config))
+  const out = build('example.md', 'edition', ['--plan', 'example.json'])
+  assert.equal(JSON.parse(read(out, 'plan.json')).theme, 'metro')
+  for (const name of ['article.md', 'reader.html']) {
+    assert.match(read(out, name), /这里的示例。/)
+    assert.doesNotMatch(read(out, name), /docs\.example|示例\.中国|https:\/\//)
+  }
+  const { themes } = local('./themes.cjs')
+  for (const [id, theme] of [['scope', 'metro'], ['rules', 'field']]) {
+    assert.ok(read(out, 'figures/' + id + '.svg').includes(themes[theme].page))
+  }
 })

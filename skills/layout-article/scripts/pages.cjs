@@ -1,64 +1,49 @@
 'use strict'
 const { readFileSync } = require('node:fs')
 const { join } = require('node:path')
-const { esc, literal } = require('./source.cjs')
+const { esc, literal, prose } = require('./source.cjs')
 const css = readFileSync(join(__dirname, 'article.css'), 'utf8')
 const policy = "default-src 'none'; style-src 'unsafe-inline' 'self'; img-src 'self' data:"
 
-// Copy the article only, with its formatting carried on each element.
-function wechat(doc, html, accent) {
-  const zh = doc.lang === 'zh-CN'
-  const styles = {
-    h1: 'font-size:26px;line-height:1.4;margin:16px 0',
-    h2: 'font-size:21px;line-height:1.5;margin:32px 0 12px;color:' + accent,
-    h3: 'font-size:18px;margin:24px 0 10px', a: 'color:' + accent,
-    p: 'font-size:17px;line-height:1.9;text-wrap:pretty;line-break:strict;margin:0 0 19px',
-    img: 'display:block;max-width:100%;height:auto;margin:auto',
-    figure: 'margin:24px 0', figcaption: 'font-size:14px;line-height:1.6;color:#52635d;margin:9px 0 0',
-    blockquote: 'padding-left:14px;border-left:3px solid ' + accent + ';margin:24px 0;color:#39534d',
-    pre: 'padding:12px;background:#eef3f1;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px',
-    table: 'border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px',
-    th: 'padding:5px;border:1px solid #ccd8d3', td: 'padding:5px;border:1px solid #ccd8d3'
-  }
-  const content = html.replace(/<(h[123]|p|img|figure|figcaption|blockquote|pre|table|th|td|a)(?=[ >])([^>]*)>/g,
-    (_, tag, attrs) => `<${tag} style="${styles[tag]};${attrs.match(/ style="([^"]*)"/)?.[1] || ''}"${attrs.replace(/ style="[^"]*"/, '')}>`)
-  return `<!doctype html><html lang="${doc.lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="${policy}; script-src 'unsafe-inline'"><title>${esc(doc.title)}</title>
-<body style="max-width:640px;margin:auto;padding:18px;font:15px/1.7 sans-serif;color:#36504a">
-<aside>${zh ? '仅浏览器预览，尚未在公众号后台粘贴验收。图片请在编辑器内重新上传，逐一复核样式、链接和脚注。' : 'Browser preview only. Pasting into WeChat has not been verified. Re-upload images and check styles, links and notes in the editor.'}
-<button type="button" style="padding:9px 15px;margin:10px 0">${zh ? '复制正文' : 'Copy article'}</button><span role="status"></span></aside>
-<article style="color:#192d2a;line-height:1.85;font-size:17px;overflow-wrap:anywhere">${content}</article>
-<script>
-document.querySelector('button').onclick = () => {
-  const range = document.createRange(), selection = window.getSelection()
-  range.selectNodeContents(document.querySelector('article'))
-  selection.removeAllRanges()
-  selection.addRange(range)
-  const ok = document.execCommand('copy')
-  document.querySelector('[role=status]').textContent = ok ? '${zh ? '已复制' : 'Copied'}' : '${zh ? '已选中，请手动复制' : 'Selected. Copy manually.'}'
-}
-</script></body></html>\n`
+// Keep existing section numbers, including articles with a numbered series
+// followed by an unnumbered conclusion.
+const numbered = /^(?:\d{1,3}(?:\s|[、.．:：)）|｜-])|第[一二三四五六七八九十百\d]+[章节条]|[一二三四五六七八九十]+、)/u
+
+function contents(doc, sections, marked) {
+  const title = doc.lang === 'zh-CN' ? '本文目录' : 'In this article'
+  const existing = doc.blocks.some(b => b.source.split('\n', 1)[0].replace(/^[#*【\s]+|[】*：:\s]+$/g, '') === title)
+  if (sections.length < 3 || existing) return
+  const items = sections.map(h => h.text)
+  const html = `<section class="contents"><strong>${title}</strong><ol${marked ? ' class="numbered"' : ''}>${items.map(t => `<li>${esc(t)}</li>`).join('')}</ol></section>\n`
+  const rows = items.map((item, i) => (marked ? '' : (i + 1) + '. ') + literal(item))
+  const markdown = `<!-- folio:contents -->\n**${title}**\n\n${rows.join(marked ? '  \n' : '\n')}\n<!-- /folio:contents -->\n\n`
+  return { html, markdown }
 }
 
 function pages(doc, plan, files) {
   const zh = doc.lang === 'zh-CN'
   const accent = plan.accent || '#006e63'
   const sections = doc.headings.filter(h => h.tag === 'h2')
-  const toc = sections.length < 3 || doc.style === 'story' ? '' :
-    `<nav><strong>${zh ? '本文目录' : 'In this article'}</strong>${sections.map(h => `<a href="#${esc(h.anchor)}">${esc(h.text)}</a>`).join('')}</nav>`
+  const marked = sections.some(h => numbered.test(h.text))
+  const toc = contents(doc, sections, marked)
   const lines = [...doc.lines]
   let body = '', count = 0
   for (const [index, b] of doc.blocks.entries()) {
-    if (sections[0]?.id === b.id) body += toc
+    if (toc && sections[0].id === b.id) {
+      body += toc.html
+      lines[b.group[0].map[0]] = toc.markdown + lines[b.group[0].map[0]]
+    }
     let chunk = doc.render(b.group)
     chunk = chunk.replace(/<table>/g, '<div class="scroll" tabindex="0"><table>').replace(/<\/table>/g, '</table></div>')
       .replace(/<pre>/g, '<pre tabindex="0">')
     if (index === 1 && b.kind === 'paragraph' && doc.blocks[0].kind === 'heading') chunk = chunk.replace('<p>', '<p class="lead">')
+    if (marked && b.kind === 'heading') chunk = chunk.replace('<h2 ', '<h2 class="numbered" ')
     body += `<div id="${b.id}" data-block="${b.id}">${chunk}</div>\n`
     for (const item of b.figures || []) {
       const label = (zh ? '图 ' : 'Fig. ') + (++count)
-      body += `<figure id="fig-${item.id}"><img src="${item.file}" alt="${esc(item.alt)}"><figcaption><b>${label}</b> ${esc(item.caption)}</figcaption></figure>\n`
-      lines[(b.insertAt ?? b.to) - 1] += `\n\n<!-- folio:${item.id} -->\n![${literal(item.alt)}](${item.display})\n\n*${label} · ${literal(item.caption)}*\n<!-- /folio:${item.id} -->\n`
+      const alt = prose(item.alt), caption = prose(item.caption)
+      body += `<figure id="fig-${item.id}"><img src="${item.file}" alt="${esc(alt)}"><figcaption><b>${label}</b> ${esc(caption)}</figcaption></figure>\n`
+      lines[(b.insertAt ?? b.to) - 1] += `\n\n<!-- folio:${item.id} -->\n![${literal(alt)}](${item.display})\n\n*${label} · ${literal(caption)}*\n<!-- /folio:${item.id} -->\n`
     }
   }
   body += doc.render(doc.tail)
@@ -80,9 +65,6 @@ function pages(doc, plan, files) {
     const mime = ext === 'svg' ? 'svg+xml' : ext === 'jpg' ? 'jpeg' : ext
     return '<img src="data:image/' + mime + ';base64,' + bytes.toString('base64') + '"'
   })
-  files['wechat.html'] = wechat(doc, body.replace(/<nav>.*?<\/nav>/gs, ''), accent)
-    .replace(/src="(figures\/[^"]+)\.svg"/g, (tag, base) =>
-      files[base + '.png'] ? 'src="' + base + '.png"' : tag)
 }
 
 module.exports = { pages }

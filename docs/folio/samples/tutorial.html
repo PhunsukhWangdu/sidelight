@@ -23,11 +23,15 @@ blockquote { margin:1.5em 0; padding:0 0 0 1.1em; border-left:3px solid var(--ac
 figure { margin:1.75em auto; max-width:27em; break-inside:avoid; page-break-inside:avoid }
 img { display:block; max-width:100%; height:auto; margin:auto; break-after:avoid }
 figure img { width:100% }
-figcaption,.footnotes,nav { font:normal .86em/1.65 var(--sans); color:var(--muted) }
+figcaption,.footnotes,.contents { font:normal .86em/1.65 var(--sans); color:var(--muted) }
 figcaption { margin-top:.8em; break-before:avoid }
 figcaption b { font-weight:600; color:var(--accent); margin-right:.6em }
-nav { padding:1em 0; margin:1.8em 0 2.5em; border-block:1px solid var(--rule) }
-nav a { display:block; margin-top:.35em }
+.contents { padding:1em 1.3em; margin:1.8em 0 2.5em; border-block:1px solid var(--rule) }
+.contents strong { color:var(--accent) }
+.contents ol { margin:.5em 0 0 }
+.contents ol.numbered { list-style:none; padding-left:0 }
+.contents li { margin:0; padding:.3em 0; break-inside:avoid }
+.contents li + li { border-top:1px solid var(--rule) }
 hr { border:0; border-top:1px solid var(--rule); margin-block:2em }
 code { font:.89em/1.65 ui-monospace,Menlo,Consolas,monospace; background:#edf3f0; padding:.1em .22em }
 pre { padding:1em; background:#16312d; color:#fbf7e9; border-radius:4px; tab-size:4; line-height:1.55 }
@@ -42,7 +46,7 @@ th { background:#edf3f0 }
 .tutorial main { max-width:45em; width:min(100% - 36px,45em) }
 .tutorial h2 { display:flex; gap:.6em; align-items:baseline; border-top:1px solid var(--rule); padding-top:.8em }
 .tutorial article { counter-reset:step }
-.tutorial h2::before { counter-increment:step; content:counter(step,decimal-leading-zero); color:var(--accent); font:600 .69em/1 ui-monospace,monospace }
+.tutorial h2:not(.numbered)::before { counter-increment:step; content:counter(step,decimal-leading-zero); color:var(--accent); font:600 .69em/1 ui-monospace,monospace }
 .story { background:#faf5ed; line-height:2 }
 .story main { max-width:32em }
 .story h1 { margin:1em 0 1.45em; text-align:center; font-weight:500 }
@@ -61,7 +65,7 @@ th { background:#edf3f0 }
   td,th { min-width:0; overflow-wrap:anywhere; padding:4pt }
   img,figure img { width:auto; max-height:66vh; object-fit:contain }
   h1,h2,h3,h4,h5,h6,tr,blockquote,pre { break-inside:avoid }
-  nav { break-inside:avoid }
+  .contents { break-inside:avoid }
 }
 </style>
 <style>/* Local article styles */
@@ -70,7 +74,8 @@ th { background:#edf3f0 }
 </div>
 <div id="p-e6e4b1bb81e7" data-block="p-e6e4b1bb81e7"><p class="lead">A library lends up to three books per card. A suspended card cannot borrow, even when its count is zero. Which check wins?</p>
 </div>
-<nav><strong>In this article</strong><a href="#test-the-card-first">Test the card first</a><a href="#check-the-boundary">Check the boundary</a><a href="#verify-the-result">Verify the result</a></nav><div id="p-891109ed566f" data-block="p-891109ed566f"><h2 id="test-the-card-first">Test the card first</h2>
+<section class="contents"><strong>In this article</strong><ol><li>Test the card first</li><li>Check the boundary</li><li>Verify the result</li></ol></section>
+<div id="p-891109ed566f" data-block="p-891109ed566f"><h2 id="test-the-card-first">Test the card first</h2>
 </div>
 <div id="p-0b3a7bb5eb9f" data-block="p-0b3a7bb5eb9f"><p>If the card is suspended, stop and return <code>hold</code>. Otherwise, check the number of books already out.</p>
 </div>

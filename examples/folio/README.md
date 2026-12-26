@@ -11,9 +11,11 @@ All drafts, situations and numbers here are synthetic. 本目录只使用为演�
 | [Borrowing data / 借阅数据](counts.md) | [Chart / 条形图](https://phunsukhwangdu.github.io/sidelight/folio/samples/counts.html) · [ZIP](../../docs/folio/samples/counts.zip) | 3 + 9 + 6 = 18 of 36. 每架原有 12 本，游记借出 9 本，占四分之三 |
 | [Code and table / 代码和表格](tutorial.md) | [Tutorial / 教程](https://phunsukhwangdu.github.io/sidelight/folio/samples/tutorial.html) · [ZIP](../../docs/folio/samples/tutorial.zip) | A branch and a boundary. 先判断借书卡能不能用，再看额度 |
 | [Short story / 三楼的港口](story.md) | [Illustrated story / 图文故事](story.illustrated.md) · [Art / 插画](boat.png) | A reflection explains the title. 由图像模型为虚构情境生成原创插画 |
-| [Bilingual essay / 中英混排](long.md) | [Essay / 长文](https://phunsukhwangdu.github.io/sidelight/folio/samples/long.html) · [ZIP + PDF](../../docs/folio/samples/long.zip) | Reuse the supplied spread. 保留原图、链接、引文和脚注回跳 |
+| [Bilingual essay / 中英混排](long.md) | [Essay / 长文](https://phunsukhwangdu.github.io/sidelight/folio/samples/long.html) · [ZIP + PDF](../../docs/folio/samples/long.zip) | Keep the original spread and footnotes. 保留原图、引文和脚注，目录用纯文字 |
 | [Notice / 通知](notice.txt) | [Text / 纯文字](https://phunsukhwangdu.github.io/sidelight/folio/samples/notice.html) · [ZIP](../../docs/folio/samples/notice.zip) | No illustration needed. 原文已足够清楚 |
 | [Unsupported claim / 缺少来源](unknown.md) | [Text / 纯文字](https://phunsukhwangdu.github.io/sidelight/folio/samples/unknown.html) · [ZIP](../../docs/folio/samples/unknown.zip) | No baseline or time range. 保留疑问，不画推测的数字 |
+
+Reading copies omit external links. Each ZIP preserves the original draft separately. 阅读版无外链，完整原稿单独保存在压缩包里。
 
 ## Rebuild / 重新生成
 
@@ -24,11 +26,14 @@ cd skills/layout-article/scripts && npm ci --ignore-scripts --no-audit --no-fund
 node skills/layout-article/scripts/folio.cjs inspect examples/folio/mail.md
 node skills/layout-article/scripts/folio.cjs build examples/folio/mail.md edition-01 --plan examples/folio/mail.json
 node skills/layout-article/scripts/folio.cjs build examples/folio/story.md edition-02 --plan examples/folio/story.json
+node skills/layout-article/scripts/folio.cjs draw examples/folio/patterns.json figures-01 --theme terminal
 ```
 
 Use a matching JSON file when present. Omit `--plan` for the essay, notice and unsupported claim. The CLI renders editorial choices. The installed skill makes those choices when given a draft.
 
 有同名 JSON 时一起传入。混排长文、通知和缺来源样稿可省略 `--plan`。命令行按方案渲染，直接调用技能时由它读稿、决定图放在哪儿并完成渲染。
+
+For diagrams alone, use [six original templates](templates.json) or [eight new ones](patterns.json) with `draw`. 只需配图时，可从两份 JSON 中选模板，用 `--theme` 切换主题。[预览四套新主题](../../docs/folio/media/patterns.png)
 
 ## Verify the build / 验证构建
 

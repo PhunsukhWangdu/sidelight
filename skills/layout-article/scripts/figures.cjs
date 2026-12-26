@@ -55,7 +55,7 @@ function width(text, size) {
 function wrap(value, limit, size) {
   const rows = []
   let row = ''
-  const words = label(value).match(/\s+|[“‘（《「]*(?:[\w'’.%+-]+|.)[，。？！：、；”’）》」]*/gu)
+  const words = label(value).match(/\s+|[“‘（《「]*(?:[\w'’.%+-]+|.)[?!,;:，。？！：、；”’）》」]*/gu)
   for (const word of words) {
     if (width(row + word, size) > limit && row.trim()) {
       rows.push(row.trim())

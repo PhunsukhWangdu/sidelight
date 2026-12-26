@@ -19,7 +19,13 @@ test('six template plans render deterministically with article defaults or expli
       assert.doesNotMatch(svg, /NaN|Infinity|undefined|href=|<script/)
       results.add(svg)
     }
-    assert.equal(results.size, 3)
+    for (const theme of ['terminal', 'studio', 'field', 'metro']) {
+      const svg = render(spec, { ...zh, theme })
+      assert.doesNotMatch(svg, /NaN|Infinity|undefined|href=|<script/)
+      assert.equal(svg, render(spec, { ...zh, theme }))
+      results.add(svg)
+    }
+    assert.equal(results.size, 7)
   }
 })
 
